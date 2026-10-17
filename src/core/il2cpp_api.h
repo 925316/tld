@@ -6,7 +6,7 @@
 namespace il2cpp
 {
 	// Resolves the exported il2cpp_* entry points. Safe to call repeatedly.
-	bool Init();
+	bool initialize();
 
 	// Returns the Il2CppImage* of the named assembly (e.g. "Assembly-CSharp").
 	void* get_image(const char* assembly_name);

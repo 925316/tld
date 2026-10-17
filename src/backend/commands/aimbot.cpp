@@ -19,7 +19,7 @@ namespace
 			if (!fps_cam) return;
 
 			const Vector3 cam_pos = g_camera.position;
-			const Vector3 cam_fwd = g_camera.Forward();
+			const Vector3 cam_fwd = g_camera.forward();
 			const float min_dot = std::cosf(m_fov * 3.14159265f / 180.0f);
 
 			void* best = nullptr;

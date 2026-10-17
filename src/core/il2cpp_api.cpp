@@ -25,26 +25,26 @@ namespace il2cpp
 	bool initialized = false;
 
 	template<typename T>
-	T Export(HMODULE module, const char* name)
+	T load_export(HMODULE module, const char* name)
 	{
 		return reinterpret_cast<T>(GetProcAddress(module, name));
 	}
 
-	bool Init()
+	bool initialize()
 	{
 		if (initialized) return true;
 
 		HMODULE module = GetModuleHandleA("GameAssembly.dll");
 		if (!module) return false;
 
-		domain_get = Export<domain_get_fn>(module, "il2cpp_domain_get");
-		domain_get_assemblies = Export<domain_get_assemblies_fn>(module, "il2cpp_domain_get_assemblies");
-		assembly_get_image = Export<assembly_get_image_fn>(module, "il2cpp_assembly_get_image");
-		image_get_name = Export<image_get_name_fn>(module, "il2cpp_image_get_name");
-		class_from_name = Export<class_from_name_fn>(module, "il2cpp_class_from_name");
-		class_get_field_from_name = Export<class_get_field_from_name_fn>(module, "il2cpp_class_get_field_from_name");
-		field_get_offset = Export<field_get_offset_fn>(module, "il2cpp_field_get_offset");
-		field_static_get_value = Export<field_static_get_value_fn>(module, "il2cpp_field_static_get_value");
+		domain_get = load_export<domain_get_fn>(module, "il2cpp_domain_get");
+		domain_get_assemblies = load_export<domain_get_assemblies_fn>(module, "il2cpp_domain_get_assemblies");
+		assembly_get_image = load_export<assembly_get_image_fn>(module, "il2cpp_assembly_get_image");
+		image_get_name = load_export<image_get_name_fn>(module, "il2cpp_image_get_name");
+		class_from_name = load_export<class_from_name_fn>(module, "il2cpp_class_from_name");
+		class_get_field_from_name = load_export<class_get_field_from_name_fn>(module, "il2cpp_class_get_field_from_name");
+		field_get_offset = load_export<field_get_offset_fn>(module, "il2cpp_field_get_offset");
+		field_static_get_value = load_export<field_static_get_value_fn>(module, "il2cpp_field_static_get_value");
 
 		initialized = domain_get && domain_get_assemblies && assembly_get_image && image_get_name &&
 			class_from_name && class_get_field_from_name;
@@ -58,7 +58,7 @@ namespace il2cpp
 
 	void* get_image(const char* assembly_name)
 	{
-		if (!Init() || !assembly_name) return nullptr;
+		if (!initialize() || !assembly_name) return nullptr;
 
 		void* domain = domain_get();
 		if (!domain) return nullptr;
@@ -79,7 +79,7 @@ namespace il2cpp
 
 	void* find_class(const char* namespaze, const char* class_name)
 	{
-		if (!Init()) return nullptr;
+		if (!initialize()) return nullptr;
 		void* image = get_image("Assembly-CSharp");
 		if (!image) return nullptr;
 		return class_from_name(image, namespaze ? namespaze : "", class_name);

@@ -9,7 +9,7 @@ struct camera_state
 	bool valid = false;
 
 	void update();
-	Vector3 Forward() const { return quaternion_forward(rotation); }
+	Vector3 forward() const { return quaternion_forward(rotation); }
 };
 
 extern camera_state g_camera;

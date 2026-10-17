@@ -3,7 +3,7 @@
 
 namespace
 {
-	std::vector<command*>& Features()
+	std::vector<command*>& command_list()
 	{
 		static std::vector<command*> instance;
 		return instance;
@@ -19,7 +19,7 @@ command::command(const char* category, const char* name, int toggle_key)
 
 command_registrar::command_registrar(command* feature)
 {
-	Features().push_back(feature);
+	command_list().push_back(feature);
 }
 
 void command::poll_toggle_key()
@@ -38,7 +38,7 @@ namespace registry
 {
 	void startup(uintptr_t game_assembly_base)
 	{
-		for (command* feature : Features())
+		for (command* feature : command_list())
 		{
 			feature->on_startup(game_assembly_base);
 		}
@@ -46,7 +46,7 @@ namespace registry
 
 	void tick()
 	{
-		for (command* feature : Features())
+		for (command* feature : command_list())
 		{
 			bool was_enabled = feature->is_enabled();
 			feature->poll_toggle_key();
@@ -63,6 +63,6 @@ namespace registry
 
 	const std::vector<command*>& commands()
 	{
-		return Features();
+		return command_list();
 	}
 }

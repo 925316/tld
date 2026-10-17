@@ -65,11 +65,11 @@ namespace
 
 		void on_action() override
 		{
-			Vector3 forward = g_camera.Forward();
+			Vector3 fwd = g_camera.forward();
 			Vector3 position = {
-				g_camera.position.x + forward.x * m_distance,
-				g_camera.position.y + forward.y * m_distance + 1.0f,
-				g_camera.position.z + forward.z * m_distance,
+				g_camera.position.x + fwd.x * m_distance,
+				g_camera.position.y + fwd.y * m_distance + 1.0f,
+				g_camera.position.z + fwd.z * m_distance,
 			};
 			teleport_to(position);
 		}
