@@ -6,10 +6,10 @@
 
 namespace
 {
-	class corpse_esp : public command
+	class corpse_markers : public command
 	{
 	public:
-		corpse_esp() : command("ESP", "Corpses") {}
+		corpse_markers() : command("Markers", "Corpses") {}
 
 		void on_tick() override
 		{
@@ -43,5 +43,5 @@ namespace
 		float m_distance = 300.0f;
 	};
 
-	REGISTER_COMMAND(corpse_esp)
+	REGISTER_COMMAND(corpse_markers)
 }
