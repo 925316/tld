@@ -28,18 +28,18 @@ namespace
 			void* cond = comp(&get_condition);
 			if (!cond) return;
 			uintptr_t c = reinterpret_cast<uintptr_t>(cond);
-			write_float(c, offsets::condition_max_hp, m_maxHp);
-			if (read_float(c, offsets::condition_hp) > m_maxHp)
-				write_float(c, offsets::condition_hp, m_maxHp);
+			write_float(c, offsets::condition_max_hp, m_max_hp);
+			if (read_float(c, offsets::condition_hp) > m_max_hp)
+				write_float(c, offsets::condition_hp, m_max_hp);
 		}
 
 		void on_menu() override
 		{
-			ImGui::SliderFloat("Max HP", &m_maxHp, 10.0f, 500.0f, "%.0f");
+			ImGui::SliderFloat("Max HP", &m_max_hp, 10.0f, 500.0f, "%.0f");
 		}
 
 	private:
-		float m_maxHp = 100.0f;
+		float m_max_hp = 100.0f;
 	};
 
 	class condition_percent : public command
@@ -70,16 +70,16 @@ namespace
 		void on_tick() override
 		{
 			void* pm = comp(&get_player_manager);
-			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_per_hour_bonus, m_perHour);
+			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_per_hour_bonus, m_per_hour);
 		}
 
 		void on_menu() override
 		{
-			ImGui::SliderFloat("HP/hour", &m_perHour, 0.0f, 50.0f, "%.1f");
+			ImGui::SliderFloat("HP/hour", &m_per_hour, 0.0f, 50.0f, "%.1f");
 		}
 
 	private:
-		float m_perHour = 10.0f;
+		float m_per_hour = 10.0f;
 	};
 
 	class warmth_bonus : public command

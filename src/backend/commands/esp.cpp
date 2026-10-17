@@ -34,11 +34,11 @@ namespace
 				{
 					Vector3 world_pos = get_world_position(ai);
 					bool dead = ai_hp(ai) <= 0.0f;
-					if (dead && !m_showDead) return;
+					if (dead && !m_show_dead) return;
 
 					std::string text = ai_sub_type_name(ai_sub_type(ai));
 					text += '\n';
-					if (m_showHp)
+					if (m_show_hp)
 					{
 						text += std::to_string(static_cast<int>(ai_hp(ai))) + '/' +
 							std::to_string(static_cast<int>(ai_max_hp(ai))) + '\n';
@@ -46,7 +46,7 @@ namespace
 					char dist_buf[32];
 					sprintf_s(dist_buf, "%.1fm", Vector3_Distance(cam_pos, world_pos));
 					text += dist_buf;
-					if (m_showName)
+					if (m_show_name)
 					{
 						System_String* name = ai_display_name(ai);
 						if (name)
@@ -72,17 +72,17 @@ namespace
 
 		void on_menu() override
 		{
-			ImGui::Checkbox("Show HP", &m_showHp);
+			ImGui::Checkbox("Show HP", &m_show_hp);
 			ImGui::SameLine();
-			ImGui::Checkbox("Show Name", &m_showName);
-			ImGui::Checkbox("Show Dead", &m_showDead);
+			ImGui::Checkbox("Show Name", &m_show_name);
+			ImGui::Checkbox("Show Dead", &m_show_dead);
 			ImGui::SliderFloat("Distance", &m_distance, 10.0f, 1000.0f);
 		}
 
 	private:
-		bool m_showHp = true;
-		bool m_showName = true;
-		bool m_showDead = false;
+		bool m_show_hp = true;
+		bool m_show_name = true;
+		bool m_show_dead = false;
 		float m_distance = 250.0f;
 	};
 
