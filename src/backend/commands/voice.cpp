@@ -26,7 +26,10 @@ namespace
 			if (voice) write_float(reinterpret_cast<uintptr_t>(voice), 0x30, m_interval);
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Seconds", &m_interval, 0.0f, 300.0f, "%.0f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Seconds", &m_interval, 0.0f, 300.0f, "%.0f"));
+		}
 
 	private:
 		float m_interval = 120.0f;

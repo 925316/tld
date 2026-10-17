@@ -44,9 +44,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Minutes", &m_minutes, 0.0f, 120.0f, "%.0f");
+			options.push_back(float_slider_option("Minutes", &m_minutes, 0.0f, 120.0f, "%.0f"));
 		}
 
 	private:
@@ -82,9 +82,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Multiplier", &m_multiplier, 0.0f, 5.0f, "%.2f");
+			options.push_back(float_slider_option("Multiplier", &m_multiplier, 0.0f, 5.0f, "%.2f"));
 		}
 
 	private:

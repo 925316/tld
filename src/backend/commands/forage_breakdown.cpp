@@ -36,7 +36,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Units/hour", &m_rate, 0.0f, 20.0f, "%.1f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Units/hour", &m_rate, 0.0f, 20.0f, "%.1f"));
+		}
 
 	private:
 		float m_rate = 5.0f;

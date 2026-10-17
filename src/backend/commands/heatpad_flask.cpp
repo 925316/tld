@@ -21,7 +21,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Heat", &m_heat, 0.0f, 60.0f, "%.1f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Heat", &m_heat, 0.0f, 60.0f, "%.1f"));
+		}
 
 	private:
 		float m_heat = 30.0f;

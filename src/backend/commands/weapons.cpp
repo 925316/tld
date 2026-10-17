@@ -107,9 +107,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Damage", &m_damage, 1.0f, 1000.0f, "%.0f");
+			options.push_back(float_slider_option("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"));
 		}
 
 	private:
@@ -129,9 +129,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Range", &m_range, 1.0f, 1000.0f, "%.0f m");
+			options.push_back(float_slider_option("Range", &m_range, 1.0f, 1000.0f, "%.0f m"));
 		}
 
 	private:

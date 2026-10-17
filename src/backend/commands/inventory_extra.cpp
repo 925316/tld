@@ -18,9 +18,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Condition", &m_condition, 0.0f, 1.0f, "%.2f");
+			options.push_back(float_slider_option("Condition", &m_condition, 0.0f, 1.0f, "%.2f"));
 		}
 
 	private:

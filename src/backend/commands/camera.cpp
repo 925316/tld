@@ -28,7 +28,10 @@ namespace
 			write_float(a, offsets::camera_unzoomed_fov, m_fov);
 		}
 
-		void on_menu() override { ImGui::SliderFloat("FOV", &m_fov, 30.0f, 130.0f, "%.0f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("FOV", &m_fov, 30.0f, 130.0f, "%.0f"));
+		}
 
 	private:
 		float m_fov = 75.0f;
@@ -45,7 +48,10 @@ namespace
 			if (cam) write_float(reinterpret_cast<uintptr_t>(cam), offsets::camera_mouse_sensitivity, m_sensitivity);
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Sensitivity", &m_sensitivity, 0.0f, 5.0f, "%.2f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Sensitivity", &m_sensitivity, 0.0f, 5.0f, "%.2f"));
+		}
 
 	private:
 		float m_sensitivity = 1.0f;
@@ -62,7 +68,10 @@ namespace
 			if (cam) write_float(reinterpret_cast<uintptr_t>(cam), offsets::camera_near_clip, m_clip);
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Near", &m_clip, 0.01f, 5.0f, "%.2f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Near", &m_clip, 0.01f, 5.0f, "%.2f"));
+		}
 
 	private:
 		float m_clip = 0.1f;

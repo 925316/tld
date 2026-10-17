@@ -19,10 +19,10 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Catch", &m_catch, 0.0f, 10.0f, "%.1f");
-			ImGui::SliderFloat("Rare", &m_rare, 0.0f, 10.0f, "%.1f");
+			options.push_back(float_slider_option("Catch", &m_catch, 0.0f, 10.0f, "%.1f"));
+			options.push_back(float_slider_option("Rare", &m_rare, 0.0f, 10.0f, "%.1f"));
 		}
 
 	private:
@@ -43,7 +43,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Weight", &m_weight, 0.0f, 10.0f, "%.1f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Weight", &m_weight, 0.0f, 10.0f, "%.1f"));
+		}
 
 	private:
 		float m_weight = 5.0f;

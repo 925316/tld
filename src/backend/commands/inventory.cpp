@@ -76,18 +76,17 @@ namespace
 
 		void on_action() override
 		{
-			give_item(m_name, m_count);
+			give_item(m_item_name, m_count);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SetNextItemWidth(220.0f);
-			ImGui::InputTextWithHint("Name", "e.g. GEAR_Knife", m_name, sizeof(m_name));
-			ImGui::SliderInt("Count", &m_count, 1, 100);
+			options.push_back(text_input_option("e.g. GEAR_Knife", m_item_name, sizeof(m_item_name)));
+			options.push_back(int_slider_option("Count", &m_count, 1, 100));
 		}
 
 	private:
-		char m_name[128] = "GEAR_Knife";
+		char m_item_name[128] = "GEAR_Knife";
 		int m_count = 1;
 	};
 

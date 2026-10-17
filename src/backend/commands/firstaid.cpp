@@ -17,7 +17,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("HP", &m_hp, 0.0f, 200.0f, "%.0f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("HP", &m_hp, 0.0f, 200.0f, "%.0f"));
+		}
 
 	private:
 		float m_hp = 100.0f;

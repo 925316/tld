@@ -43,10 +43,10 @@ namespace
 			write_float(a, offsets::motor_velocity_max, m_max);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Min", &m_min, 0.0f, 30.0f, "%.1f");
-			ImGui::SliderFloat("Max", &m_max, 0.5f, 40.0f, "%.1f");
+			options.push_back(float_slider_option("Min", &m_min, 0.0f, 30.0f, "%.1f"));
+			options.push_back(float_slider_option("Max", &m_max, 0.5f, 40.0f, "%.1f"));
 		}
 
 	private:
@@ -65,9 +65,9 @@ namespace
 			if (c) write_float(reinterpret_cast<uintptr_t>(c), offsets::motor_jump_force, m_force);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Force", &m_force, 0.0f, 30.0f, "%.1f");
+			options.push_back(float_slider_option("Force", &m_force, 0.0f, 30.0f, "%.1f"));
 		}
 
 	private:
@@ -85,9 +85,9 @@ namespace
 			if (c) write_float(reinterpret_cast<uintptr_t>(c), offsets::physics_gravity_modifier, m_scale);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Gravity", &m_scale, 0.0f, 3.0f, "%.2f");
+			options.push_back(float_slider_option("Gravity", &m_scale, 0.0f, 3.0f, "%.2f"));
 		}
 
 	private:
@@ -132,9 +132,9 @@ namespace
 			write_float(a, offsets::climb_speed_down_fully_rested, m_speed);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Speed", &m_speed, 0.0f, 20.0f, "%.1f");
+			options.push_back(float_slider_option("Speed", &m_speed, 0.0f, 20.0f, "%.1f"));
 		}
 
 	private:

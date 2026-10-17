@@ -68,10 +68,10 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Warmth", &m_warmth, 0.0f, 50.0f, "%.0f");
-			ImGui::SliderFloat("Windproof", &m_windproof, 0.0f, 50.0f, "%.0f");
+			options.push_back(float_slider_option("Warmth", &m_warmth, 0.0f, 50.0f, "%.0f"));
+			options.push_back(float_slider_option("Windproof", &m_windproof, 0.0f, 50.0f, "%.0f"));
 		}
 
 	private:
@@ -264,9 +264,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Increase", &m_amount, 0.0f, 50.0f, "%.0f");
+			options.push_back(float_slider_option("Increase", &m_amount, 0.0f, 50.0f, "%.0f"));
 		}
 
 	private:

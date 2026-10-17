@@ -33,9 +33,9 @@ namespace
 				write_float(c, offsets::condition_hp, m_max_hp);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Max HP", &m_max_hp, 10.0f, 500.0f, "%.0f");
+			options.push_back(float_slider_option("Max HP", &m_max_hp, 10.0f, 500.0f, "%.0f"));
 		}
 
 	private:
@@ -53,9 +53,9 @@ namespace
 			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_percent_bonus, m_percent);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Bonus %", &m_percent, 0.0f, 100.0f, "%.0f%%");
+			options.push_back(float_slider_option("Bonus %", &m_percent, 0.0f, 100.0f, "%.0f%%"));
 		}
 
 	private:
@@ -73,9 +73,9 @@ namespace
 			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_per_hour_bonus, m_per_hour);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("HP/hour", &m_per_hour, 0.0f, 50.0f, "%.1f");
+			options.push_back(float_slider_option("HP/hour", &m_per_hour, 0.0f, 50.0f, "%.1f"));
 		}
 
 	private:
@@ -96,10 +96,10 @@ namespace
 			write_float(p, offsets::player_windproof_bonus_from_clothing, m_windproof);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Warmth", &m_warmth, 0.0f, 100.0f, "%.0f");
-			ImGui::SliderFloat("Windproof", &m_windproof, 0.0f, 100.0f, "%.0f");
+			options.push_back(float_slider_option("Warmth", &m_warmth, 0.0f, 100.0f, "%.0f"));
+			options.push_back(float_slider_option("Windproof", &m_windproof, 0.0f, 100.0f, "%.0f"));
 		}
 
 	private:

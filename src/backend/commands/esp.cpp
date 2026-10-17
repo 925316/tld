@@ -70,13 +70,12 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::Checkbox("Show HP", &m_show_hp);
-			ImGui::SameLine();
-			ImGui::Checkbox("Show Name", &m_show_name);
-			ImGui::Checkbox("Show Dead", &m_show_dead);
-			ImGui::SliderFloat("Distance", &m_distance, 10.0f, 1000.0f);
+			options.push_back(checkbox_option("Show HP", &m_show_hp));
+			options.push_back(checkbox_option("Show Name", &m_show_name));
+			options.push_back(checkbox_option("Show Dead", &m_show_dead));
+			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f));
 		}
 
 	private:
@@ -121,9 +120,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Distance", &m_distance, 10.0f, 1000.0f);
+			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f));
 		}
 
 	private:

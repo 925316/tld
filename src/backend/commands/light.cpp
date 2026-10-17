@@ -13,9 +13,9 @@ namespace
 			if (render_settings_set_ambient_intensity) render_settings_set_ambient_intensity(m_intensity, nullptr);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Ambient", &m_intensity, 0.0f, 8.0f, "%.2f");
+			options.push_back(float_slider_option("Ambient", &m_intensity, 0.0f, 8.0f, "%.2f"));
 		}
 
 	private:
@@ -43,9 +43,9 @@ namespace
 			if (render_settings_set_fog_density) render_settings_set_fog_density(m_density, nullptr);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Density", &m_density, 0.0f, 0.2f, "%.4f");
+			options.push_back(float_slider_option("Density", &m_density, 0.0f, 0.2f, "%.4f"));
 		}
 
 	private:
@@ -62,9 +62,9 @@ namespace
 			if (render_settings_set_fog_start_distance) render_settings_set_fog_start_distance(m_distance, nullptr);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Start", &m_distance, 0.0f, 500.0f, "%.0f");
+			options.push_back(float_slider_option("Start", &m_distance, 0.0f, 500.0f, "%.0f"));
 		}
 
 	private:
@@ -81,9 +81,9 @@ namespace
 			if (render_settings_set_fog_end_distance) render_settings_set_fog_end_distance(m_distance, nullptr);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("End", &m_distance, 0.0f, 5000.0f, "%.0f");
+			options.push_back(float_slider_option("End", &m_distance, 0.0f, 5000.0f, "%.0f"));
 		}
 
 	private:

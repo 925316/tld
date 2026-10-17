@@ -58,9 +58,9 @@ namespace
 				});
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Amount", &m_amount, 0.0f, 100.0f, "%.0f");
+			options.push_back(float_slider_option("Amount", &m_amount, 0.0f, 100.0f, "%.0f"));
 		}
 
 	private:

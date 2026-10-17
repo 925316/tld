@@ -45,9 +45,9 @@ namespace
 			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::detection_range_scale_crouched, m_scale);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Scale", &m_scale, 0.0f, 2.0f, "%.2f");
+			options.push_back(float_slider_option("Scale", &m_scale, 0.0f, 2.0f, "%.2f"));
 		}
 
 	private:

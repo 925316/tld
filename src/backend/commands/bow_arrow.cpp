@@ -34,7 +34,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Multiplier", &m_multiplier, 1.0f, 50.0f, "%.1f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Multiplier", &m_multiplier, 1.0f, 50.0f, "%.1f"));
+		}
 
 	private:
 		float m_multiplier = 10.0f;
@@ -53,7 +56,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"));
+		}
 
 	private:
 		float m_damage = 100.0f;
@@ -72,7 +78,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderFloat("Velocity", &m_velocity, 10.0f, 500.0f, "%.0f"); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Velocity", &m_velocity, 10.0f, 500.0f, "%.0f"));
+		}
 
 	private:
 		float m_velocity = 100.0f;

@@ -19,9 +19,9 @@ namespace
 			if (skill && skill_set_points) skill_set_points(skill, m_points, 0, nullptr);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderInt("Points", &m_points, 100, 500000);
+			options.push_back(int_slider_option("Points", &m_points, 100, 500000));
 		}
 
 	private:

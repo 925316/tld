@@ -37,7 +37,10 @@ namespace
 				});
 		}
 
-		void on_menu() override { ImGui::SliderInt("Units", &m_units, 1, 200); }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(int_slider_option("Units", &m_units, 1, 200));
+		}
 
 	private:
 		int m_units = 50;

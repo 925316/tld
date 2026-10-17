@@ -74,9 +74,9 @@ namespace
 			teleport_to(position);
 		}
 
-		void on_menu() override
+		void collect_options(std::vector<command_option>& options) override
 		{
-			ImGui::SliderFloat("Distance", &m_distance, 1.0f, 500.0f, "%.0f m");
+			options.push_back(float_slider_option("Distance", &m_distance, 1.0f, 500.0f, "%.0f m"));
 		}
 
 	private:
