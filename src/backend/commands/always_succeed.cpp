@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "backend/command.hpp"
-#include "core/game.h"
-#include "core/hooks.h"
+#include "game/abi.hpp"
+#include "hooking/hook.hpp"
 
 namespace
 {

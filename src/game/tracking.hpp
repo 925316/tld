@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/object_list.h"
+#include "game/object_list.hpp"
 
 namespace tracking
 {

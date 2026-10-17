@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "core/game.h"
-#include "core/hooks.h"
+#include "game/abi.hpp"
+#include "hooking/hook.hpp"
 
 bool install_hook(uintptr_t rva, void* detour, void** original, const char* label)
 {

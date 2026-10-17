@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/game.h"
+#include "game/abi.hpp"
 
 struct camera_state
 {

@@ -2,8 +2,8 @@
 #include "views/root.hpp"
 
 #include "backend/command.hpp"
-#include "core/camera.h"
-#include "core/tracking.h"
+#include "game/camera.hpp"
+#include "game/tracking.hpp"
 #include "gui/components.hpp"
 
 namespace

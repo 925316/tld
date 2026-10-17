@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "backend/command.hpp"
-#include "core/game.h"
-#include "core/hooks.h"
-#include "core/tracking.h"
+#include "game/abi.hpp"
+#include "hooking/hook.hpp"
+#include "game/tracking.hpp"
 #include "gui/gui.hpp"
 
 namespace

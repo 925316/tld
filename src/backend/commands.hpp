@@ -1,7 +1,7 @@
 #pragma once
 
 #include "backend/command.hpp"
-#include "core/game.h"
+#include "game/abi.hpp"
 
 // Small building blocks shared by the feature files. Every helper reads its
 // target object lazily (at tick time), so passing the address of a global

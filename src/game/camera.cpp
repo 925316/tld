@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "core/camera.h"
+#include "game/camera.hpp"
 
 camera_state g_camera;
 

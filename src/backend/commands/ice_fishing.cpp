@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "backend/commands.hpp"
-#include "core/il2cpp_api.h"
+#include "game/il2cpp_api.hpp"
 
 namespace
 {

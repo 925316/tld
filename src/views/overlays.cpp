@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "views/overlays.hpp"
 
-#include "core/game.h"
-#include "core/scene.hpp"
+#include "game/abi.hpp"
+#include "game/scene.hpp"
 
 namespace views::overlays
 {

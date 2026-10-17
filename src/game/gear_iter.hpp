@@ -1,7 +1,7 @@
 #pragma once
 
-#include "core/game.h"
-#include "core/tracking.h"
+#include "game/abi.hpp"
+#include "game/tracking.hpp"
 
 // Runs func on each tracked gear item that exposes the given subcomponent
 // field (see offsets::GearXxx).

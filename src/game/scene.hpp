@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include "core/game.h"
+#include "game/abi.hpp"
 
 // The contract between the backend and views/: a command fills this scene with
 // what should appear on screen, and the view does the projection and the ImGui

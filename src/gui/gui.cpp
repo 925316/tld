@@ -2,7 +2,7 @@
 #include "gui/gui.hpp"
 
 #include "backend/command.hpp"
-#include "core/camera.h"
+#include "game/camera.hpp"
 #include "gui/renderer.hpp"
 #include "views/overlays.hpp"
 #include "views/root.hpp"

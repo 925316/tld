@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "backend/command.hpp"
-#include "core/camera.h"
-#include "core/game.h"
-#include "core/tracking.h"
+#include "game/camera.hpp"
+#include "game/abi.hpp"
+#include "game/tracking.hpp"
 
 namespace
 {

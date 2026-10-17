@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "core/game.h"
+#include "game/abi.hpp"
 #include "memory/module.hpp"
 
 uintptr_t g_game_assembly_base = 0;

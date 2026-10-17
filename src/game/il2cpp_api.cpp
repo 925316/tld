@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "core/game.h"
-#include "core/il2cpp_api.h"
+#include "game/abi.hpp"
+#include "game/il2cpp_api.hpp"
 #include "memory/module.hpp"
 
 namespace il2cpp

@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "backend/command.hpp"
 
-#include "core/scene.hpp"
+#include "game/scene.hpp"
 
 namespace
 {

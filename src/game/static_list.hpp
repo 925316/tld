@@ -1,7 +1,7 @@
 #pragma once
 
-#include "core/game.h"
-#include "core/il2cpp_api.h"
+#include "game/abi.hpp"
+#include "game/il2cpp_api.hpp"
 
 // Iterates every element of a static List<T> field (found by class name).
 // Used for systems that expose their instances through a static list
