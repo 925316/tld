@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "core/game.h"
 
-uintptr_t g_gameAssemblyBase = 0;
+uintptr_t g_game_assembly_base = 0;
 bool g_gameReady = false;
 
 GameManager_GetVpFPSCamera GetVpFPSCamera = nullptr;
@@ -155,8 +155,8 @@ bool ResolveGameFunctions()
 		return false;
 	}
 
-	g_gameAssemblyBase = reinterpret_cast<uintptr_t>(gameAssembly);
-	uintptr_t base = g_gameAssemblyBase;
+	g_game_assembly_base = reinterpret_cast<uintptr_t>(gameAssembly);
+	uintptr_t base = g_game_assembly_base;
 	std::cout << "[INFO] GameAssembly.dll base: 0x" << std::hex << base << std::dec << '\n';
 
 	GetVpFPSCamera = Resolve<GameManager_GetVpFPSCamera>(base, Rva::GetVpFPSCamera);

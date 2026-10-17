@@ -9,12 +9,12 @@ namespace
 		return g_gameReady ? GetPlayerManager(nullptr) : nullptr;
 	}
 
-	class GodModeFeature : public Feature
+	class god_mode : public command
 	{
 	public:
-		GodModeFeature() : Feature("Player", "God Mode") {}
+		god_mode() : command("Player", "God Mode") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = PlayerManager();
 			if (!pm) return;
@@ -32,12 +32,12 @@ namespace
 		}
 	};
 
-	class NoFatigueFeature : public Feature
+	class no_fatigue : public command
 	{
 	public:
-		NoFatigueFeature() : Feature("Player", "No Fatigue") {}
+		no_fatigue() : command("Player", "No Fatigue") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* fatigue = GetFatigue(nullptr);
 			if (fatigue)
@@ -47,12 +47,12 @@ namespace
 		}
 	};
 
-	class NoFreezingFeature : public Feature
+	class no_freezing : public command
 	{
 	public:
-		NoFreezingFeature() : Feature("Player", "No Freezing") {}
+		no_freezing() : command("Player", "No Freezing") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* freezing = GetFreezing(nullptr);
 			if (freezing)
@@ -62,12 +62,12 @@ namespace
 		}
 	};
 
-	class NoHungerFeature : public Feature
+	class no_hunger : public command
 	{
 	public:
-		NoHungerFeature() : Feature("Player", "No Hunger") {}
+		no_hunger() : command("Player", "No Hunger") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* hunger = GetHunger(nullptr);
 			if (hunger)
@@ -78,12 +78,12 @@ namespace
 		}
 	};
 
-	class NoThirstFeature : public Feature
+	class no_thirst : public command
 	{
 	public:
-		NoThirstFeature() : Feature("Player", "No Thirst") {}
+		no_thirst() : command("Player", "No Thirst") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* thirst = GetThirst(nullptr);
 			if (thirst)
@@ -93,9 +93,9 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(GodModeFeature)
-	REGISTER_FEATURE(NoFatigueFeature)
-	REGISTER_FEATURE(NoFreezingFeature)
-	REGISTER_FEATURE(NoHungerFeature)
-	REGISTER_FEATURE(NoThirstFeature)
+	REGISTER_COMMAND(god_mode)
+	REGISTER_COMMAND(no_fatigue)
+	REGISTER_COMMAND(no_freezing)
+	REGISTER_COMMAND(no_hunger)
+	REGISTER_COMMAND(no_thirst)
 }

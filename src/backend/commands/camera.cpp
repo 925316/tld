@@ -14,12 +14,12 @@ namespace
 		return player ? ReadPtr(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerCamera) : nullptr;
 	}
 
-	class FieldOfViewFeature : public Feature
+	class field_of_view : public command
 	{
 	public:
-		FieldOfViewFeature() : Feature("Camera", "Field Of View") {}
+		field_of_view() : command("Camera", "Field Of View") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cam = FPSCamera();
 			if (!cam) return;
@@ -28,86 +28,86 @@ namespace
 			WriteFloat(a, Offsets::CameraUnzoomedFOV, m_fov);
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("FOV", &m_fov, 30.0f, 130.0f, "%.0f"); }
+		void on_menu() override { ImGui::SliderFloat("FOV", &m_fov, 30.0f, 130.0f, "%.0f"); }
 
 	private:
 		float m_fov = 75.0f;
 	};
 
-	class MouseSensitivityFeature : public Feature
+	class mouse_sensitivity : public command
 	{
 	public:
-		MouseSensitivityFeature() : Feature("Camera", "Mouse Sensitivity") {}
+		mouse_sensitivity() : command("Camera", "Mouse Sensitivity") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cam = FPSCamera();
 			if (cam) WriteFloat(reinterpret_cast<uintptr_t>(cam), Offsets::CameraMouseSensitivity, m_sensitivity);
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Sensitivity", &m_sensitivity, 0.0f, 5.0f, "%.2f"); }
+		void on_menu() override { ImGui::SliderFloat("Sensitivity", &m_sensitivity, 0.0f, 5.0f, "%.2f"); }
 
 	private:
 		float m_sensitivity = 1.0f;
 	};
 
-	class NearClipFeature : public Feature
+	class near_clip : public command
 	{
 	public:
-		NearClipFeature() : Feature("Camera", "Near Clip Plane") {}
+		near_clip() : command("Camera", "Near Clip Plane") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cam = FPSCamera();
 			if (cam) WriteFloat(reinterpret_cast<uintptr_t>(cam), Offsets::CameraNearClip, m_clip);
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Near", &m_clip, 0.01f, 5.0f, "%.2f"); }
+		void on_menu() override { ImGui::SliderFloat("Near", &m_clip, 0.01f, 5.0f, "%.2f"); }
 
 	private:
 		float m_clip = 0.1f;
 	};
 
-	class NoAmbientSwayFeature : public Feature
+	class no_ambient_sway : public command
 	{
 	public:
-		NoAmbientSwayFeature() : Feature("Camera", "No Ambient Sway") {}
+		no_ambient_sway() : command("Camera", "No Ambient Sway") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cam = FPSCamera();
 			if (cam) WriteStaticBool(cam, Offsets::CameraDisableAmbientSwayStatic, true);
 		}
 	};
 
-	class ForceZoomFeature : public Feature
+	class force_zoom : public command
 	{
 	public:
-		ForceZoomFeature() : Feature("Camera", "Force Zoom") {}
+		force_zoom() : command("Camera", "Force Zoom") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* player = FPSPlayer();
 			if (player) WriteBool(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerInZoom, true);
 		}
 	};
 
-	class AutoWalkFeature : public Feature
+	class auto_walk : public command
 	{
 	public:
-		AutoWalkFeature() : Feature("Camera", "Auto Walk") {}
+		auto_walk() : command("Camera", "Auto Walk") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* player = FPSPlayer();
 			if (player) WriteBool(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerAutoWalking, true);
 		}
 	};
 
-	REGISTER_FEATURE(FieldOfViewFeature)
-	REGISTER_FEATURE(MouseSensitivityFeature)
-	REGISTER_FEATURE(NearClipFeature)
-	REGISTER_FEATURE(NoAmbientSwayFeature)
-	REGISTER_FEATURE(ForceZoomFeature)
-	REGISTER_FEATURE(AutoWalkFeature)
+	REGISTER_COMMAND(field_of_view)
+	REGISTER_COMMAND(mouse_sensitivity)
+	REGISTER_COMMAND(near_clip)
+	REGISTER_COMMAND(no_ambient_sway)
+	REGISTER_COMMAND(force_zoom)
+	REGISTER_COMMAND(auto_walk)
 }

@@ -15,12 +15,12 @@ namespace
 			});
 	}
 
-	class InstantCookFeature : public Feature
+	class instant_cook : public command
 	{
 	public:
-		InstantCookFeature() : Feature("Crafting", "Instant Cook") {}
+		instant_cook() : command("Crafting", "Instant Cook") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearCookable, [](void* c)
 				{
@@ -31,12 +31,12 @@ namespace
 		}
 	};
 
-	class CookTimeFeature : public Feature
+	class cook_time : public command
 	{
 	public:
-		CookTimeFeature() : Feature("Crafting", "Cook Time") {}
+		cook_time() : command("Crafting", "Cook Time") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearCookable, [&](void* c)
 				{
@@ -44,7 +44,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Minutes", &m_minutes, 0.0f, 120.0f, "%.0f");
 		}
@@ -53,12 +53,12 @@ namespace
 		float m_minutes = 5.0f;
 	};
 
-	class InstantIgniteFeature : public Feature
+	class instant_ignite : public command
 	{
 	public:
-		InstantIgniteFeature() : Feature("Crafting", "Instant Ignite") {}
+		instant_ignite() : command("Crafting", "Instant Ignite") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearFireStarterItem, [](void* c)
 				{
@@ -69,12 +69,12 @@ namespace
 		}
 	};
 
-	class CookingSpeedFeature : public Feature
+	class cooking_speed : public command
 	{
 	public:
-		CookingSpeedFeature() : Feature("Crafting", "Cooking Time Multiplier") {}
+		cooking_speed() : command("Crafting", "Cooking Time Multiplier") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearCookingPotItem, [&](void* c)
 				{
@@ -82,7 +82,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Multiplier", &m_multiplier, 0.0f, 5.0f, "%.2f");
 		}
@@ -91,8 +91,8 @@ namespace
 		float m_multiplier = 0.0f;
 	};
 
-	REGISTER_FEATURE(InstantCookFeature)
-	REGISTER_FEATURE(CookTimeFeature)
-	REGISTER_FEATURE(InstantIgniteFeature)
-	REGISTER_FEATURE(CookingSpeedFeature)
+	REGISTER_COMMAND(instant_cook)
+	REGISTER_COMMAND(cook_time)
+	REGISTER_COMMAND(instant_ignite)
+	REGISTER_COMMAND(cooking_speed)
 }

@@ -30,12 +30,12 @@ namespace
 		}
 	}
 
-	class IceNeverFreezesFeature : public Feature
+	class ice_never_freezes : public command
 	{
 	public:
-		IceNeverFreezesFeature() : Feature("Fishing", "Ice Never Freezes") {}
+		ice_never_freezes() : command("Fishing", "Ice Never Freezes") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachIceHole([](void* hole)
 				{
@@ -46,12 +46,12 @@ namespace
 		}
 	};
 
-	class InstantCatchFeature : public Feature
+	class instant_catch : public command
 	{
 	public:
-		InstantCatchFeature() : Feature("Fishing", "Instant Catch Fish") {}
+		instant_catch() : command("Fishing", "Instant Catch Fish") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachIceHole([](void* hole)
 				{
@@ -62,12 +62,12 @@ namespace
 		}
 	};
 
-	class NoLineSnapFeature : public Feature
+	class no_line_snap : public command
 	{
 	public:
-		NoLineSnapFeature() : Feature("Fishing", "No Line Snap") {}
+		no_line_snap() : command("Fishing", "No Line Snap") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachIceHole([](void* hole)
 				{
@@ -76,12 +76,12 @@ namespace
 		}
 	};
 
-	class NoOverfishingFeature : public Feature
+	class no_overfishing : public command
 	{
 	public:
-		NoOverfishingFeature() : Feature("Fishing", "No Overfishing") {}
+		no_overfishing() : command("Fishing", "No Overfishing") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachIceHole([](void* hole)
 				{
@@ -90,8 +90,8 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(IceNeverFreezesFeature)
-	REGISTER_FEATURE(InstantCatchFeature)
-	REGISTER_FEATURE(NoLineSnapFeature)
-	REGISTER_FEATURE(NoOverfishingFeature)
+	REGISTER_COMMAND(ice_never_freezes)
+	REGISTER_COMMAND(instant_catch)
+	REGISTER_COMMAND(no_line_snap)
+	REGISTER_COMMAND(no_overfishing)
 }

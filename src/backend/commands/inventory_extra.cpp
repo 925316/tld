@@ -4,12 +4,12 @@
 
 namespace
 {
-	class SetAllItemsConditionFeature : public Feature
+	class set_all_items_condition : public command
 	{
 	public:
-		SetAllItemsConditionFeature() : Feature("Inventory", "Set All Items Condition") {}
+		set_all_items_condition() : command("Inventory", "Set All Items Condition") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			if (!GearItem_SetNormalizedHP) return;
 			Tracking::GearList().for_each([&](void* gi)
@@ -18,7 +18,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Condition", &m_condition, 0.0f, 1.0f, "%.2f");
 		}
@@ -27,12 +27,12 @@ namespace
 		float m_condition = 1.0f;
 	};
 
-	class DegradeAllItemsFeature : public Feature
+	class degrade_all_items : public command
 	{
 	public:
-		DegradeAllItemsFeature() : Feature("Inventory", "All Items Ruined") {}
+		degrade_all_items() : command("Inventory", "All Items Ruined") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			if (!GearItem_SetNormalizedHP) return;
 			Tracking::GearList().for_each([](void* gi)
@@ -42,6 +42,6 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(SetAllItemsConditionFeature)
-	REGISTER_FEATURE(DegradeAllItemsFeature)
+	REGISTER_COMMAND(set_all_items_condition)
+	REGISTER_COMMAND(degrade_all_items)
 }

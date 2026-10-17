@@ -21,28 +21,28 @@ namespace components
 		return ImGui::InputTextWithHint("##search", hint, buffer, size);
 	}
 
-	void command_row(Feature* cmd)
+	void command_row(command* cmd)
 	{
 		ImGui::PushID(cmd);
 
-		if (cmd->IsAction())
+		if (cmd->is_action())
 		{
-			if (ImGui::Button(cmd->Name()))
+			if (ImGui::Button(cmd->name()))
 			{
-				cmd->OnAction();
+				cmd->on_action();
 			}
 		}
 		else
 		{
-			ImGui::Checkbox(cmd->Name(), &cmd->enabled);
-			if (cmd->ToggleKey() != 0)
+			ImGui::Checkbox(cmd->name(), &cmd->is_enabled());
+			if (cmd->toggle_key() != 0)
 			{
 				ImGui::SameLine();
-				ImGui::TextDisabled("[F%d]", cmd->ToggleKey() - VK_F1 + 1);
+				ImGui::TextDisabled("[F%d]", cmd->toggle_key() - VK_F1 + 1);
 			}
 		}
 
-		cmd->OnMenu();
+		cmd->on_menu();
 
 		ImGui::PopID();
 	}

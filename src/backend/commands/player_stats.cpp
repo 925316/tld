@@ -4,12 +4,12 @@
 namespace
 {
 	// Keeps condition HP pinned to the current max.
-	class InfiniteHPFeature : public Feature
+	class infinite_hp : public command
 	{
 	public:
-		InfiniteHPFeature() : Feature("Player", "Infinite HP") {}
+		infinite_hp() : command("Player", "Infinite HP") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cond = Comp(&GetCondition);
 			if (!cond) return;
@@ -18,12 +18,12 @@ namespace
 		}
 	};
 
-	class MaxHPSliderFeature : public Feature
+	class max_hp_slider : public command
 	{
 	public:
-		MaxHPSliderFeature() : Feature("Player", "Set Max HP") {}
+		max_hp_slider() : command("Player", "Set Max HP") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* cond = Comp(&GetCondition);
 			if (!cond) return;
@@ -33,7 +33,7 @@ namespace
 				WriteFloat(c, Offsets::ConditionHP, m_maxHp);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Max HP", &m_maxHp, 10.0f, 500.0f, "%.0f");
 		}
@@ -42,18 +42,18 @@ namespace
 		float m_maxHp = 100.0f;
 	};
 
-	class ConditionPercentFeature : public Feature
+	class condition_percent : public command
 	{
 	public:
-		ConditionPercentFeature() : Feature("Player", "Condition % Bonus") {}
+		condition_percent() : command("Player", "Condition % Bonus") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GetPlayerManager);
 			if (pm) WriteFloat(reinterpret_cast<uintptr_t>(pm), Offsets::PlayerConditionPercentBonus, m_percent);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Bonus %", &m_percent, 0.0f, 100.0f, "%.0f%%");
 		}
@@ -62,18 +62,18 @@ namespace
 		float m_percent = 25.0f;
 	};
 
-	class ConditionPerHourFeature : public Feature
+	class condition_per_hour : public command
 	{
 	public:
-		ConditionPerHourFeature() : Feature("Player", "Condition Regen") {}
+		condition_per_hour() : command("Player", "Condition Regen") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GetPlayerManager);
 			if (pm) WriteFloat(reinterpret_cast<uintptr_t>(pm), Offsets::PlayerConditionPerHourBonus, m_perHour);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("HP/hour", &m_perHour, 0.0f, 50.0f, "%.1f");
 		}
@@ -82,12 +82,12 @@ namespace
 		float m_perHour = 10.0f;
 	};
 
-	class WarmthBonusFeature : public Feature
+	class warmth_bonus : public command
 	{
 	public:
-		WarmthBonusFeature() : Feature("Player", "Warmth Bonus") {}
+		warmth_bonus() : command("Player", "Warmth Bonus") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GetPlayerManager);
 			if (!pm) return;
@@ -96,7 +96,7 @@ namespace
 			WriteFloat(p, Offsets::PlayerWindproofBonusFromClothing, m_windproof);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Warmth", &m_warmth, 0.0f, 100.0f, "%.0f");
 			ImGui::SliderFloat("Windproof", &m_windproof, 0.0f, 100.0f, "%.0f");
@@ -107,14 +107,14 @@ namespace
 		float m_windproof = 40.0f;
 	};
 
-	class RestoreAllFeature : public Feature
+	class restore_all : public command
 	{
 	public:
-		RestoreAllFeature() : Feature("Player", "Restore All Condition") {}
+		restore_all() : command("Player", "Restore All Condition") {}
 
-		bool IsAction() const override { return true; }
+		bool is_action() const override { return true; }
 
-		void OnAction() override
+		void on_action() override
 		{
 			if (void* cond = Comp(&GetCondition))
 			{
@@ -132,20 +132,20 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(InfiniteHPFeature)
-	REGISTER_FEATURE(MaxHPSliderFeature)
-	REGISTER_FEATURE(ConditionPercentFeature)
-	REGISTER_FEATURE(ConditionPerHourFeature)
-	REGISTER_FEATURE(WarmthBonusFeature)
-	REGISTER_FEATURE(RestoreAllFeature)
+	REGISTER_COMMAND(infinite_hp)
+	REGISTER_COMMAND(max_hp_slider)
+	REGISTER_COMMAND(condition_percent)
+	REGISTER_COMMAND(condition_per_hour)
+	REGISTER_COMMAND(warmth_bonus)
+	REGISTER_COMMAND(restore_all)
 
-	REGISTER_FEATURE_AS(PlayerInvulnerable, BoolFieldFeature, "Player", "Invulnerable", &GetCondition, Offsets::Invulnerable, true)
-	REGISTER_FEATURE_AS(PlayerNeverDie, BoolFieldFeature, "Player", "Never Die", &GetCondition, Offsets::NeverDie, true)
-	REGISTER_FEATURE_AS(PlayerHideDamage, BoolFieldFeature, "Player", "Hide Damage Events", &GetCondition, Offsets::HideDamageEvents, true)
-	REGISTER_FEATURE_AS(PlayerForceUncrouched, BoolFieldFeature, "Player", "Force Uncrouched", &GetCondition, Offsets::ConditionForceUncrouched, true)
-	REGISTER_FEATURE_AS(PlayerGhost, BoolFieldFeature, "Player", "Ghost Mode", &GetPlayerManager, Offsets::GhostMode, true)
-	REGISTER_FEATURE_AS(PlayerForceAIFlee, BoolFieldFeature, "Player", "Force AI Flee", &GetPlayerManager, Offsets::ForceAIFlee, true)
-	REGISTER_FEATURE_AS(PlayerDisableSpeech, BoolFieldFeature, "Player", "Disable All Speech", &GetPlayerManager, Offsets::PlayerDisableAllSpeech, true)
-	REGISTER_FEATURE_AS(PlayerFreezeMovement, BoolFieldFeature, "Player", "Freeze Movement", &GetPlayerManager, Offsets::PlayerFreezeMovement, true)
-	REGISTER_FEATURE_AS(PlayerAllowPanel, BoolFieldFeature, "Player", "Allow Panel Interaction", &GetPlayerManager, Offsets::PlayerAllowPanelInteraction, true)
+	REGISTER_COMMAND_AS(player_invulnerable, bool_field_command, "Player", "Invulnerable", &GetCondition, Offsets::Invulnerable, true)
+	REGISTER_COMMAND_AS(player_never_die, bool_field_command, "Player", "Never Die", &GetCondition, Offsets::NeverDie, true)
+	REGISTER_COMMAND_AS(player_hide_damage, bool_field_command, "Player", "Hide Damage Events", &GetCondition, Offsets::HideDamageEvents, true)
+	REGISTER_COMMAND_AS(player_force_uncrouched, bool_field_command, "Player", "Force Uncrouched", &GetCondition, Offsets::ConditionForceUncrouched, true)
+	REGISTER_COMMAND_AS(player_ghost, bool_field_command, "Player", "Ghost Mode", &GetPlayerManager, Offsets::GhostMode, true)
+	REGISTER_COMMAND_AS(player_force_ai_flee, bool_field_command, "Player", "Force AI Flee", &GetPlayerManager, Offsets::ForceAIFlee, true)
+	REGISTER_COMMAND_AS(player_disable_speech, bool_field_command, "Player", "Disable All Speech", &GetPlayerManager, Offsets::PlayerDisableAllSpeech, true)
+	REGISTER_COMMAND_AS(player_freeze_movement, bool_field_command, "Player", "Freeze Movement", &GetPlayerManager, Offsets::PlayerFreezeMovement, true)
+	REGISTER_COMMAND_AS(player_allow_panel, bool_field_command, "Player", "Allow Panel Interaction", &GetPlayerManager, Offsets::PlayerAllowPanelInteraction, true)
 }

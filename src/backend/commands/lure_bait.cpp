@@ -4,12 +4,12 @@
 
 namespace
 {
-	class LureBoostFeature : public Feature
+	class lure_boost : public command
 	{
 	public:
-		LureBoostFeature() : Feature("Fishing", "Lure Catch Boost") {}
+		lure_boost() : command("Fishing", "Lure Catch Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearLureItem, [&](void* lure)
 				{
@@ -19,7 +19,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Catch", &m_catch, 0.0f, 10.0f, "%.1f");
 			ImGui::SliderFloat("Rare", &m_rare, 0.0f, 10.0f, "%.1f");
@@ -30,12 +30,12 @@ namespace
 		float m_rare = 5.0f;
 	};
 
-	class BaitBoostFeature : public Feature
+	class bait_boost : public command
 	{
 	public:
-		BaitBoostFeature() : Feature("Fishing", "Bait Weight Boost") {}
+		bait_boost() : command("Fishing", "Bait Weight Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearBaitItem, [&](void* bait)
 				{
@@ -43,12 +43,12 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Weight", &m_weight, 0.0f, 10.0f, "%.1f"); }
+		void on_menu() override { ImGui::SliderFloat("Weight", &m_weight, 0.0f, 10.0f, "%.1f"); }
 
 	private:
 		float m_weight = 5.0f;
 	};
 
-	REGISTER_FEATURE(LureBoostFeature)
-	REGISTER_FEATURE(BaitBoostFeature)
+	REGISTER_COMMAND(lure_boost)
+	REGISTER_COMMAND(bait_boost)
 }

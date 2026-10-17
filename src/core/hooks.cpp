@@ -4,13 +4,13 @@
 
 bool InstallHook(uintptr_t rva, void* detour, void** original, const char* label)
 {
-	if (!g_gameAssemblyBase)
+	if (!g_game_assembly_base)
 	{
 		std::cout << "[ERROR] hook '" << label << "': game base unknown\n";
 		return false;
 	}
 
-	MH_STATUS status = MH_CreateHook(reinterpret_cast<void*>(g_gameAssemblyBase + rva), detour, original);
+	MH_STATUS status = MH_CreateHook(reinterpret_cast<void*>(g_game_assembly_base + rva), detour, original);
 	if (status != MH_OK)
 	{
 		std::cout << "[ERROR] hook '" << label << "' failed: " << MH_StatusToString(status) << '\n';

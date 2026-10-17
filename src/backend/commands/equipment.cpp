@@ -25,12 +25,12 @@ namespace
 			});
 	}
 
-	class ClothingDryFeature : public Feature
+	class clothing_dry : public command
 	{
 	public:
-		ClothingDryFeature() : Feature("Equipment", "Clothing Never Wet") {}
+		clothing_dry() : command("Equipment", "Clothing Never Wet") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
 				{
@@ -39,12 +39,12 @@ namespace
 		}
 	};
 
-	class ClothingThawFeature : public Feature
+	class clothing_thaw : public command
 	{
 	public:
-		ClothingThawFeature() : Feature("Equipment", "Clothing Never Frozen") {}
+		clothing_thaw() : command("Equipment", "Clothing Never Frozen") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
 				{
@@ -53,12 +53,12 @@ namespace
 		}
 	};
 
-	class ClothingWarmthFeature : public Feature
+	class clothing_warmth : public command
 	{
 	public:
-		ClothingWarmthFeature() : Feature("Equipment", "Clothing Warmth Boost") {}
+		clothing_warmth() : command("Equipment", "Clothing Warmth Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearClothingItem, [&](void* c)
 				{
@@ -68,7 +68,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Warmth", &m_warmth, 0.0f, 50.0f, "%.0f");
 			ImGui::SliderFloat("Windproof", &m_windproof, 0.0f, 50.0f, "%.0f");
@@ -79,12 +79,12 @@ namespace
 		float m_windproof = 20.0f;
 	};
 
-	class ClothingWaterproofFeature : public Feature
+	class clothing_waterproof : public command
 	{
 	public:
-		ClothingWaterproofFeature() : Feature("Equipment", "Clothing Waterproof") {}
+		clothing_waterproof() : command("Equipment", "Clothing Waterproof") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
 				{
@@ -93,12 +93,12 @@ namespace
 		}
 	};
 
-	class TorchInfiniteFeature : public Feature
+	class torch_infinite : public command
 	{
 	public:
-		TorchInfiniteFeature() : Feature("Equipment", "Torch Infinite Burn") {}
+		torch_infinite() : command("Equipment", "Torch Infinite Burn") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearTorchItem, [](void* c)
 				{
@@ -107,12 +107,12 @@ namespace
 		}
 	};
 
-	class TorchNoWindFeature : public Feature
+	class torch_no_wind : public command
 	{
 	public:
-		TorchNoWindFeature() : Feature("Equipment", "Torch No Wind Blowout") {}
+		torch_no_wind() : command("Equipment", "Torch No Wind Blowout") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearTorchItem, [](void* c)
 				{
@@ -121,12 +121,12 @@ namespace
 		}
 	};
 
-	class LampInfiniteFuelFeature : public Feature
+	class lamp_infinite_fuel : public command
 	{
 	public:
-		LampInfiniteFuelFeature() : Feature("Equipment", "Lamp Infinite Fuel") {}
+		lamp_infinite_fuel() : command("Equipment", "Lamp Infinite Fuel") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearKeroseneLampItem, [](void* c)
 				{
@@ -136,12 +136,12 @@ namespace
 		}
 	};
 
-	class FlashlightBatteryFeature : public Feature
+	class flashlight_battery : public command
 	{
 	public:
-		FlashlightBatteryFeature() : Feature("Equipment", "Flashlight Infinite Battery") {}
+		flashlight_battery() : command("Equipment", "Flashlight Infinite Battery") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearFlashlightItem, [](void* c)
 				{
@@ -150,12 +150,12 @@ namespace
 		}
 	};
 
-	class FlareInfiniteFeature : public Feature
+	class flare_infinite : public command
 	{
 	public:
-		FlareInfiniteFeature() : Feature("Equipment", "Flare Infinite Burn") {}
+		flare_infinite() : command("Equipment", "Flare Infinite Burn") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearFlareItem, [](void* c)
 				{
@@ -164,12 +164,12 @@ namespace
 		}
 	};
 
-	class FoodFreshFeature : public Feature
+	class food_fresh : public command
 	{
 	public:
-		FoodFreshFeature() : Feature("Equipment", "Food Never Spoils") {}
+		food_fresh() : command("Equipment", "Food Never Spoils") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearFoodItem, [](void* c)
 				{
@@ -180,12 +180,12 @@ namespace
 		}
 	};
 
-	class FoodNoPoisonFeature : public Feature
+	class food_no_poison : public command
 	{
 	public:
-		FoodNoPoisonFeature() : Feature("Equipment", "Food No Poisoning") {}
+		food_no_poison() : command("Equipment", "Food No Poisoning") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearFoodItem, [](void* c)
 				{
@@ -194,12 +194,12 @@ namespace
 		}
 	};
 
-	class WaterInfiniteFeature : public Feature
+	class water_infinite : public command
 	{
 	public:
-		WaterInfiniteFeature() : Feature("Equipment", "Water Supply Full") {}
+		water_infinite() : command("Equipment", "Water Supply Full") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearWaterSupply, [](void* c)
 				{
@@ -208,12 +208,12 @@ namespace
 		}
 	};
 
-	class ToolNoDegradeFeature : public Feature
+	class tool_no_degrade : public command
 	{
 	public:
-		ToolNoDegradeFeature() : Feature("Equipment", "Tools No Degrade") {}
+		tool_no_degrade() : command("Equipment", "Tools No Degrade") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearDegradeOnUse, [](void* c)
 				{
@@ -222,27 +222,27 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(ClothingDryFeature)
-	REGISTER_FEATURE(ClothingThawFeature)
-	REGISTER_FEATURE(ClothingWarmthFeature)
-	REGISTER_FEATURE(ClothingWaterproofFeature)
-	REGISTER_FEATURE(TorchInfiniteFeature)
-	REGISTER_FEATURE(TorchNoWindFeature)
-	REGISTER_FEATURE(LampInfiniteFuelFeature)
-	REGISTER_FEATURE(FlashlightBatteryFeature)
-	REGISTER_FEATURE(FlareInfiniteFeature)
-	REGISTER_FEATURE(FoodFreshFeature)
-	REGISTER_FEATURE(FoodNoPoisonFeature)
-	REGISTER_FEATURE(WaterInfiniteFeature)
-	REGISTER_FEATURE(ToolNoDegradeFeature)
+	REGISTER_COMMAND(clothing_dry)
+	REGISTER_COMMAND(clothing_thaw)
+	REGISTER_COMMAND(clothing_warmth)
+	REGISTER_COMMAND(clothing_waterproof)
+	REGISTER_COMMAND(torch_infinite)
+	REGISTER_COMMAND(torch_no_wind)
+	REGISTER_COMMAND(lamp_infinite_fuel)
+	REGISTER_COMMAND(flashlight_battery)
+	REGISTER_COMMAND(flare_infinite)
+	REGISTER_COMMAND(food_fresh)
+	REGISTER_COMMAND(food_no_poison)
+	REGISTER_COMMAND(water_infinite)
+	REGISTER_COMMAND(tool_no_degrade)
 
 	// Repair/sharpening subcomponents (per gear item).
-	class RepairNeverFailFeature : public Feature
+	class repair_never_fail : public command
 	{
 	public:
-		RepairNeverFailFeature() : Feature("Equipment", "Repair Never Fails") {}
+		repair_never_fail() : command("Equipment", "Repair Never Fails") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearRepairable, [](void* c)
 				{
@@ -251,12 +251,12 @@ namespace
 		}
 	};
 
-	class SharpenBoostFeature : public Feature
+	class sharpen_boost : public command
 	{
 	public:
-		SharpenBoostFeature() : Feature("Equipment", "Sharpen Condition Boost") {}
+		sharpen_boost() : command("Equipment", "Sharpen Condition Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearSharpenable, [&](void* c)
 				{
@@ -264,7 +264,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Increase", &m_amount, 0.0f, 50.0f, "%.0f");
 		}
@@ -273,6 +273,6 @@ namespace
 		float m_amount = 10.0f;
 	};
 
-	REGISTER_FEATURE(RepairNeverFailFeature)
-	REGISTER_FEATURE(SharpenBoostFeature)
+	REGISTER_COMMAND(repair_never_fail)
+	REGISTER_COMMAND(sharpen_boost)
 }

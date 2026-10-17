@@ -3,12 +3,12 @@
 
 namespace
 {
-	class NoScurvyImpactFeature : public Feature
+	class no_scurvy_impact : public command
 	{
 	public:
-		NoScurvyImpactFeature() : Feature("Medical", "No Scurvy Impact") {}
+		no_scurvy_impact() : command("Medical", "No Scurvy Impact") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* scurvy = Comp(&GM_GetScurvy);
 			if (!scurvy) return;
@@ -20,8 +20,8 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(NoScurvyImpactFeature)
+	REGISTER_COMMAND(no_scurvy_impact)
 
-	REGISTER_FEATURE_AS(ScurvyRiskThreshold, SliderFloatFeature, "Medical", "Scurvy Risk Threshold",
+	REGISTER_COMMAND_AS(scurvy_risk_threshold, float_slider_command, "Medical", "Scurvy Risk Threshold",
 		&GM_GetScurvy, Offsets::ScurvyRiskThreshold, 1.0e9f, 0.0f, 1.0e9f, "%.0f")
 }

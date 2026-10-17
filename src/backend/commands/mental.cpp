@@ -3,24 +3,24 @@
 
 namespace
 {
-	REGISTER_FEATURE_AS(NoAnxiety, BoolFieldFeature, "Medical", "No Anxiety",
+	REGISTER_COMMAND_AS(no_anxiety, bool_field_command, "Medical", "No Anxiety",
 		&GM_GetAnxiety, Offsets::MentalHasAffliction, false)
-	REGISTER_FEATURE_AS(NoFear, BoolFieldFeature, "Medical", "No Fear",
+	REGISTER_COMMAND_AS(no_fear, bool_field_command, "Medical", "No Fear",
 		&GM_GetFear, Offsets::MentalHasAffliction, false)
-	REGISTER_FEATURE_AS(NoToxicFog, BoolFieldFeature, "Medical", "No Toxic Fog",
+	REGISTER_COMMAND_AS(no_toxic_fog, bool_field_command, "Medical", "No Toxic Fog",
 		&GM_GetToxicFog, Offsets::ToxicFogHasAffliction, false)
-	REGISTER_FEATURE_AS(NoToxicFogHeadache, BoolFieldFeature, "Medical", "No Toxic Fog Headache",
+	REGISTER_COMMAND_AS(no_toxic_fog_headache, bool_field_command, "Medical", "No Toxic Fog Headache",
 		&GM_GetToxicFog, Offsets::ToxicFogAllowHeadache, false)
-	REGISTER_FEATURE_AS(AnxietyDamageRate, SliderFloatFeature, "Medical", "Anxiety Damage/Minute",
+	REGISTER_COMMAND_AS(anxiety_damage_rate, float_slider_command, "Medical", "Anxiety Damage/Minute",
 		&GM_GetAnxiety, Offsets::MentalHealthLossPerMinute, 0.0f, 0.0f, 20.0f, "%.2f")
-	REGISTER_FEATURE_AS(FearDamageRate, SliderFloatFeature, "Medical", "Fear Damage/Minute",
+	REGISTER_COMMAND_AS(fear_damage_rate, float_slider_command, "Medical", "Fear Damage/Minute",
 		&GM_GetFear, Offsets::MentalHealthLossPerMinute, 0.0f, 0.0f, 20.0f, "%.2f")
-	REGISTER_FEATURE_AS(ToxicFogDamageRate, SliderFloatFeature, "Medical", "Toxic Fog Damage/Minute",
+	REGISTER_COMMAND_AS(toxic_fog_damage_rate, float_slider_command, "Medical", "Toxic Fog Damage/Minute",
 		&GM_GetToxicFog, Offsets::ToxicFogHealthLossPerMinute, 0.0f, 0.0f, 20.0f, "%.2f")
-	REGISTER_FEATURE_AS(WillpowerTime, SliderFloatFeature, "Medical", "Willpower Time (s)",
+	REGISTER_COMMAND_AS(willpower_time, float_slider_command, "Medical", "Willpower Time (s)",
 		&GM_GetWillpower, Offsets::WillpowerTimeRemainingSeconds, 1.0e9f, 0.0f, 1.0e9f, "%.0f")
-	REGISTER_FEATURE_AS(WillpowerBonus, SliderFloatFeature, "Medical", "Willpower HP Bonus/Second",
+	REGISTER_COMMAND_AS(willpower_bonus, float_slider_command, "Medical", "Willpower HP Bonus/Second",
 		&GM_GetWillpower, Offsets::WillpowerConditionBonusPerSecond, 10.0f, 0.0f, 100.0f, "%.1f")
-	REGISTER_FEATURE_AS(WillpowerNoDamage, FloatFieldFeature, "Medical", "Willpower No Damage Scale",
+	REGISTER_COMMAND_AS(willpower_no_damage, float_field_command, "Medical", "Willpower No Damage Scale",
 		&GM_GetWillpower, Offsets::WillpowerConditionDamageScale, 0.0f)
 }

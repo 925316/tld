@@ -5,7 +5,7 @@
 
 namespace
 {
-	Feature* g_self = nullptr;
+	command* g_self = nullptr;
 
 	FireManager_CalculateFireStartSuccess oFireStart = nullptr;
 	PanelRepair_GetChanceSuccess oRepair = nullptr;
@@ -14,40 +14,40 @@ namespace
 
 	float __fastcall hkFireStart(void* _this, void* starter, void* fuel, void* accel, void* method)
 	{
-		if (g_self->enabled) return 100.0f;
+		if (g_self->is_enabled()) return 100.0f;
 		return oFireStart(_this, starter, fuel, accel, method);
 	}
 
 	float __fastcall hkRepair(void* _this, void* method)
 	{
-		if (g_self->enabled) return 100.0f;
+		if (g_self->is_enabled()) return 100.0f;
 		return oRepair(_this, method);
 	}
 
 	bool __fastcall hkExamine(void* _this, float baseSkillChance, void* method)
 	{
-		if (g_self->enabled) return true;
+		if (g_self->is_enabled()) return true;
 		return oExamine(_this, baseSkillChance, method);
 	}
 
 	void __fastcall hkFishing(void* _this, bool success, bool playerCancel, float progress, void* method)
 	{
-		if (g_self->enabled && !playerCancel)
+		if (g_self->is_enabled() && !playerCancel)
 		{
 			success = true;
 		}
 		oFishing(_this, success, playerCancel, progress, method);
 	}
 
-	class AlwaysSucceedFeature : public Feature
+	class always_succeed : public command
 	{
 	public:
-		AlwaysSucceedFeature() : Feature("Player", "Always Succeed")
+		always_succeed() : command("Player", "Always Succeed")
 		{
 			g_self = this;
 		}
 
-		void OnStartup(uintptr_t) override
+		void on_startup(uintptr_t) override
 		{
 			InstallHook(Rva::FireManager_CalculateFireStartSuccess, hkFireStart, reinterpret_cast<void**>(&oFireStart), "FireManager.CalculateFireStartSuccess");
 			InstallHook(Rva::PanelRepair_GetChanceSuccess, hkRepair, reinterpret_cast<void**>(&oRepair), "Panel_Repair.GetChanceSuccess");
@@ -55,12 +55,12 @@ namespace
 			InstallHook(Rva::IceFishingHole_OnActiveFishingComplete, hkFishing, reinterpret_cast<void**>(&oFishing), "IceFishingHole.OnActiveFishingComplete");
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SameLine();
 			ImGui::TextDisabled("fire/repair/examine/fishing rolls");
 		}
 	};
 
-	REGISTER_FEATURE(AlwaysSucceedFeature)
+	REGISTER_COMMAND(always_succeed)
 }

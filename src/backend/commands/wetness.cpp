@@ -3,12 +3,12 @@
 
 namespace
 {
-	class NoWetnessFeature : public Feature
+	class no_wetness : public command
 	{
 	public:
-		NoWetnessFeature() : Feature("Needs", "No Wetness") {}
+		no_wetness() : command("Needs", "No Wetness") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GetPlayerManager);
 			if (!pm) return;
@@ -19,12 +19,12 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(NoWetnessFeature)
+	REGISTER_COMMAND(no_wetness)
 
-	REGISTER_FEATURE_AS(WetnessLightSnow, SliderFloatFeature, "Needs", "Wetness Rate Light Snow",
+	REGISTER_COMMAND_AS(wetness_light_snow, float_slider_command, "Needs", "Wetness Rate Light Snow",
 		&GetPlayerManager, Offsets::PlayerWetnessLightSnow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
-	REGISTER_FEATURE_AS(WetnessHeavySnow, SliderFloatFeature, "Needs", "Wetness Rate Heavy Snow",
+	REGISTER_COMMAND_AS(wetness_heavy_snow, float_slider_command, "Needs", "Wetness Rate Heavy Snow",
 		&GetPlayerManager, Offsets::PlayerWetnessHeavySnow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
-	REGISTER_FEATURE_AS(WetnessBlizzard, SliderFloatFeature, "Needs", "Wetness Rate Blizzard",
+	REGISTER_COMMAND_AS(wetness_blizzard, float_slider_command, "Needs", "Wetness Rate Blizzard",
 		&GetPlayerManager, Offsets::PlayerWetnessBlizzard, 0.0f, 0.0f, 20.0f, "%.1f/hr")
 }

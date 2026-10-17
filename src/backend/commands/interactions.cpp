@@ -15,12 +15,12 @@ namespace
 			});
 	}
 
-	class InstantRepairFeature : public Feature
+	class instant_repair : public command
 	{
 	public:
-		InstantRepairFeature() : Feature("Equipment", "Instant Repair") {}
+		instant_repair() : command("Equipment", "Instant Repair") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearRepairable, [](void* c)
 				{
@@ -29,12 +29,12 @@ namespace
 		}
 	};
 
-	class InstantSharpenFeature : public Feature
+	class instant_sharpen : public command
 	{
 	public:
-		InstantSharpenFeature() : Feature("Equipment", "Instant Sharpening") {}
+		instant_sharpen() : command("Equipment", "Instant Sharpening") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearSharpenable, [](void* c)
 				{
@@ -45,12 +45,12 @@ namespace
 		}
 	};
 
-	class RepairAmountFeature : public Feature
+	class repair_amount : public command
 	{
 	public:
-		RepairAmountFeature() : Feature("Equipment", "Repair Condition Amount") {}
+		repair_amount() : command("Equipment", "Repair Condition Amount") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachSubcomponent(Offsets::GearRepairable, [&](void* c)
 				{
@@ -58,7 +58,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Amount", &m_amount, 0.0f, 100.0f, "%.0f");
 		}
@@ -67,7 +67,7 @@ namespace
 		float m_amount = 50.0f;
 	};
 
-	REGISTER_FEATURE(InstantRepairFeature)
-	REGISTER_FEATURE(InstantSharpenFeature)
-	REGISTER_FEATURE(RepairAmountFeature)
+	REGISTER_COMMAND(instant_repair)
+	REGISTER_COMMAND(instant_sharpen)
+	REGISTER_COMMAND(repair_amount)
 }

@@ -4,12 +4,12 @@
 namespace
 {
 	// FireManager keeps a static List<Fire> m_Fires at static offset 0.
-	class FiresNeverDieFeature : public Feature
+	class fires_never_die : public command
 	{
 	public:
-		FiresNeverDieFeature() : Feature("Fire", "Fires Never Die") {}
+		fires_never_die() : command("Fire", "Fires Never Die") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* fm = Comp(&GM_GetFireManager);
 			if (!fm) return;
@@ -32,20 +32,20 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(FiresNeverDieFeature)
+	REGISTER_COMMAND(fires_never_die)
 
-	REGISTER_FEATURE_AS(FireAlwaysSucceeds, BoolFieldFeature, "Fire", "Fire Always Succeeds",
+	REGISTER_COMMAND_AS(fire_always_succeeds, bool_field_command, "Fire", "Fire Always Succeeds",
 		&GM_GetFireManager, Offsets::FireForceStartSuccess, true)
-	REGISTER_FEATURE_AS(InstantFireStart, FloatFieldFeature, "Fire", "Instant Fire Start",
+	REGISTER_COMMAND_AS(instant_fire_start, float_field_command, "Fire", "Instant Fire Start",
 		&GM_GetFireManager, Offsets::FireStartTimeSeconds, 0.0f)
-	REGISTER_FEATURE_AS(InstantFireStartWet, FloatFieldFeature, "Fire", "Instant Fire Start (Wet)",
+	REGISTER_COMMAND_AS(instant_fire_start_wet, float_field_command, "Fire", "Instant Fire Start (Wet)",
 		&GM_GetFireManager, Offsets::FireStartTimeSecondsWet, 0.0f)
-	REGISTER_FEATURE_AS(FireNoWindBlowout, FloatFieldFeature, "Fire", "No Wind Blows Out Fire",
+	REGISTER_COMMAND_AS(fire_no_wind_blowout, float_field_command, "Fire", "No Wind Blows Out Fire",
 		&GM_GetFireManager, Offsets::FireWindBlowsOut, 9999.0f)
-	REGISTER_FEATURE_AS(FireStartAnyWind, FloatFieldFeature, "Fire", "Fire Startable In Any Wind",
+	REGISTER_COMMAND_AS(fire_start_any_wind, float_field_command, "Fire", "Fire Startable In Any Wind",
 		&GM_GetFireManager, Offsets::FireWindStartingImpossible, 9999.0f)
-	REGISTER_FEATURE_AS(FireMaxDuration, SliderFloatFeature, "Fire", "Max Fire Duration (hours)",
+	REGISTER_COMMAND_AS(fire_max_duration, float_slider_command, "Fire", "Max Fire Duration (hours)",
 		&GM_GetFireManager, Offsets::FireMaxDurationHours, 12.0f, 0.0f, 240.0f, "%.0f")
-	REGISTER_FEATURE_AS(FireMaxHeat, SliderFloatFeature, "Fire", "Fire Max Heat Increase",
+	REGISTER_COMMAND_AS(fire_max_heat, float_slider_command, "Fire", "Fire Max Heat Increase",
 		&GM_GetFireManager, Offsets::FireMaxHeatIncrease, 20.0f, 0.0f, 100.0f, "%.0f")
 }

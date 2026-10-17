@@ -4,12 +4,12 @@
 
 namespace
 {
-	class InstantSurveyFeature : public Feature
+	class instant_survey : public command
 	{
 	public:
-		InstantSurveyFeature() : Feature("World", "Instant Charcoal Survey") {}
+		instant_survey() : command("World", "Instant Charcoal Survey") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearCharcoalItem, [](void* charcoal)
 				{
@@ -20,5 +20,5 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(InstantSurveyFeature)
+	REGISTER_COMMAND(instant_survey)
 }

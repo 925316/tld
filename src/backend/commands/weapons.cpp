@@ -15,12 +15,12 @@ namespace
 			});
 	}
 
-	class NoRecoilFeature : public Feature
+	class no_recoil : public command
 	{
 	public:
-		NoRecoilFeature() : Feature("Weapons", "No Recoil") {}
+		no_recoil() : command("Weapons", "No Recoil") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([](void* gun)
 				{
@@ -33,12 +33,12 @@ namespace
 		}
 	};
 
-	class NoSwayFeature : public Feature
+	class no_sway : public command
 	{
 	public:
-		NoSwayFeature() : Feature("Weapons", "No Sway") {}
+		no_sway() : command("Weapons", "No Sway") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([](void* gun)
 				{
@@ -49,12 +49,12 @@ namespace
 		}
 	};
 
-	class NoJamFeature : public Feature
+	class no_jam : public command
 	{
 	public:
-		NoJamFeature() : Feature("Weapons", "No Misfire") {}
+		no_jam() : command("Weapons", "No Misfire") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([](void* gun)
 				{
@@ -63,12 +63,12 @@ namespace
 		}
 	};
 
-	class InfiniteClipFeature : public Feature
+	class infinite_clip : public command
 	{
 	public:
-		InfiniteClipFeature() : Feature("Weapons", "Infinite Clip") {}
+		infinite_clip() : command("Weapons", "Infinite Clip") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([](void* gun)
 				{
@@ -78,12 +78,12 @@ namespace
 		}
 	};
 
-	class RapidFireFeature : public Feature
+	class rapid_fire : public command
 	{
 	public:
-		RapidFireFeature() : Feature("Weapons", "Rapid Fire") {}
+		rapid_fire() : command("Weapons", "Rapid Fire") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([](void* gun)
 				{
@@ -94,12 +94,12 @@ namespace
 		}
 	};
 
-	class GunDamageFeature : public Feature
+	class gun_damage : public command
 	{
 	public:
-		GunDamageFeature() : Feature("Weapons", "Gun Damage") {}
+		gun_damage() : command("Weapons", "Gun Damage") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([&](void* gun)
 				{
@@ -107,7 +107,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Damage", &m_damage, 1.0f, 1000.0f, "%.0f");
 		}
@@ -116,12 +116,12 @@ namespace
 		float m_damage = 100.0f;
 	};
 
-	class GunAccuracyFeature : public Feature
+	class gun_accuracy : public command
 	{
 	public:
-		GunAccuracyFeature() : Feature("Weapons", "Gun Accuracy Range") {}
+		gun_accuracy() : command("Weapons", "Gun Accuracy Range") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGun([&](void* gun)
 				{
@@ -129,7 +129,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Range", &m_range, 1.0f, 1000.0f, "%.0f m");
 		}
@@ -138,11 +138,11 @@ namespace
 		float m_range = 200.0f;
 	};
 
-	REGISTER_FEATURE(NoRecoilFeature)
-	REGISTER_FEATURE(NoSwayFeature)
-	REGISTER_FEATURE(NoJamFeature)
-	REGISTER_FEATURE(InfiniteClipFeature)
-	REGISTER_FEATURE(RapidFireFeature)
-	REGISTER_FEATURE(GunDamageFeature)
-	REGISTER_FEATURE(GunAccuracyFeature)
+	REGISTER_COMMAND(no_recoil)
+	REGISTER_COMMAND(no_sway)
+	REGISTER_COMMAND(no_jam)
+	REGISTER_COMMAND(infinite_clip)
+	REGISTER_COMMAND(rapid_fire)
+	REGISTER_COMMAND(gun_damage)
+	REGISTER_COMMAND(gun_accuracy)
 }

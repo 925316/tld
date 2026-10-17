@@ -62,33 +62,33 @@ namespace
 		if (void* o = Comp(&GM_GetChemicalPoisoning)) WriteFloat(reinterpret_cast<uintptr_t>(o), Offsets::ChemPoisonToxicity, 0.0f);
 	}
 
-	REGISTER_FEATURE_AS(NoFrostbite, BoolFieldFeature, "Medical", "No Frostbite", &GM_GetFrostbite, Offsets::FrostbiteSuppress, true)
-	REGISTER_FEATURE_AS(NoHypothermia, BoolFieldFeature, "Medical", "No Hypothermia", &GM_GetHypothermia, Offsets::HypothermiaActive, false)
-	REGISTER_FEATURE_AS(NoHypothermia2, BoolFieldFeature, "Medical", "Hypothermia Cure", &GM_GetHypothermia, Offsets::HypothermiaSuppress, true)
-	REGISTER_FEATURE_AS(NoBurns, BoolFieldFeature, "Medical", "No Burns", &GM_GetBurns, Offsets::BurnsActive, false)
-	REGISTER_FEATURE_AS(NoElectricBurns, BoolFieldFeature, "Medical", "No Electric Burns", &GM_GetBurnsElectric, Offsets::BurnsElectricActive, false)
-	REGISTER_FEATURE_AS(NoFoodPoisoning, BoolFieldFeature, "Medical", "No Food Poisoning", &GM_GetFoodPoisoning, Offsets::FoodPoisoningActive, false)
-	REGISTER_FEATURE_AS(NoDysentery, BoolFieldFeature, "Medical", "No Dysentery", &GM_GetDysentery, Offsets::DysenteryActive, false)
-	REGISTER_FEATURE_AS(NoParasites, BoolFieldFeature, "Medical", "No Intestinal Parasites", &GM_GetIntestinalParasites, Offsets::ParasitesHas, false)
-	REGISTER_FEATURE_AS(NoParasiteRisk, BoolFieldFeature, "Medical", "No Parasite Risk", &GM_GetIntestinalParasites, Offsets::ParasitesRisk, false)
-	REGISTER_FEATURE_AS(NoCabinFever, BoolFieldFeature, "Medical", "No Cabin Fever", &GM_GetCabinFever, Offsets::CabinFeverActive, false)
-	REGISTER_FEATURE_AS(NoCabinFeverRisk, BoolFieldFeature, "Medical", "No Cabin Fever Risk", &GM_GetCabinFever, Offsets::CabinFeverRiskActive, false)
-	REGISTER_FEATURE_AS(BloodLossNoDamage, BoolFieldFeature, "Medical", "No Blood Loss", &GM_GetBloodLoss, Offsets::BloodLossForceNoDamage, true)
-	REGISTER_FEATURE_AS(WristNoSprain, BoolFieldFeature, "Medical", "No Sprained Wrist", &GM_GetSprainedWrist, Offsets::SprainedWristNoSprainForced, true)
-	REGISTER_FEATURE_AS(NoSuffocation, BoolFieldFeature, "Medical", "No Suffocation", &GM_GetSuffocating, Offsets::SuffocatingBlock, true)
-	REGISTER_FEATURE_AS(WellFedOn, BoolFieldFeature, "Medical", "Well Fed", &GM_GetWellFed, Offsets::WellFedActive, true)
-	REGISTER_FEATURE_AS(SprainProtectionOn, BoolFieldFeature, "Medical", "Sprain Protection", &GM_GetSprainProtection, Offsets::SprainProtectionHas, true)
+	REGISTER_COMMAND_AS(no_frostbite, bool_field_command, "Medical", "No Frostbite", &GM_GetFrostbite, Offsets::FrostbiteSuppress, true)
+	REGISTER_COMMAND_AS(no_hypothermia, bool_field_command, "Medical", "No Hypothermia", &GM_GetHypothermia, Offsets::HypothermiaActive, false)
+	REGISTER_COMMAND_AS(no_hypothermia2, bool_field_command, "Medical", "Hypothermia Cure", &GM_GetHypothermia, Offsets::HypothermiaSuppress, true)
+	REGISTER_COMMAND_AS(no_burns, bool_field_command, "Medical", "No Burns", &GM_GetBurns, Offsets::BurnsActive, false)
+	REGISTER_COMMAND_AS(no_electric_burns, bool_field_command, "Medical", "No Electric Burns", &GM_GetBurnsElectric, Offsets::BurnsElectricActive, false)
+	REGISTER_COMMAND_AS(no_food_poisoning, bool_field_command, "Medical", "No Food Poisoning", &GM_GetFoodPoisoning, Offsets::FoodPoisoningActive, false)
+	REGISTER_COMMAND_AS(no_dysentery, bool_field_command, "Medical", "No Dysentery", &GM_GetDysentery, Offsets::DysenteryActive, false)
+	REGISTER_COMMAND_AS(no_parasites, bool_field_command, "Medical", "No Intestinal Parasites", &GM_GetIntestinalParasites, Offsets::ParasitesHas, false)
+	REGISTER_COMMAND_AS(no_parasite_risk, bool_field_command, "Medical", "No Parasite Risk", &GM_GetIntestinalParasites, Offsets::ParasitesRisk, false)
+	REGISTER_COMMAND_AS(no_cabin_fever, bool_field_command, "Medical", "No Cabin Fever", &GM_GetCabinFever, Offsets::CabinFeverActive, false)
+	REGISTER_COMMAND_AS(no_cabin_fever_risk, bool_field_command, "Medical", "No Cabin Fever Risk", &GM_GetCabinFever, Offsets::CabinFeverRiskActive, false)
+	REGISTER_COMMAND_AS(blood_loss_no_damage, bool_field_command, "Medical", "No Blood Loss", &GM_GetBloodLoss, Offsets::BloodLossForceNoDamage, true)
+	REGISTER_COMMAND_AS(wrist_no_sprain, bool_field_command, "Medical", "No Sprained Wrist", &GM_GetSprainedWrist, Offsets::SprainedWristNoSprainForced, true)
+	REGISTER_COMMAND_AS(no_suffocation, bool_field_command, "Medical", "No Suffocation", &GM_GetSuffocating, Offsets::SuffocatingBlock, true)
+	REGISTER_COMMAND_AS(well_fed_on, bool_field_command, "Medical", "Well Fed", &GM_GetWellFed, Offsets::WellFedActive, true)
+	REGISTER_COMMAND_AS(sprain_protection_on, bool_field_command, "Medical", "Sprain Protection", &GM_GetSprainProtection, Offsets::SprainProtectionHas, true)
 
-	REGISTER_FEATURE_AS(NoInfection, ClearListsFieldFeature, "Medical", "No Infection", &GM_GetInfection,
+	REGISTER_COMMAND_AS(no_infection, clear_lists_command, "Medical", "No Infection", &GM_GetInfection,
 		{ Offsets::InfectionLocations, Offsets::InfectionElapsedHours })
-	REGISTER_FEATURE_AS(NoInfectionRisk, ClearListsFieldFeature, "Medical", "No Infection Risk", &GM_GetInfectionRisk,
+	REGISTER_COMMAND_AS(no_infection_risk, clear_lists_command, "Medical", "No Infection Risk", &GM_GetInfectionRisk,
 		{ Offsets::InfectionRiskLocations, Offsets::InfectionRiskElapsedHours })
-	REGISTER_FEATURE_AS(NoSprainedAnkle, ClearListsFieldFeature, "Medical", "No Sprained Ankle", &GM_GetSprainedAnkle,
+	REGISTER_COMMAND_AS(no_sprained_ankle, clear_lists_command, "Medical", "No Sprained Ankle", &GM_GetSprainedAnkle,
 		{ Offsets::SprainedAnkleLocations, Offsets::SprainedAnkleElapsedHours })
-	REGISTER_FEATURE_AS(NoAllSprains, ClearListsFieldFeature, "Medical", "No Sprains (Wrist)", &GM_GetSprainedWrist,
+	REGISTER_COMMAND_AS(no_all_sprains, clear_lists_command, "Medical", "No Sprains (Wrist)", &GM_GetSprainedWrist,
 		{ Offsets::SprainedWristLocations })
-	REGISTER_FEATURE_AS(NoBrokenRib, ClearListsFieldFeature, "Medical", "No Broken Ribs", &GM_GetBrokenRib,
+	REGISTER_COMMAND_AS(no_broken_rib, clear_lists_command, "Medical", "No Broken Ribs", &GM_GetBrokenRib,
 		{ Offsets::BrokenRibLocations })
 
-	REGISTER_FEATURE_AS(CureAllAction, ActionFeature, "Medical", "Cure All Afflictions", CureAllAfflictions)
+	REGISTER_COMMAND_AS(cure_all_action, action_command, "Medical", "Cure All Afflictions", CureAllAfflictions)
 }

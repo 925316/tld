@@ -15,12 +15,12 @@ namespace
 			});
 	}
 
-	class ClothingNoDamageFeature : public Feature
+	class clothing_no_damage : public command
 	{
 	public:
-		ClothingNoDamageFeature() : Feature("Equipment", "Clothing No Damage") {}
+		clothing_no_damage() : command("Equipment", "Clothing No Damage") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachClothing([](void* c)
 				{
@@ -31,5 +31,5 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(ClothingNoDamageFeature)
+	REGISTER_COMMAND(clothing_no_damage)
 }

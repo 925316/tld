@@ -4,12 +4,12 @@
 
 namespace
 {
-	class ForageNoHpLossFeature : public Feature
+	class forage_no_hp_loss : public command
 	{
 	public:
-		ForageNoHpLossFeature() : Feature("Crafting", "Forage No HP Loss") {}
+		forage_no_hp_loss() : command("Crafting", "Forage No HP Loss") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearForageItem, [](void* forage)
 				{
@@ -18,12 +18,12 @@ namespace
 		}
 	};
 
-	class ForageRateFeature : public Feature
+	class forage_rate : public command
 	{
 	public:
-		ForageRateFeature() : Feature("Crafting", "Forage Rate") {}
+		forage_rate() : command("Crafting", "Forage Rate") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearForageItem, [&](void* forage)
 				{
@@ -36,18 +36,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Units/hour", &m_rate, 0.0f, 20.0f, "%.1f"); }
+		void on_menu() override { ImGui::SliderFloat("Units/hour", &m_rate, 0.0f, 20.0f, "%.1f"); }
 
 	private:
 		float m_rate = 5.0f;
 	};
 
-	class InstantBreakDownFeature : public Feature
+	class instant_break_down : public command
 	{
 	public:
-		InstantBreakDownFeature() : Feature("Crafting", "Instant Break Down") {}
+		instant_break_down() : command("Crafting", "Instant Break Down") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearBreakDownItem, [](void* bd)
 				{
@@ -56,12 +56,12 @@ namespace
 		}
 	};
 
-	class InstantMillFeature : public Feature
+	class instant_mill : public command
 	{
 	public:
-		InstantMillFeature() : Feature("Crafting", "Instant Mill Repair") {}
+		instant_mill() : command("Crafting", "Instant Mill Repair") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearMillable, [](void* mill)
 				{
@@ -72,12 +72,12 @@ namespace
 		}
 	};
 
-	class SmashNoLossFeature : public Feature
+	class smash_no_loss : public command
 	{
 	public:
-		SmashNoLossFeature() : Feature("Crafting", "Smash No Condition Loss") {}
+		smash_no_loss() : command("Crafting", "Smash No Condition Loss") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearSmashableItem, [](void* smash)
 				{
@@ -89,9 +89,9 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(ForageNoHpLossFeature)
-	REGISTER_FEATURE(ForageRateFeature)
-	REGISTER_FEATURE(InstantBreakDownFeature)
-	REGISTER_FEATURE(InstantMillFeature)
-	REGISTER_FEATURE(SmashNoLossFeature)
+	REGISTER_COMMAND(forage_no_hp_loss)
+	REGISTER_COMMAND(forage_rate)
+	REGISTER_COMMAND(instant_break_down)
+	REGISTER_COMMAND(instant_mill)
+	REGISTER_COMMAND(smash_no_loss)
 }

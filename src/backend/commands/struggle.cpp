@@ -4,12 +4,12 @@
 namespace
 {
 	// Zeroes every damage scalar applied to the player during a struggle.
-	class NoStruggleDamageFeature : public Feature
+	class no_struggle_damage : public command
 	{
 	public:
-		NoStruggleDamageFeature() : Feature("Combat", "No Struggle Damage") {}
+		no_struggle_damage() : command("Combat", "No Struggle Damage") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* s = Comp(&GM_GetPlayerStruggle);
 			if (!s) return;
@@ -27,12 +27,12 @@ namespace
 		}
 	};
 
-	class NoKnockoutFeature : public Feature
+	class no_knockout : public command
 	{
 	public:
-		NoKnockoutFeature() : Feature("Combat", "No Struggle Knockout") {}
+		no_knockout() : command("Combat", "No Struggle Knockout") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* s = Comp(&GM_GetPlayerStruggle);
 			if (!s) return;
@@ -43,17 +43,17 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(NoStruggleDamageFeature)
-	REGISTER_FEATURE(NoKnockoutFeature)
+	REGISTER_COMMAND(no_struggle_damage)
+	REGISTER_COMMAND(no_knockout)
 
-	REGISTER_FEATURE_AS(PredatorFleesOnHit, FloatFieldFeature, "Combat", "Predator Flees On Hit",
+	REGISTER_COMMAND_AS(predator_flees_on_hit, float_field_command, "Combat", "Predator Flees On Hit",
 		&GM_GetPlayerStruggle, Offsets::StruggleFleeChanceOnHit, 1.0f)
-	REGISTER_FEATURE_AS(PredatorFleesOnShot, FloatFieldFeature, "Combat", "Predator Flees On Shot",
+	REGISTER_COMMAND_AS(predator_flees_on_shot, float_field_command, "Combat", "Predator Flees On Shot",
 		&GM_GetPlayerStruggle, Offsets::StruggleFleeChanceOnShot, 1.0f)
-	REGISTER_FEATURE_AS(DisableStruggleSystem, BoolFieldFeature, "Combat", "Disable Struggle System",
+	REGISTER_COMMAND_AS(disable_struggle_system, bool_field_command, "Combat", "Disable Struggle System",
 		&GM_GetPlayerStruggle, Offsets::StruggleSystemEnabled, false)
-	REGISTER_FEATURE_AS(StruggleBearConditionLoss, SliderFloatFeature, "Combat", "Bear Attack Condition Loss %",
+	REGISTER_COMMAND_AS(struggle_bear_condition_loss, float_slider_command, "Combat", "Bear Attack Condition Loss %",
 		&GM_GetPlayerStruggle, Offsets::StruggleBearConditionLoss, 0.0f, 0.0f, 100.0f, "%.0f%%")
-	REGISTER_FEATURE_AS(StruggleWolfDamage, SliderFloatFeature, "Combat", "Wolf Damage/Second",
+	REGISTER_COMMAND_AS(struggle_wolf_damage, float_slider_command, "Combat", "Wolf Damage/Second",
 		&GM_GetPlayerStruggle, Offsets::StruggleWolfDamagePerSecond, 0.0f, 0.0f, 100.0f, "%.1f")
 }

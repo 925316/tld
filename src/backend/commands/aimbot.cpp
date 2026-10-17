@@ -6,12 +6,12 @@
 
 namespace
 {
-	class AimbotFeature : public Feature
+	class aimbot : public command
 	{
 	public:
-		AimbotFeature() : Feature("Combat", "Aimbot", VK_F6) {}
+		aimbot() : command("Combat", "Aimbot", VK_F6) {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			if (!g_camera.valid || !GetAiEyePos || !SetCameraAngle) return;
 
@@ -62,7 +62,7 @@ namespace
 			SetCameraAngle(fpsCam, curYaw + dyaw * m_smoothing, curPitch + (targetPitch - curPitch) * m_smoothing, nullptr);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("FOV", &m_fov, 1.0f, 45.0f, "%.0f deg");
 			ImGui::SliderFloat("Range", &m_range, 20.0f, 500.0f, "%.0f m");
@@ -75,5 +75,5 @@ namespace
 		float m_smoothing = 0.35f;
 	};
 
-	REGISTER_FEATURE(AimbotFeature)
+	REGISTER_COMMAND(aimbot)
 }

@@ -17,12 +17,12 @@ namespace
 		draw->AddText(ImVec2(screenPos.x, io.DisplaySize.y - screenPos.y), color, text.c_str());
 	}
 
-	class AnimalEspFeature : public Feature
+	class animal_esp : public command
 	{
 	public:
-		AnimalEspFeature() : Feature("ESP", "Animals") {}
+		animal_esp() : command("ESP", "Animals") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* camera = GetMainCamera();
 			if (!camera) return;
@@ -70,7 +70,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::Checkbox("Show HP", &m_showHp);
 			ImGui::SameLine();
@@ -86,12 +86,12 @@ namespace
 		float m_distance = 250.0f;
 	};
 
-	class ItemEspFeature : public Feature
+	class item_esp : public command
 	{
 	public:
-		ItemEspFeature() : Feature("ESP", "Items") {}
+		item_esp() : command("ESP", "Items") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			if (!GetMainCamera()) return;
 
@@ -121,7 +121,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Distance", &m_distance, 10.0f, 1000.0f);
 		}
@@ -130,6 +130,6 @@ namespace
 		float m_distance = 250.0f;
 	};
 
-	REGISTER_FEATURE(AnimalEspFeature)
-	REGISTER_FEATURE(ItemEspFeature)
+	REGISTER_COMMAND(animal_esp)
+	REGISTER_COMMAND(item_esp)
 }

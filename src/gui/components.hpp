@@ -1,6 +1,6 @@
 #pragma once
 
-class Feature;
+class command;
 
 // Reusable overlay widgets. The frontend draws every command through exactly
 // one of these; the backend never touches ImGui itself.
@@ -13,5 +13,5 @@ namespace components
 	bool search_box(char* buffer, size_t size, const char* hint);
 
 	// One row per command: a checkbox for toggles, a button for actions.
-	void command_row(Feature* cmd);
+	void command_row(command* cmd);
 }

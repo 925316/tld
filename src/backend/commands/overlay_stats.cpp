@@ -9,12 +9,12 @@ namespace
 		return obj ? ReadFloat(reinterpret_cast<uintptr_t>(obj), offset) : 0.0f;
 	}
 
-	class PlayerStatsHudFeature : public Feature
+	class player_stats_hud : public command
 	{
 	public:
-		PlayerStatsHudFeature() : Feature("Overlay", "Player Stats HUD") {}
+		player_stats_hud() : command("Overlay", "Player Stats HUD") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			if (!m_visible) return;
 
@@ -48,5 +48,5 @@ namespace
 		bool m_visible = true;
 	};
 
-	REGISTER_FEATURE(PlayerStatsHudFeature)
+	REGISTER_COMMAND(player_stats_hud)
 }

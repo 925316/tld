@@ -3,65 +3,65 @@
 
 namespace
 {
-	std::vector<Feature*>& Features()
+	std::vector<command*>& Features()
 	{
-		static std::vector<Feature*> instance;
+		static std::vector<command*> instance;
 		return instance;
 	}
 }
 
-Feature::Feature(const char* category, const char* name, int toggleKey)
+command::command(const char* category, const char* name, int toggle_key)
 	: m_category(category)
 	, m_name(name)
-	, m_toggleKey(toggleKey)
+	, m_toggle_key(toggle_key)
 {
 }
 
-FeatureRegistrar::FeatureRegistrar(Feature* feature)
+command_registrar::command_registrar(command* feature)
 {
 	Features().push_back(feature);
 }
 
-void Feature::PollToggleKey()
+void command::poll_toggle_key()
 {
-	if (m_toggleKey == 0) return;
+	if (m_toggle_key == 0) return;
 
-	bool down = (GetAsyncKeyState(m_toggleKey) & 0x8000) != 0;
-	if (down && !m_keyWasDown)
+	bool down = (GetAsyncKeyState(m_toggle_key) & 0x8000) != 0;
+	if (down && !m_key_was_down)
 	{
-		enabled = !enabled;
+		m_enabled = !m_enabled;
 	}
-	m_keyWasDown = down;
+	m_key_was_down = down;
 }
 
-namespace FeatureRegistry
+namespace registry
 {
-	void Startup(uintptr_t gameAssemblyBase)
+	void startup(uintptr_t game_assembly_base)
 	{
-		for (Feature* feature : Features())
+		for (command* feature : Features())
 		{
-			feature->OnStartup(gameAssemblyBase);
+			feature->on_startup(game_assembly_base);
 		}
 	}
 
-	void Tick()
+	void tick()
 	{
-		for (Feature* feature : Features())
+		for (command* feature : Features())
 		{
-			bool wasEnabled = feature->enabled;
-			feature->PollToggleKey();
+			bool wasEnabled = feature->is_enabled();
+			feature->poll_toggle_key();
 
-			if (!wasEnabled && feature->enabled) feature->OnEnable();
-			if (wasEnabled && !feature->enabled) feature->OnDisable();
+			if (!wasEnabled && feature->is_enabled()) feature->on_enable();
+			if (wasEnabled && !feature->is_enabled()) feature->on_disable();
 
-			if (feature->enabled)
+			if (feature->is_enabled())
 			{
-				feature->OnTick();
+				feature->on_tick();
 			}
 		}
 	}
 
-	const std::vector<Feature*>& Commands()
+	const std::vector<command*>& commands()
 	{
 		return Features();
 	}

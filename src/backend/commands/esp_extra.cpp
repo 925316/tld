@@ -13,12 +13,12 @@ namespace
 		draw->AddText(ImVec2(screen.x, io.DisplaySize.y - screen.y), color, text.c_str());
 	}
 
-	class CorpseEspFeature : public Feature
+	class corpse_esp : public command
 	{
 	public:
-		CorpseEspFeature() : Feature("ESP", "Corpses") {}
+		corpse_esp() : command("ESP", "Corpses") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* camera = GetMainCamera();
 			if (!camera) return;
@@ -47,7 +47,7 @@ namespace
 				});
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Distance", &m_distance, 10.0f, 1000.0f);
 		}
@@ -56,5 +56,5 @@ namespace
 		float m_distance = 300.0f;
 	};
 
-	REGISTER_FEATURE(CorpseEspFeature)
+	REGISTER_COMMAND(corpse_esp)
 }

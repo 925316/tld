@@ -12,12 +12,12 @@ namespace
 			});
 	}
 
-	class OneHitKillFeature : public Feature
+	class one_hit_kill : public command
 	{
 	public:
-		OneHitKillFeature() : Feature("Animals", "One Hit Kill") {}
+		one_hit_kill() : command("Animals", "One Hit Kill") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			Tracking::AiList().for_each([](void* ai)
 				{
@@ -29,12 +29,12 @@ namespace
 		}
 	};
 
-	class FreezeAnimalsFeature : public Feature
+	class freeze_animals : public command
 	{
 	public:
-		FreezeAnimalsFeature() : Feature("Animals", "Freeze Animals") {}
+		freeze_animals() : command("Animals", "Freeze Animals") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			Tracking::AiList().for_each([](void* ai)
 				{
@@ -46,12 +46,12 @@ namespace
 		}
 	};
 
-	class MaxAiHpFeature : public Feature
+	class max_ai_hp : public command
 	{
 	public:
-		MaxAiHpFeature() : Feature("Animals", "Animals Full HP") {}
+		max_ai_hp() : command("Animals", "Animals Full HP") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			Tracking::AiList().for_each([](void* ai)
 				{
@@ -62,21 +62,21 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(OneHitKillFeature)
-	REGISTER_FEATURE(FreezeAnimalsFeature)
-	REGISTER_FEATURE(MaxAiHpFeature)
-	REGISTER_FEATURE_AS(KillAllAnimalsAction, ActionFeature, "Animals", "Kill All Animals", KillAllAnimals)
+	REGISTER_COMMAND(one_hit_kill)
+	REGISTER_COMMAND(freeze_animals)
+	REGISTER_COMMAND(max_ai_hp)
+	REGISTER_COMMAND_AS(kill_all_animals_action, action_command, "Animals", "Kill All Animals", KillAllAnimals)
 
-	REGISTER_FEATURE_AS(SpawnWolf, ActionFeature, "Animals", "Spawn Wolf", [] { if (Console_SpawnWolf) Console_SpawnWolf(nullptr); })
-	REGISTER_FEATURE_AS(SpawnWolfStarving, ActionFeature, "Animals", "Spawn Starving Wolf", [] { if (Console_SpawnWolfStarving) Console_SpawnWolfStarving(nullptr); })
-	REGISTER_FEATURE_AS(SpawnGreyWolf, ActionFeature, "Animals", "Spawn Grey Wolf", [] { if (Console_SpawnGreyWolf) Console_SpawnGreyWolf(nullptr); })
-	REGISTER_FEATURE_AS(SpawnAuroraWolf, ActionFeature, "Animals", "Spawn Aurora Wolf", [] { if (Console_SpawnAuroraWolf) Console_SpawnAuroraWolf(nullptr); })
-	REGISTER_FEATURE_AS(SpawnBear, ActionFeature, "Animals", "Spawn Bear", [] { if (Console_SpawnBear) Console_SpawnBear(nullptr); })
-	REGISTER_FEATURE_AS(SpawnAuroraBear, ActionFeature, "Animals", "Spawn Aurora Bear", [] { if (Console_SpawnAuroraBear) Console_SpawnAuroraBear(nullptr); })
-	REGISTER_FEATURE_AS(SpawnMoose, ActionFeature, "Animals", "Spawn Moose", [] { if (Console_SpawnMoose) Console_SpawnMoose(nullptr); })
-	REGISTER_FEATURE_AS(SpawnStag, ActionFeature, "Animals", "Spawn Stag", [] { if (Console_SpawnStag) Console_SpawnStag(nullptr); })
-	REGISTER_FEATURE_AS(SpawnDoe, ActionFeature, "Animals", "Spawn Doe", [] { if (Console_SpawnDoe) Console_SpawnDoe(nullptr); })
-	REGISTER_FEATURE_AS(SpawnRabbit, ActionFeature, "Animals", "Spawn Rabbit", [] { if (Console_SpawnRabbit) Console_SpawnRabbit(nullptr); })
-	REGISTER_FEATURE_AS(SpawnPtarmigan, ActionFeature, "Animals", "Spawn Ptarmigan", [] { if (Console_SpawnPtarmigan) Console_SpawnPtarmigan(nullptr); })
-	REGISTER_FEATURE_AS(SpawnCougar, ActionFeature, "Animals", "Spawn Cougar", [] { if (Console_SpawnCougar) Console_SpawnCougar(nullptr); })
+	REGISTER_COMMAND_AS(spawn_wolf, action_command, "Animals", "Spawn Wolf", [] { if (Console_SpawnWolf) Console_SpawnWolf(nullptr); })
+	REGISTER_COMMAND_AS(spawn_wolf_starving, action_command, "Animals", "Spawn Starving Wolf", [] { if (Console_SpawnWolfStarving) Console_SpawnWolfStarving(nullptr); })
+	REGISTER_COMMAND_AS(spawn_grey_wolf, action_command, "Animals", "Spawn Grey Wolf", [] { if (Console_SpawnGreyWolf) Console_SpawnGreyWolf(nullptr); })
+	REGISTER_COMMAND_AS(spawn_aurora_wolf, action_command, "Animals", "Spawn Aurora Wolf", [] { if (Console_SpawnAuroraWolf) Console_SpawnAuroraWolf(nullptr); })
+	REGISTER_COMMAND_AS(spawn_bear, action_command, "Animals", "Spawn Bear", [] { if (Console_SpawnBear) Console_SpawnBear(nullptr); })
+	REGISTER_COMMAND_AS(spawn_aurora_bear, action_command, "Animals", "Spawn Aurora Bear", [] { if (Console_SpawnAuroraBear) Console_SpawnAuroraBear(nullptr); })
+	REGISTER_COMMAND_AS(spawn_moose, action_command, "Animals", "Spawn Moose", [] { if (Console_SpawnMoose) Console_SpawnMoose(nullptr); })
+	REGISTER_COMMAND_AS(spawn_stag, action_command, "Animals", "Spawn Stag", [] { if (Console_SpawnStag) Console_SpawnStag(nullptr); })
+	REGISTER_COMMAND_AS(spawn_doe, action_command, "Animals", "Spawn Doe", [] { if (Console_SpawnDoe) Console_SpawnDoe(nullptr); })
+	REGISTER_COMMAND_AS(spawn_rabbit, action_command, "Animals", "Spawn Rabbit", [] { if (Console_SpawnRabbit) Console_SpawnRabbit(nullptr); })
+	REGISTER_COMMAND_AS(spawn_ptarmigan, action_command, "Animals", "Spawn Ptarmigan", [] { if (Console_SpawnPtarmigan) Console_SpawnPtarmigan(nullptr); })
+	REGISTER_COMMAND_AS(spawn_cougar, action_command, "Animals", "Spawn Cougar", [] { if (Console_SpawnCougar) Console_SpawnCougar(nullptr); })
 }

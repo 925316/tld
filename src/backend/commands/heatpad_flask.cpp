@@ -4,12 +4,12 @@
 
 namespace
 {
-	class HeatPadFeature : public Feature
+	class heat_pad : public command
 	{
 	public:
-		HeatPadFeature() : Feature("Equipment", "Heat Pad Boost") {}
+		heat_pad() : command("Equipment", "Heat Pad Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearHeatPadItem, [&](void* pad)
 				{
@@ -21,18 +21,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Heat", &m_heat, 0.0f, 60.0f, "%.1f"); }
+		void on_menu() override { ImGui::SliderFloat("Heat", &m_heat, 0.0f, 60.0f, "%.1f"); }
 
 	private:
 		float m_heat = 30.0f;
 	};
 
-	class FlaskNoHeatLossFeature : public Feature
+	class flask_no_heat_loss : public command
 	{
 	public:
-		FlaskNoHeatLossFeature() : Feature("Equipment", "Flask No Heat Loss") {}
+		flask_no_heat_loss() : command("Equipment", "Flask No Heat Loss") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearInsulatedFlask, [](void* flask)
 				{
@@ -43,6 +43,6 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(HeatPadFeature)
-	REGISTER_FEATURE(FlaskNoHeatLossFeature)
+	REGISTER_COMMAND(heat_pad)
+	REGISTER_COMMAND(flask_no_heat_loss)
 }

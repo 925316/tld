@@ -5,12 +5,12 @@ namespace
 {
 	// FireManager exposes static List<Campfire> m_Campfires (0x18) and
 	// static List<WoodStove> m_WoodStoves (0x10) through class statics.
-	class CampfiresNeverBurnOutFeature : public Feature
+	class campfires_never_burn_out : public command
 	{
 	public:
-		CampfiresNeverBurnOutFeature() : Feature("Fire", "Campfires Never Burn Out") {}
+		campfires_never_burn_out() : command("Fire", "Campfires Never Burn Out") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* manager = Comp(&GM_GetFireManager);
 			if (!manager) return;
@@ -41,12 +41,12 @@ namespace
 	};
 
 	// Adds fuel time to every live fire so it never runs out.
-	class FiresKeepBurningFeature : public Feature
+	class fires_keep_burning : public command
 	{
 	public:
-		FiresKeepBurningFeature() : Feature("Fire", "Keep Fires Burning") {}
+		fires_keep_burning() : command("Fire", "Keep Fires Burning") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* manager = Comp(&GM_GetFireManager);
 			if (!manager) return;
@@ -70,6 +70,6 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(CampfiresNeverBurnOutFeature)
-	REGISTER_FEATURE(FiresKeepBurningFeature)
+	REGISTER_COMMAND(campfires_never_burn_out)
+	REGISTER_COMMAND(fires_keep_burning)
 }

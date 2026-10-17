@@ -4,22 +4,22 @@
 namespace
 {
 	// Pushes a skill's points high enough to max its tier.
-	class SkillMaxFeature : public Feature
+	class skill_max : public command
 	{
 	public:
-		SkillMaxFeature(const char* name, GameComponentGetter* getter)
-			: Feature("Skills", name)
+		skill_max(const char* name, GameComponentGetter* getter)
+			: command("Skills", name)
 			, m_getter(getter)
 		{
 		}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* skill = Comp(m_getter);
 			if (skill && Skill_SetPoints) Skill_SetPoints(skill, m_points, 0, nullptr);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderInt("Points", &m_points, 100, 500000);
 		}
@@ -45,14 +45,14 @@ namespace
 		}
 	}
 
-	REGISTER_FEATURE_AS(SkillFirestarting, SkillMaxFeature, "Firestarting", &GM_GetSkillFireStarting)
-	REGISTER_FEATURE_AS(SkillCarcassHarvesting, SkillMaxFeature, "Carcass Harvesting", &GM_GetSkillCarcassHarvesting)
-	REGISTER_FEATURE_AS(SkillCooking, SkillMaxFeature, "Cooking", &GM_GetSkillCooking)
-	REGISTER_FEATURE_AS(SkillIceFishing, SkillMaxFeature, "Ice Fishing", &GM_GetSkillIceFishing)
-	REGISTER_FEATURE_AS(SkillRifle, SkillMaxFeature, "Rifle", &GM_GetSkillRifle)
-	REGISTER_FEATURE_AS(SkillArchery, SkillMaxFeature, "Archery", &GM_GetSkillArchery)
-	REGISTER_FEATURE_AS(SkillClothingRepair, SkillMaxFeature, "Clothing Repair", &GM_GetSkillClothingRepair)
-	REGISTER_FEATURE_AS(SkillRevolver, SkillMaxFeature, "Revolver", &GM_GetSkillRevolver)
-	REGISTER_FEATURE_AS(SkillGunsmithing, SkillMaxFeature, "Gunsmithing", &GM_GetSkillGunsmithing)
-	REGISTER_FEATURE_AS(MaxAllSkillsAction, ActionFeature, "Skills", "Max All Skills", MaxAllSkills)
+	REGISTER_COMMAND_AS(skill_firestarting, skill_max, "Firestarting", &GM_GetSkillFireStarting)
+	REGISTER_COMMAND_AS(skill_carcass_harvesting, skill_max, "Carcass Harvesting", &GM_GetSkillCarcassHarvesting)
+	REGISTER_COMMAND_AS(skill_cooking, skill_max, "Cooking", &GM_GetSkillCooking)
+	REGISTER_COMMAND_AS(skill_ice_fishing, skill_max, "Ice Fishing", &GM_GetSkillIceFishing)
+	REGISTER_COMMAND_AS(skill_rifle, skill_max, "Rifle", &GM_GetSkillRifle)
+	REGISTER_COMMAND_AS(skill_archery, skill_max, "Archery", &GM_GetSkillArchery)
+	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &GM_GetSkillClothingRepair)
+	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &GM_GetSkillRevolver)
+	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &GM_GetSkillGunsmithing)
+	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", MaxAllSkills)
 }

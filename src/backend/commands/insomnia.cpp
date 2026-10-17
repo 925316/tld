@@ -3,12 +3,12 @@
 
 namespace
 {
-	class ResistInsomniaFeature : public Feature
+	class resist_insomnia : public command
 	{
 	public:
-		ResistInsomniaFeature() : Feature("Medical", "Resist Insomnia") {}
+		resist_insomnia() : command("Medical", "Resist Insomnia") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* insomnia = Comp(&GM_GetInsomnia);
 			if (!insomnia) return;
@@ -18,5 +18,5 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(ResistInsomniaFeature)
+	REGISTER_COMMAND(resist_insomnia)
 }

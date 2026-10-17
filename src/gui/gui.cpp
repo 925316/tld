@@ -36,7 +36,7 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 	}
 
 	g_camera.Update();
-	FeatureRegistry::Tick();
+	registry::tick();
 
 	renderer::new_frame();
 	if (m_open)

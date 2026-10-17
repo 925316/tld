@@ -20,12 +20,12 @@ namespace
 		return h.find(n) != std::string::npos;
 	}
 
-	bool visible(const Feature* feature)
+	bool visible(const command* feature)
 	{
 		if (g_filter[0] == '\0') return true;
 
-		return contains_ignore_case(feature->Name(), g_filter) ||
-			contains_ignore_case(feature->Category(), g_filter);
+		return contains_ignore_case(feature->name(), g_filter) ||
+			contains_ignore_case(feature->category(), g_filter);
 	}
 
 	bool same_category(const char* a, const char* b)
@@ -48,16 +48,16 @@ namespace views::root
 		// Collect the distinct categories in registration order, then draw each
 		// group so that features sharing a category name always sit together.
 		std::vector<const char*> categories;
-		for (Feature* feature : FeatureRegistry::Commands())
+		for (command* feature : registry::commands())
 		{
 			if (!visible(feature)) continue;
 
 			bool known = false;
 			for (const char* category : categories)
 			{
-				if (same_category(category, feature->Category())) { known = true; break; }
+				if (same_category(category, feature->category())) { known = true; break; }
 			}
-			if (!known) categories.push_back(feature->Category());
+			if (!known) categories.push_back(feature->category());
 		}
 
 		for (const char* category : categories)
@@ -65,10 +65,10 @@ namespace views::root
 			bool open = ImGui::TreeNodeEx(category, ImGuiTreeNodeFlags_DefaultOpen);
 			if (!open) continue;
 
-			for (Feature* feature : FeatureRegistry::Commands())
+			for (command* feature : registry::commands())
 			{
 				if (!visible(feature)) continue;
-				if (!same_category(feature->Category(), category)) continue;
+				if (!same_category(feature->category(), category)) continue;
 
 				components::command_row(feature);
 			}

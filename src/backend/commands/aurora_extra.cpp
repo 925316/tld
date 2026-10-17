@@ -3,12 +3,12 @@
 
 namespace
 {
-	class AuroraCalmWildlifeFeature : public Feature
+	class aurora_calm_wildlife : public command
 	{
 	public:
-		AuroraCalmWildlifeFeature() : Feature("Weather", "Aurora Calm Wildlife") {}
+		aurora_calm_wildlife() : command("Weather", "Aurora Calm Wildlife") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* aurora = Comp(&GM_GetAuroraManager);
 			if (!aurora) return;
@@ -19,14 +19,14 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(AuroraCalmWildlifeFeature)
+	REGISTER_COMMAND(aurora_calm_wildlife)
 
-	REGISTER_FEATURE_AS(AuroraWildlifeDetection, SliderFloatFeature, "Weather", "Aurora Wildlife Detection Scale",
+	REGISTER_COMMAND_AS(aurora_wildlife_detection, float_slider_command, "Weather", "Aurora Wildlife Detection Scale",
 		&GM_GetAuroraManager, Offsets::AuroraWildlifeDetectionScale, 1.0f, 0.0f, 5.0f, "%.2f")
-	REGISTER_FEATURE_AS(AuroraPredatorDamage, SliderFloatFeature, "Weather", "Aurora Predator Damage Scale",
+	REGISTER_COMMAND_AS(aurora_predator_damage, float_slider_command, "Weather", "Aurora Predator Damage Scale",
 		&GM_GetAuroraManager, Offsets::AuroraPredatorInflictDamageScale, 1.0f, 0.0f, 5.0f, "%.2f")
-	REGISTER_FEATURE_AS(AuroraDamageToPredators, SliderFloatFeature, "Weather", "Aurora Damage To Predators Scale",
+	REGISTER_COMMAND_AS(aurora_damage_to_predators, float_slider_command, "Weather", "Aurora Damage To Predators Scale",
 		&GM_GetAuroraManager, Offsets::AuroraDamageToPredatorsScale, 1.0f, 0.0f, 20.0f, "%.2f")
-	REGISTER_FEATURE_AS(AuroraPredatorAttackDistance, SliderFloatFeature, "Weather", "Aurora Predator Attack Distance",
+	REGISTER_COMMAND_AS(aurora_predator_attack_distance, float_slider_command, "Weather", "Aurora Predator Attack Distance",
 		&GM_GetAuroraManager, Offsets::AuroraPredatorAttackDistanceScale, 1.0f, 0.0f, 5.0f, "%.2f")
 }

@@ -14,19 +14,19 @@ inline void* Comp(GameComponentGetter* getter)
 }
 
 // Writes a constant bool into an object field every frame while enabled.
-class BoolFieldFeature : public Feature
+class bool_field_command : public command
 {
 public:
-	BoolFieldFeature(const char* category, const char* name, GameComponentGetter* getter,
-		uintptr_t offset, bool value, int toggleKey = 0)
-		: Feature(category, name, toggleKey)
+	bool_field_command(const char* category, const char* name, GameComponentGetter* getter,
+		uintptr_t offset, bool value, int toggle_key = 0)
+		: command(category, name, toggle_key)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteBool(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
@@ -39,19 +39,19 @@ private:
 };
 
 // Writes a constant float into an object field every frame while enabled.
-class FloatFieldFeature : public Feature
+class float_field_command : public command
 {
 public:
-	FloatFieldFeature(const char* category, const char* name, GameComponentGetter* getter,
+	float_field_command(const char* category, const char* name, GameComponentGetter* getter,
 		uintptr_t offset, float value)
-		: Feature(category, name)
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteFloat(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
@@ -64,19 +64,19 @@ private:
 };
 
 // Writes a constant int into an object field every frame while enabled.
-class IntFieldFeature : public Feature
+class int_field_command : public command
 {
 public:
-	IntFieldFeature(const char* category, const char* name, GameComponentGetter* getter,
+	int_field_command(const char* category, const char* name, GameComponentGetter* getter,
 		uintptr_t offset, int value)
-		: Feature(category, name)
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteInt(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
@@ -89,18 +89,18 @@ private:
 };
 
 // Button that runs a callback once per press.
-class ActionFeature : public Feature
+class action_command : public command
 {
 public:
-	ActionFeature(const char* category, const char* name, std::function<void()> action)
-		: Feature(category, name)
+	action_command(const char* category, const char* name, std::function<void()> action)
+		: command(category, name)
 		, m_action(std::move(action))
 	{
 	}
 
-	bool IsAction() const override { return true; }
+	bool is_action() const override { return true; }
 
-	void OnAction() override
+	void on_action() override
 	{
 		if (m_action) m_action();
 	}
@@ -111,39 +111,39 @@ private:
 
 // Runs one of the game's built-in developer-console commands by RVA.
 // The commands are static void CONSOLE_xxx() methods on ConsoleManager.
-class ConsoleActionFeature : public Feature
+class console_action_command : public command
 {
 public:
-	ConsoleActionFeature(const char* category, const char* name, uintptr_t rva)
-		: Feature(category, name)
+	console_action_command(const char* category, const char* name, uintptr_t rva)
+		: command(category, name)
 		, m_rva(rva)
 	{
 	}
 
-	bool IsAction() const override { return true; }
+	bool is_action() const override { return true; }
 
-	void OnAction() override
+	void on_action() override
 	{
-		if (!g_gameAssemblyBase || m_rva == 0) return;
+		if (!g_game_assembly_base || m_rva == 0) return;
 		using ConsoleFn = void (*)(void*);
-		reinterpret_cast<ConsoleFn>(g_gameAssemblyBase + m_rva)(nullptr);
+		reinterpret_cast<ConsoleFn>(g_game_assembly_base + m_rva)(nullptr);
 	}
 
 private:
 	uintptr_t m_rva;
 };
 
-// Read-only feature (only renders OnMenu widgets / info).
-class InfoFeature : public Feature
+// Read-only feature (only renders on_menu widgets / info).
+class info_command : public command
 {
 public:
-	InfoFeature(const char* category, const char* name, std::function<void()> menu)
-		: Feature(category, name)
+	info_command(const char* category, const char* name, std::function<void()> menu)
+		: command(category, name)
 		, m_menu(std::move(menu))
 	{
 	}
 
-	void OnMenu() override
+	void on_menu() override
 	{
 		if (m_menu) m_menu();
 	}
@@ -153,18 +153,18 @@ private:
 };
 
 // Empties one or more managed List<T> fields every frame while enabled.
-class ClearListsFieldFeature : public Feature
+class clear_lists_command : public command
 {
 public:
-	ClearListsFieldFeature(const char* category, const char* name, GameComponentGetter* getter,
+	clear_lists_command(const char* category, const char* name, GameComponentGetter* getter,
 		std::initializer_list<uintptr_t> offsets)
-		: Feature(category, name)
+		: command(category, name)
 		, m_getter(getter)
 		, m_offsets(offsets)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (!obj) return;
@@ -180,28 +180,28 @@ private:
 };
 
 // Writes a slider-controlled float into an object field every frame.
-class SliderFloatFeature : public Feature
+class float_slider_command : public command
 {
 public:
-	SliderFloatFeature(const char* category, const char* name, GameComponentGetter* getter,
-		uintptr_t offset, float value, float minValue, float maxValue, const char* format = "%.2f")
-		: Feature(category, name)
+	float_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
-		, m_min(minValue)
-		, m_max(maxValue)
+		, m_min(min_value)
+		, m_max(max_value)
 		, m_format(format)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteFloat(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
-	void OnMenu() override
+	void on_menu() override
 	{
 		ImGui::SliderFloat("Value", &m_value, m_min, m_max, m_format);
 	}
@@ -216,27 +216,27 @@ private:
 };
 
 // Writes a slider-controlled int into an object field every frame.
-class SliderIntFeature : public Feature
+class int_slider_command : public command
 {
 public:
-	SliderIntFeature(const char* category, const char* name, GameComponentGetter* getter,
-		uintptr_t offset, int value, int minValue, int maxValue)
-		: Feature(category, name)
+	int_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+		uintptr_t offset, int value, int min_value, int max_value)
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
-		, m_min(minValue)
-		, m_max(maxValue)
+		, m_min(min_value)
+		, m_max(max_value)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteInt(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
-	void OnMenu() override
+	void on_menu() override
 	{
 		ImGui::SliderInt("Value", &m_value, m_min, m_max);
 	}
@@ -250,19 +250,19 @@ private:
 };
 
 // Writes a constant bool into a static field (via klass->static_fields).
-class StaticBoolFieldFeature : public Feature
+class static_bool_field_command : public command
 {
 public:
-	StaticBoolFieldFeature(const char* category, const char* name, GameComponentGetter* getter,
+	static_bool_field_command(const char* category, const char* name, GameComponentGetter* getter,
 		uintptr_t offset, bool value)
-		: Feature(category, name)
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteStaticBool(obj, m_offset, m_value);
@@ -275,28 +275,28 @@ private:
 };
 
 // Writes a slider-controlled float into a static field.
-class StaticSliderFloatFeature : public Feature
+class static_float_slider_command : public command
 {
 public:
-	StaticSliderFloatFeature(const char* category, const char* name, GameComponentGetter* getter,
-		uintptr_t offset, float value, float minValue, float maxValue, const char* format = "%.2f")
-		: Feature(category, name)
+	static_float_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
+		: command(category, name)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
-		, m_min(minValue)
-		, m_max(maxValue)
+		, m_min(min_value)
+		, m_max(max_value)
 		, m_format(format)
 	{
 	}
 
-	void OnTick() override
+	void on_tick() override
 	{
 		void* obj = Comp(m_getter);
 		if (obj) WriteStaticFloat(obj, m_offset, m_value);
 	}
 
-	void OnMenu() override
+	void on_menu() override
 	{
 		ImGui::SliderFloat("Value", &m_value, m_min, m_max, m_format);
 	}

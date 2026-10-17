@@ -4,12 +4,12 @@
 
 namespace
 {
-	class SnareChanceFeature : public Feature
+	class snare_chance : public command
 	{
 	public:
-		SnareChanceFeature() : Feature("Crafting", "Snare Always Catches") {}
+		snare_chance() : command("Crafting", "Snare Always Catches") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearSnareItem, [](void* snare)
 				{
@@ -21,12 +21,12 @@ namespace
 		}
 	};
 
-	class SnareNeverBreaksFeature : public Feature
+	class snare_never_breaks : public command
 	{
 	public:
-		SnareNeverBreaksFeature() : Feature("Crafting", "Snare Never Breaks") {}
+		snare_never_breaks() : command("Crafting", "Snare Never Breaks") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearSnareItem, [](void* snare)
 				{
@@ -35,6 +35,6 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(SnareChanceFeature)
-	REGISTER_FEATURE(SnareNeverBreaksFeature)
+	REGISTER_COMMAND(snare_chance)
+	REGISTER_COMMAND(snare_never_breaks)
 }

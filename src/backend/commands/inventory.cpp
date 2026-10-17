@@ -23,12 +23,12 @@ namespace
 	}
 
 	// Manufacturer: sets weight override through the Inventory component.
-	class UnlimitedWeightFeature : public Feature
+	class unlimited_weight : public command
 	{
 	public:
-		UnlimitedWeightFeature() : Feature("Inventory", "Unlimited Weight") {}
+		unlimited_weight() : command("Inventory", "Unlimited Weight") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* inv = Comp(&GM_GetInventory);
 			if (!inv) return;
@@ -39,23 +39,23 @@ namespace
 	};
 
 	// Keeps every tracked gear item at full condition.
-	class RepairAllContinuousFeature : public Feature
+	class repair_all_continuous : public command
 	{
 	public:
-		RepairAllContinuousFeature() : Feature("Inventory", "All Items 100%") {}
+		repair_all_continuous() : command("Inventory", "All Items 100%") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			RepairAllItems();
 		}
 	};
 
-	class NoDecayFeature : public Feature
+	class no_decay : public command
 	{
 	public:
-		NoDecayFeature() : Feature("Inventory", "Items Never Decay") {}
+		no_decay() : command("Inventory", "Items Never Decay") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			Tracking::GearList().for_each([](void* gi)
 				{
@@ -67,19 +67,19 @@ namespace
 		}
 	};
 
-	class SpawnItemFeature : public Feature
+	class spawn_item : public command
 	{
 	public:
-		SpawnItemFeature() : Feature("Inventory", "Spawn Item") {}
+		spawn_item() : command("Inventory", "Spawn Item") {}
 
-		bool IsAction() const override { return true; }
+		bool is_action() const override { return true; }
 
-		void OnAction() override
+		void on_action() override
 		{
 			GiveItem(m_name, m_count);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SetNextItemWidth(220.0f);
 			ImGui::InputTextWithHint("Name", "e.g. GEAR_Knife", m_name, sizeof(m_name));
@@ -91,45 +91,45 @@ namespace
 		int m_count = 1;
 	};
 
-	REGISTER_FEATURE(UnlimitedWeightFeature)
-	REGISTER_FEATURE(RepairAllContinuousFeature)
-	REGISTER_FEATURE(NoDecayFeature)
-	REGISTER_FEATURE(SpawnItemFeature)
+	REGISTER_COMMAND(unlimited_weight)
+	REGISTER_COMMAND(repair_all_continuous)
+	REGISTER_COMMAND(no_decay)
+	REGISTER_COMMAND(spawn_item)
 
-	REGISTER_FEATURE_AS(RepairAllAction, ActionFeature, "Inventory", "Repair All Items", RepairAllItems)
-	REGISTER_FEATURE_AS(AddAllGearAction, ActionFeature, "Inventory", "Add All Gear", [] { if (Console_AddAllGear) Console_AddAllGear(nullptr); })
-	REGISTER_FEATURE_AS(BuffsAddAllAction, ActionFeature, "Inventory", "Add All Buffs", [] { if (Console_BuffsAddAll) Console_BuffsAddAll(nullptr); })
-	REGISTER_FEATURE_AS(ForceWeightAction, ActionFeature, "Inventory", "Force Gear Weight (console)", [] { if (Console_ForceGearWeight) Console_ForceGearWeight(nullptr); })
-	REGISTER_FEATURE_AS(ResetWeightAction, ActionFeature, "Inventory", "Reset Forced Weight", [] { if (Console_ResetForcedGearWeight) Console_ResetForcedGearWeight(nullptr); })
-	REGISTER_FEATURE_AS(DropLitItemAction, ActionFeature, "Inventory", "Drop Lit Item In Hands", [] { if (Console_DropLitItemInHands) Console_DropLitItemInHands(nullptr); })
-	REGISTER_FEATURE_AS(UseBestGearAction, ActionFeature, "Inventory", "Use Best Gear Item", [] { if (Console_UseBestGearItem) Console_UseBestGearItem(nullptr); })
+	REGISTER_COMMAND_AS(repair_all_action, action_command, "Inventory", "Repair All Items", RepairAllItems)
+	REGISTER_COMMAND_AS(add_all_gear_action, action_command, "Inventory", "Add All Gear", [] { if (Console_AddAllGear) Console_AddAllGear(nullptr); })
+	REGISTER_COMMAND_AS(buffs_add_all_action, action_command, "Inventory", "Add All Buffs", [] { if (Console_BuffsAddAll) Console_BuffsAddAll(nullptr); })
+	REGISTER_COMMAND_AS(force_weight_action, action_command, "Inventory", "Force Gear Weight (console)", [] { if (Console_ForceGearWeight) Console_ForceGearWeight(nullptr); })
+	REGISTER_COMMAND_AS(reset_weight_action, action_command, "Inventory", "Reset Forced Weight", [] { if (Console_ResetForcedGearWeight) Console_ResetForcedGearWeight(nullptr); })
+	REGISTER_COMMAND_AS(drop_lit_item_action, action_command, "Inventory", "Drop Lit Item In Hands", [] { if (Console_DropLitItemInHands) Console_DropLitItemInHands(nullptr); })
+	REGISTER_COMMAND_AS(use_best_gear_action, action_command, "Inventory", "Use Best Gear Item", [] { if (Console_UseBestGearItem) Console_UseBestGearItem(nullptr); })
 
-	REGISTER_FEATURE_AS(GiveKnife, ActionFeature, "Inventory", "Give Knife", [] { GiveItem("GEAR_Knife", 1); })
-	REGISTER_FEATURE_AS(GiveHatchet, ActionFeature, "Inventory", "Give Hatchet", [] { GiveItem("GEAR_Hatchet", 1); })
-	REGISTER_FEATURE_AS(GiveHacksaw, ActionFeature, "Inventory", "Give Hacksaw", [] { GiveItem("GEAR_Hacksaw", 1); })
-	REGISTER_FEATURE_AS(GiveHammer, ActionFeature, "Inventory", "Give Hammer", [] { GiveItem("GEAR_Hammer", 1); })
-	REGISTER_FEATURE_AS(GivePrybar, ActionFeature, "Inventory", "Give Prybar", [] { GiveItem("GEAR_Prybar", 1); })
-	REGISTER_FEATURE_AS(GiveRifle, ActionFeature, "Inventory", "Give Rifle", [] { GiveItem("GEAR_Rifle", 1); })
-	REGISTER_FEATURE_AS(GiveRevolver, ActionFeature, "Inventory", "Give Revolver", [] { GiveItem("GEAR_Revolver", 1); })
-	REGISTER_FEATURE_AS(GiveBow, ActionFeature, "Inventory", "Give Bow", [] { GiveItem("GEAR_Bow", 1); })
-	REGISTER_FEATURE_AS(GiveBearSpear, ActionFeature, "Inventory", "Give Bear Spear", [] { GiveItem("GEAR_BearSpear", 1); })
-	REGISTER_FEATURE_AS(GiveFlareGun, ActionFeature, "Inventory", "Give Flare Gun", [] { GiveItem("GEAR_FlareGun", 1); })
-	REGISTER_FEATURE_AS(GiveAmmo, ActionFeature, "Inventory", "Give Rifle Ammo", [] { GiveItem("GEAR_RifleAmmoSingle", 20); })
-	REGISTER_FEATURE_AS(GiveRevolverAmmo, ActionFeature, "Inventory", "Give Revolver Ammo", [] { GiveItem("GEAR_RevolverAmmoSingle", 20); })
-	REGISTER_FEATURE_AS(GiveArrow, ActionFeature, "Inventory", "Give Arrows", [] { GiveItem("GEAR_Arrow", 10); })
-	REGISTER_FEATURE_AS(GiveFlareAmmo, ActionFeature, "Inventory", "Give Flare Shells", [] { GiveItem("GEAR_FlareGunAmmoSingle", 10); })
-	REGISTER_FEATURE_AS(GiveMatches, ActionFeature, "Inventory", "Give Firestriker", [] { GiveItem("GEAR_Firestriker", 1); })
-	REGISTER_FEATURE_AS(GiveFlintSteel, ActionFeature, "Inventory", "Give Flint & Steel", [] { GiveItem("GEAR_FlintAndSteel", 1); })
-	REGISTER_FEATURE_AS(GiveTinder, ActionFeature, "Inventory", "Give Tinder", [] { GiveItem("GEAR_Tinder", 20); })
-	REGISTER_FEATURE_AS(GiveCattailTinder, ActionFeature, "Inventory", "Give Cattail Tinder", [] { GiveItem("GEAR_CattailTinder", 20); })
-	REGISTER_FEATURE_AS(GiveWater, ActionFeature, "Inventory", "Give Water", [] { GiveItem("GEAR_WaterSupplyPotable", 3); })
-	REGISTER_FEATURE_AS(GiveBandage, ActionFeature, "Inventory", "Give Bandages", [] { GiveItem("GEAR_HeavyBandage", 10); })
-	REGISTER_FEATURE_AS(GivePainkillers, ActionFeature, "Inventory", "Give Painkillers", [] { GiveItem("GEAR_BottlePainKillers", 10); })
-	REGISTER_FEATURE_AS(GiveAntibiotics, ActionFeature, "Inventory", "Give Antibiotics", [] { GiveItem("GEAR_BottleAntibiotics", 10); })
-	REGISTER_FEATURE_AS(GiveStim, ActionFeature, "Inventory", "Give Emergency Stim", [] { GiveItem("GEAR_EmergencyStim", 5); })
-	REGISTER_FEATURE_AS(GiveBedRoll, ActionFeature, "Inventory", "Give Bed Roll", [] { GiveItem("GEAR_BedRoll", 1); })
-	REGISTER_FEATURE_AS(GiveRope, ActionFeature, "Inventory", "Give Rope", [] { GiveItem("GEAR_Rope", 5); })
-	REGISTER_FEATURE_AS(GiveLampFuel, ActionFeature, "Inventory", "Give Lamp Fuel", [] { GiveItem("GEAR_LampFuel", 5); })
-	REGISTER_FEATURE_AS(GiveJerrycan, ActionFeature, "Inventory", "Give Jerry Can", [] { GiveItem("GEAR_JerrycanRusty", 1); })
-	REGISTER_FEATURE_AS(GiveGunpowder, ActionFeature, "Inventory", "Give Gunpowder", [] { GiveItem("GEAR_GunpowderCan", 1); })
+	REGISTER_COMMAND_AS(give_knife, action_command, "Inventory", "Give Knife", [] { GiveItem("GEAR_Knife", 1); })
+	REGISTER_COMMAND_AS(give_hatchet, action_command, "Inventory", "Give Hatchet", [] { GiveItem("GEAR_Hatchet", 1); })
+	REGISTER_COMMAND_AS(give_hacksaw, action_command, "Inventory", "Give Hacksaw", [] { GiveItem("GEAR_Hacksaw", 1); })
+	REGISTER_COMMAND_AS(give_hammer, action_command, "Inventory", "Give Hammer", [] { GiveItem("GEAR_Hammer", 1); })
+	REGISTER_COMMAND_AS(give_prybar, action_command, "Inventory", "Give Prybar", [] { GiveItem("GEAR_Prybar", 1); })
+	REGISTER_COMMAND_AS(give_rifle, action_command, "Inventory", "Give Rifle", [] { GiveItem("GEAR_Rifle", 1); })
+	REGISTER_COMMAND_AS(give_revolver, action_command, "Inventory", "Give Revolver", [] { GiveItem("GEAR_Revolver", 1); })
+	REGISTER_COMMAND_AS(give_bow, action_command, "Inventory", "Give Bow", [] { GiveItem("GEAR_Bow", 1); })
+	REGISTER_COMMAND_AS(give_bear_spear, action_command, "Inventory", "Give Bear Spear", [] { GiveItem("GEAR_BearSpear", 1); })
+	REGISTER_COMMAND_AS(give_flare_gun, action_command, "Inventory", "Give Flare Gun", [] { GiveItem("GEAR_FlareGun", 1); })
+	REGISTER_COMMAND_AS(give_ammo, action_command, "Inventory", "Give Rifle Ammo", [] { GiveItem("GEAR_RifleAmmoSingle", 20); })
+	REGISTER_COMMAND_AS(give_revolver_ammo, action_command, "Inventory", "Give Revolver Ammo", [] { GiveItem("GEAR_RevolverAmmoSingle", 20); })
+	REGISTER_COMMAND_AS(give_arrow, action_command, "Inventory", "Give Arrows", [] { GiveItem("GEAR_Arrow", 10); })
+	REGISTER_COMMAND_AS(give_flare_ammo, action_command, "Inventory", "Give Flare Shells", [] { GiveItem("GEAR_FlareGunAmmoSingle", 10); })
+	REGISTER_COMMAND_AS(give_matches, action_command, "Inventory", "Give Firestriker", [] { GiveItem("GEAR_Firestriker", 1); })
+	REGISTER_COMMAND_AS(give_flint_steel, action_command, "Inventory", "Give Flint & Steel", [] { GiveItem("GEAR_FlintAndSteel", 1); })
+	REGISTER_COMMAND_AS(give_tinder, action_command, "Inventory", "Give Tinder", [] { GiveItem("GEAR_Tinder", 20); })
+	REGISTER_COMMAND_AS(give_cattail_tinder, action_command, "Inventory", "Give Cattail Tinder", [] { GiveItem("GEAR_CattailTinder", 20); })
+	REGISTER_COMMAND_AS(give_water, action_command, "Inventory", "Give Water", [] { GiveItem("GEAR_WaterSupplyPotable", 3); })
+	REGISTER_COMMAND_AS(give_bandage, action_command, "Inventory", "Give Bandages", [] { GiveItem("GEAR_HeavyBandage", 10); })
+	REGISTER_COMMAND_AS(give_painkillers, action_command, "Inventory", "Give Painkillers", [] { GiveItem("GEAR_BottlePainKillers", 10); })
+	REGISTER_COMMAND_AS(give_antibiotics, action_command, "Inventory", "Give Antibiotics", [] { GiveItem("GEAR_BottleAntibiotics", 10); })
+	REGISTER_COMMAND_AS(give_stim, action_command, "Inventory", "Give Emergency Stim", [] { GiveItem("GEAR_EmergencyStim", 5); })
+	REGISTER_COMMAND_AS(give_bed_roll, action_command, "Inventory", "Give Bed Roll", [] { GiveItem("GEAR_BedRoll", 1); })
+	REGISTER_COMMAND_AS(give_rope, action_command, "Inventory", "Give Rope", [] { GiveItem("GEAR_Rope", 5); })
+	REGISTER_COMMAND_AS(give_lamp_fuel, action_command, "Inventory", "Give Lamp Fuel", [] { GiveItem("GEAR_LampFuel", 5); })
+	REGISTER_COMMAND_AS(give_jerrycan, action_command, "Inventory", "Give Jerry Can", [] { GiveItem("GEAR_JerrycanRusty", 1); })
+	REGISTER_COMMAND_AS(give_gunpowder, action_command, "Inventory", "Give Gunpowder", [] { GiveItem("GEAR_GunpowderCan", 1); })
 }

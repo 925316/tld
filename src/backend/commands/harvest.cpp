@@ -5,12 +5,12 @@
 namespace
 {
 	// HarvestableManager keeps a static List<Harvestable> m_Harvestables.
-	class HarvestAlwaysReadyFeature : public Feature
+	class harvest_always_ready : public command
 	{
 	public:
-		HarvestAlwaysReadyFeature() : Feature("World", "Harvestables Always Ready") {}
+		harvest_always_ready() : command("World", "Harvestables Always Ready") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachStaticList("HarvestableManager", "m_Harvestables", [](void* harvestable)
 				{
@@ -22,12 +22,12 @@ namespace
 		}
 	};
 
-	class HarvestExtraUnitsFeature : public Feature
+	class harvest_extra_units : public command
 	{
 	public:
-		HarvestExtraUnitsFeature() : Feature("World", "Harvestable Extra Units") {}
+		harvest_extra_units() : command("World", "Harvestable Extra Units") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachStaticList("HarvestableManager", "m_Harvestables", [&](void* harvestable)
 				{
@@ -37,12 +37,12 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderInt("Units", &m_units, 1, 200); }
+		void on_menu() override { ImGui::SliderInt("Units", &m_units, 1, 200); }
 
 	private:
 		int m_units = 50;
 	};
 
-	REGISTER_FEATURE(HarvestAlwaysReadyFeature)
-	REGISTER_FEATURE(HarvestExtraUnitsFeature)
+	REGISTER_COMMAND(harvest_always_ready)
+	REGISTER_COMMAND(harvest_extra_units)
 }

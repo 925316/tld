@@ -23,14 +23,14 @@ namespace
 		PlayerManager_TeleportPlayer(pm, position, g_camera.rotation, nullptr);
 	}
 
-	class TeleportToAnimalFeature : public Feature
+	class teleport_to_animal : public command
 	{
 	public:
-		TeleportToAnimalFeature() : Feature("World", "Teleport To Nearest Animal") {}
+		teleport_to_animal() : command("World", "Teleport To Nearest Animal") {}
 
-		bool IsAction() const override { return true; }
+		bool is_action() const override { return true; }
 
-		void OnAction() override
+		void on_action() override
 		{
 			const Vector3 camPos = g_camera.position;
 			void* best = nullptr;
@@ -56,14 +56,14 @@ namespace
 		}
 	};
 
-	class TeleportForwardFeature : public Feature
+	class teleport_forward : public command
 	{
 	public:
-		TeleportForwardFeature() : Feature("World", "Teleport Forward") {}
+		teleport_forward() : command("World", "Teleport Forward") {}
 
-		bool IsAction() const override { return true; }
+		bool is_action() const override { return true; }
 
-		void OnAction() override
+		void on_action() override
 		{
 			Vector3 forward = g_camera.Forward();
 			Vector3 position = {
@@ -74,7 +74,7 @@ namespace
 			TeleportTo(position);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Distance", &m_distance, 1.0f, 500.0f, "%.0f m");
 		}
@@ -83,14 +83,14 @@ namespace
 		float m_distance = 20.0f;
 	};
 
-	class TeleportUpFeature : public Feature
+	class teleport_up : public command
 	{
 	public:
-		TeleportUpFeature() : Feature("World", "Teleport Up") {}
+		teleport_up() : command("World", "Teleport Up") {}
 
-		bool IsAction() const override { return true; }
+		bool is_action() const override { return true; }
 
-		void OnAction() override
+		void on_action() override
 		{
 			Vector3 position = g_camera.position;
 			position.y += 25.0f;
@@ -98,12 +98,12 @@ namespace
 		}
 	};
 
-	class CorpsesNeverFreezeFeature : public Feature
+	class corpses_never_freeze : public command
 	{
 	public:
-		CorpsesNeverFreezeFeature() : Feature("World", "Corpses Never Freeze") {}
+		corpses_never_freeze() : command("World", "Corpses Never Freeze") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachCorpse([](void* corpse)
 				{
@@ -115,12 +115,12 @@ namespace
 		}
 	};
 
-	class CorpsesNeverDecayFeature : public Feature
+	class corpses_never_decay : public command
 	{
 	public:
-		CorpsesNeverDecayFeature() : Feature("World", "Corpses Never Decay") {}
+		corpses_never_decay() : command("World", "Corpses Never Decay") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachCorpse([](void* corpse)
 				{
@@ -131,12 +131,12 @@ namespace
 		}
 	};
 
-	class CorpsesFreshFeature : public Feature
+	class corpses_fresh : public command
 	{
 	public:
-		CorpsesFreshFeature() : Feature("World", "Corpses 100% Fresh") {}
+		corpses_fresh() : command("World", "Corpses 100% Fresh") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachCorpse([](void* corpse)
 				{
@@ -145,10 +145,10 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(TeleportToAnimalFeature)
-	REGISTER_FEATURE(TeleportForwardFeature)
-	REGISTER_FEATURE(TeleportUpFeature)
-	REGISTER_FEATURE(CorpsesNeverFreezeFeature)
-	REGISTER_FEATURE(CorpsesNeverDecayFeature)
-	REGISTER_FEATURE(CorpsesFreshFeature)
+	REGISTER_COMMAND(teleport_to_animal)
+	REGISTER_COMMAND(teleport_forward)
+	REGISTER_COMMAND(teleport_up)
+	REGISTER_COMMAND(corpses_never_freeze)
+	REGISTER_COMMAND(corpses_never_decay)
+	REGISTER_COMMAND(corpses_fresh)
 }

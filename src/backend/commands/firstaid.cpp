@@ -4,12 +4,12 @@
 
 namespace
 {
-	class FirstAidBoostFeature : public Feature
+	class first_aid_boost : public command
 	{
 	public:
-		FirstAidBoostFeature() : Feature("Medical", "First Aid HP Boost") {}
+		first_aid_boost() : command("Medical", "First Aid HP Boost") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [&](void* aid)
 				{
@@ -17,18 +17,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("HP", &m_hp, 0.0f, 200.0f, "%.0f"); }
+		void on_menu() override { ImGui::SliderFloat("HP", &m_hp, 0.0f, 200.0f, "%.0f"); }
 
 	private:
 		float m_hp = 100.0f;
 	};
 
-	class InstantFirstAidFeature : public Feature
+	class instant_first_aid : public command
 	{
 	public:
-		InstantFirstAidFeature() : Feature("Medical", "Instant First Aid") {}
+		instant_first_aid() : command("Medical", "Instant First Aid") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [](void* aid)
 				{
@@ -37,12 +37,12 @@ namespace
 		}
 	};
 
-	class FreeFirstAidFeature : public Feature
+	class free_first_aid : public command
 	{
 	public:
-		FreeFirstAidFeature() : Feature("Medical", "Free First Aid Use") {}
+		free_first_aid() : command("Medical", "Free First Aid Use") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [](void* aid)
 				{
@@ -51,12 +51,12 @@ namespace
 		}
 	};
 
-	class PurifyWaterFeature : public Feature
+	class purify_water : public command
 	{
 	public:
-		PurifyWaterFeature() : Feature("Medical", "Instant Purify Water") {}
+		purify_water() : command("Medical", "Instant Purify Water") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearPurifyWater, [](void* purify)
 				{
@@ -67,8 +67,8 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(FirstAidBoostFeature)
-	REGISTER_FEATURE(InstantFirstAidFeature)
-	REGISTER_FEATURE(FreeFirstAidFeature)
-	REGISTER_FEATURE(PurifyWaterFeature)
+	REGISTER_COMMAND(first_aid_boost)
+	REGISTER_COMMAND(instant_first_aid)
+	REGISTER_COMMAND(free_first_aid)
+	REGISTER_COMMAND(purify_water)
 }

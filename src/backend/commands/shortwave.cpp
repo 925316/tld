@@ -4,12 +4,12 @@
 
 namespace
 {
-	class ShortwaveRangeFeature : public Feature
+	class shortwave_range : public command
 	{
 	public:
-		ShortwaveRangeFeature() : Feature("World", "Shortwave Max Range") {}
+		shortwave_range() : command("World", "Shortwave Max Range") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearHandheldShortwave, [](void* shortwave)
 				{
@@ -21,5 +21,5 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(ShortwaveRangeFeature)
+	REGISTER_COMMAND(shortwave_range)
 }

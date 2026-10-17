@@ -4,12 +4,12 @@
 
 namespace
 {
-	class BowNoSwayFeature : public Feature
+	class bow_no_sway : public command
 	{
 	public:
-		BowNoSwayFeature() : Feature("Weapons", "Bow No Sway") {}
+		bow_no_sway() : command("Weapons", "Bow No Sway") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearBowItem, [](void* bow)
 				{
@@ -21,12 +21,12 @@ namespace
 		}
 	};
 
-	class BowDamageFeature : public Feature
+	class bow_damage : public command
 	{
 	public:
-		BowDamageFeature() : Feature("Weapons", "Bow Damage Multiplier") {}
+		bow_damage() : command("Weapons", "Bow Damage Multiplier") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearBowItem, [&](void* bow)
 				{
@@ -34,18 +34,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Multiplier", &m_multiplier, 1.0f, 50.0f, "%.1f"); }
+		void on_menu() override { ImGui::SliderFloat("Multiplier", &m_multiplier, 1.0f, 50.0f, "%.1f"); }
 
 	private:
 		float m_multiplier = 10.0f;
 	};
 
-	class ArrowDamageFeature : public Feature
+	class arrow_damage : public command
 	{
 	public:
-		ArrowDamageFeature() : Feature("Weapons", "Arrow Damage") {}
+		arrow_damage() : command("Weapons", "Arrow Damage") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearArrowItem, [&](void* arrow)
 				{
@@ -53,18 +53,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"); }
+		void on_menu() override { ImGui::SliderFloat("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"); }
 
 	private:
 		float m_damage = 100.0f;
 	};
 
-	class ArrowVelocityFeature : public Feature
+	class arrow_velocity : public command
 	{
 	public:
-		ArrowVelocityFeature() : Feature("Weapons", "Arrow Release Velocity") {}
+		arrow_velocity() : command("Weapons", "Arrow Release Velocity") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearArrowItem, [&](void* arrow)
 				{
@@ -72,18 +72,18 @@ namespace
 				});
 		}
 
-		void OnMenu() override { ImGui::SliderFloat("Velocity", &m_velocity, 10.0f, 500.0f, "%.0f"); }
+		void on_menu() override { ImGui::SliderFloat("Velocity", &m_velocity, 10.0f, 500.0f, "%.0f"); }
 
 	private:
 		float m_velocity = 100.0f;
 	};
 
-	class NoBowDegradeFeature : public Feature
+	class no_bow_degrade : public command
 	{
 	public:
-		NoBowDegradeFeature() : Feature("Weapons", "No Bow Degrade") {}
+		no_bow_degrade() : command("Weapons", "No Bow Degrade") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			ForEachGearSubcomponent(Offsets::GearArrowItem, [](void* arrow)
 				{
@@ -92,9 +92,9 @@ namespace
 		}
 	};
 
-	REGISTER_FEATURE(BowNoSwayFeature)
-	REGISTER_FEATURE(BowDamageFeature)
-	REGISTER_FEATURE(ArrowDamageFeature)
-	REGISTER_FEATURE(ArrowVelocityFeature)
-	REGISTER_FEATURE(NoBowDegradeFeature)
+	REGISTER_COMMAND(bow_no_sway)
+	REGISTER_COMMAND(bow_damage)
+	REGISTER_COMMAND(arrow_damage)
+	REGISTER_COMMAND(arrow_velocity)
+	REGISTER_COMMAND(no_bow_degrade)
 }

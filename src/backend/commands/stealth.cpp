@@ -4,12 +4,12 @@
 namespace
 {
 	// Silences footsteps by zeroing the footstep range scales.
-	class SilentFootstepsFeature : public Feature
+	class silent_footsteps : public command
 	{
 	public:
-		SilentFootstepsFeature() : Feature("Stealth", "No Footstep Sound") {}
+		silent_footsteps() : command("Stealth", "No Footstep Sound") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (!pm) return;
@@ -19,12 +19,12 @@ namespace
 		}
 	};
 
-	class UndetectableFeature : public Feature
+	class undetectable : public command
 	{
 	public:
-		UndetectableFeature() : Feature("Stealth", "Invisible To Wildlife") {}
+		undetectable() : command("Stealth", "Invisible To Wildlife") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (!pm) return;
@@ -34,18 +34,18 @@ namespace
 		}
 	};
 
-	class DetectionRangeFeature : public Feature
+	class detection_range : public command
 	{
 	public:
-		DetectionRangeFeature() : Feature("Stealth", "Detection Range Scale") {}
+		detection_range() : command("Stealth", "Detection Range Scale") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (pm) WriteFloat(reinterpret_cast<uintptr_t>(pm), Offsets::DetectionRangeScaleCrouched, m_scale);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Scale", &m_scale, 0.0f, 2.0f, "%.2f");
 		}
@@ -54,12 +54,12 @@ namespace
 		float m_scale = 0.0f;
 	};
 
-	REGISTER_FEATURE(SilentFootstepsFeature)
-	REGISTER_FEATURE(UndetectableFeature)
-	REGISTER_FEATURE(DetectionRangeFeature)
+	REGISTER_COMMAND(silent_footsteps)
+	REGISTER_COMMAND(undetectable)
+	REGISTER_COMMAND(detection_range)
 
-	REGISTER_FEATURE_AS(FootstepRangeCrouched, SliderFloatFeature, "Stealth", "Footstep Range (Crouched)",
+	REGISTER_COMMAND_AS(footstep_range_crouched, float_slider_command, "Stealth", "Footstep Range (Crouched)",
 		&GM_GetPlayerMovement, Offsets::FootStepRangeScaleCrouched, 0.0f, 0.0f, 2.0f, "%.2f")
-	REGISTER_FEATURE_AS(FootstepRangeWalking, SliderFloatFeature, "Stealth", "Footstep Range (Walking)",
+	REGISTER_COMMAND_AS(footstep_range_walking, float_slider_command, "Stealth", "Footstep Range (Walking)",
 		&GM_GetPlayerMovement, Offsets::FootStepRangeScaleWalking, 0.0f, 0.0f, 2.0f, "%.2f")
 }

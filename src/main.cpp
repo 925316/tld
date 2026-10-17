@@ -46,7 +46,7 @@ namespace
 
 		ResolveGameFunctions();
 		Tracking::Install();
-		FeatureRegistry::Startup(g_gameAssemblyBase);
+		registry::startup(g_game_assembly_base);
 
 		g_gui = &g_overlay;
 		MH_EnableHook(MH_ALL_HOOKS);

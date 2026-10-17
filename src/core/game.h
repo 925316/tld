@@ -478,7 +478,7 @@ namespace Offsets
 
 // ---- resolved pointers ----
 
-extern uintptr_t g_gameAssemblyBase;
+extern uintptr_t g_game_assembly_base;
 extern bool g_gameReady;
 
 // RVAs relative to GameAssembly.dll base (sdk/dump.cs, 2026-04 build).

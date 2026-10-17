@@ -15,12 +15,12 @@ namespace
 	}
 
 	// Keeps sprint stamina topped up.
-	class UnlimitedSprintFeature : public Feature
+	class unlimited_sprint : public command
 	{
 	public:
-		UnlimitedSprintFeature() : Feature("Movement", "Unlimited Sprint") {}
+		unlimited_sprint() : command("Movement", "Unlimited Sprint") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (!pm) return;
@@ -29,12 +29,12 @@ namespace
 		}
 	};
 
-	class MoveSpeedFeature : public Feature
+	class move_speed : public command
 	{
 	public:
-		MoveSpeedFeature() : Feature("Movement", "Movement Speed") {}
+		move_speed() : command("Movement", "Movement Speed") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* c = FPSController();
 			if (!c) return;
@@ -43,7 +43,7 @@ namespace
 			WriteFloat(a, Offsets::MotorVelocityMax, m_max);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Min", &m_min, 0.0f, 30.0f, "%.1f");
 			ImGui::SliderFloat("Max", &m_max, 0.5f, 40.0f, "%.1f");
@@ -54,18 +54,18 @@ namespace
 		float m_max = 12.0f;
 	};
 
-	class JumpForceFeature : public Feature
+	class jump_force : public command
 	{
 	public:
-		JumpForceFeature() : Feature("Movement", "Jump Force") {}
+		jump_force() : command("Movement", "Jump Force") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* c = FPSController();
 			if (c) WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::MotorJumpForce, m_force);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Force", &m_force, 0.0f, 30.0f, "%.1f");
 		}
@@ -74,18 +74,18 @@ namespace
 		float m_force = 8.0f;
 	};
 
-	class GravityFeature : public Feature
+	class gravity : public command
 	{
 	public:
-		GravityFeature() : Feature("Movement", "Gravity Scale") {}
+		gravity() : command("Movement", "Gravity Scale") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* c = FPSController();
 			if (c) WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::PhysicsGravityModifier, m_scale);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Gravity", &m_scale, 0.0f, 3.0f, "%.2f");
 		}
@@ -94,36 +94,36 @@ namespace
 		float m_scale = 1.0f;
 	};
 
-	class ForcedMovementFeature : public Feature
+	class forced_movement : public command
 	{
 	public:
-		ForcedMovementFeature() : Feature("Movement", "Force Walk") {}
+		forced_movement() : command("Movement", "Force Walk") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (pm) WriteInt(reinterpret_cast<uintptr_t>(pm), Offsets::PlayerForcedMovement, 2);
 		}
 	};
 
-	class ForceCrouchFeature : public Feature
+	class force_crouch : public command
 	{
 	public:
-		ForceCrouchFeature() : Feature("Movement", "Force Crouch") {}
+		force_crouch() : command("Movement", "Force Crouch") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* pm = Comp(&GM_GetPlayerMovement);
 			if (pm) WriteInt(reinterpret_cast<uintptr_t>(pm), Offsets::PlayerForcedMovement, 1);
 		}
 	};
 
-	class ClimbSpeedFeature : public Feature
+	class climb_speed : public command
 	{
 	public:
-		ClimbSpeedFeature() : Feature("Movement", "Climb Speed") {}
+		climb_speed() : command("Movement", "Climb Speed") {}
 
-		void OnTick() override
+		void on_tick() override
 		{
 			void* c = Comp(&GM_GetPlayerClimbRope);
 			if (!c) return;
@@ -132,7 +132,7 @@ namespace
 			WriteFloat(a, Offsets::ClimbSpeedDownFullyRested, m_speed);
 		}
 
-		void OnMenu() override
+		void on_menu() override
 		{
 			ImGui::SliderFloat("Speed", &m_speed, 0.0f, 20.0f, "%.1f");
 		}
@@ -141,30 +141,30 @@ namespace
 		float m_speed = 3.0f;
 	};
 
-	REGISTER_FEATURE(UnlimitedSprintFeature)
-	REGISTER_FEATURE(MoveSpeedFeature)
-	REGISTER_FEATURE(JumpForceFeature)
-	REGISTER_FEATURE(GravityFeature)
-	REGISTER_FEATURE(ForcedMovementFeature)
-	REGISTER_FEATURE(ForceCrouchFeature)
-	REGISTER_FEATURE(ClimbSpeedFeature)
+	REGISTER_COMMAND(unlimited_sprint)
+	REGISTER_COMMAND(move_speed)
+	REGISTER_COMMAND(jump_force)
+	REGISTER_COMMAND(gravity)
+	REGISTER_COMMAND(forced_movement)
+	REGISTER_COMMAND(force_crouch)
+	REGISTER_COMMAND(climb_speed)
 
-	REGISTER_FEATURE_AS(NoSprintDrain, SliderFloatFeature, "Movement", "Sprint Drain",
+	REGISTER_COMMAND_AS(no_sprint_drain, float_slider_command, "Movement", "Sprint Drain",
 		&GM_GetPlayerMovement, Offsets::SprintStaminaUsagePerSecond, 0.0f, 0.0f, 20.0f, "%.1f")
-	REGISTER_FEATURE_AS(NoFallDamage, FloatFieldFeature, "Movement", "No Fall Damage",
+	REGISTER_COMMAND_AS(no_fall_damage, float_field_command, "Movement", "No Fall Damage",
 		&GM_GetFallDamage, Offsets::FallDamagePerMeter, 0.0f)
-	REGISTER_FEATURE_AS(FallStartHeight, SliderFloatFeature, "Movement", "Fall Damage Height",
+	REGISTER_COMMAND_AS(fall_start_height, float_slider_command, "Movement", "Fall Damage Height",
 		&GM_GetFallDamage, Offsets::FallHeightStartDamage, 999.0f, 0.0f, 999.0f, "%.0f")
-	REGISTER_FEATURE_AS(NoFallClothingDamage, FloatFieldFeature, "Movement", "No Fall Clothing Damage",
+	REGISTER_COMMAND_AS(no_fall_clothing_damage, float_field_command, "Movement", "No Fall Clothing Damage",
 		&GM_GetFallDamage, Offsets::FallClothingDamagePerMeter, 0.0f)
-	REGISTER_FEATURE_AS(RopeNoSlip, FloatFieldFeature, "Movement", "No Rope Slip",
+	REGISTER_COMMAND_AS(rope_no_slip, float_field_command, "Movement", "No Rope Slip",
 		&GM_GetPlayerClimbRope, Offsets::ClimbSlipChanceInitial, 0.0f)
-	REGISTER_FEATURE_AS(RopeNoFall, FloatFieldFeature, "Movement", "No Rope Fall",
+	REGISTER_COMMAND_AS(rope_no_fall, float_field_command, "Movement", "No Rope Fall",
 		&GM_GetPlayerClimbRope, Offsets::ClimbFallChanceInitial, 0.0f)
-	REGISTER_FEATURE_AS(ClimbNoStaminaDrain, FloatFieldFeature, "Movement", "Climb No Stamina Drain",
+	REGISTER_COMMAND_AS(climb_no_stamina_drain, float_field_command, "Movement", "Climb No Stamina Drain",
 		&GM_GetPlayerClimbRope, Offsets::ClimbStaminaDrainUp, 0.0f)
-	REGISTER_FEATURE_AS(NoSprainFromFalls, BoolFieldFeature, "Movement", "No Sprain From Falls",
+	REGISTER_COMMAND_AS(no_sprain_from_falls, bool_field_command, "Movement", "No Sprain From Falls",
 		&GM_GetPlayerMovement, Offsets::PlayerForceNoRandomSprain, true)
-	REGISTER_FEATURE_AS(NoWeightCalorieBurn, FloatFieldFeature, "Movement", "No Weight Calorie Burn",
+	REGISTER_COMMAND_AS(no_weight_calorie_burn, float_field_command, "Movement", "No Weight Calorie Burn",
 		&GM_GetEncumber, Offsets::HourlyCalorieBurnPerKG, 0.0f)
 }
