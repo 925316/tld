@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "core/game.h"
 #include "core/il2cpp_api.h"
+#include "memory/module.hpp"
 
 namespace il2cpp
 {
@@ -24,27 +25,21 @@ namespace il2cpp
 
 	bool initialized = false;
 
-	template<typename T>
-	T load_export(HMODULE module, const char* name)
-	{
-		return reinterpret_cast<T>(GetProcAddress(module, name));
-	}
-
 	bool initialize()
 	{
 		if (initialized) return true;
 
-		HMODULE module = GetModuleHandleA("GameAssembly.dll");
-		if (!module) return false;
+		memory::module game_assembly("GameAssembly.dll");
+		if (!game_assembly.loaded()) return false;
 
-		domain_get = load_export<domain_get_fn>(module, "il2cpp_domain_get");
-		domain_get_assemblies = load_export<domain_get_assemblies_fn>(module, "il2cpp_domain_get_assemblies");
-		assembly_get_image = load_export<assembly_get_image_fn>(module, "il2cpp_assembly_get_image");
-		image_get_name = load_export<image_get_name_fn>(module, "il2cpp_image_get_name");
-		class_from_name = load_export<class_from_name_fn>(module, "il2cpp_class_from_name");
-		class_get_field_from_name = load_export<class_get_field_from_name_fn>(module, "il2cpp_class_get_field_from_name");
-		field_get_offset = load_export<field_get_offset_fn>(module, "il2cpp_field_get_offset");
-		field_static_get_value = load_export<field_static_get_value_fn>(module, "il2cpp_field_static_get_value");
+		domain_get = game_assembly.get_export("il2cpp_domain_get").as<domain_get_fn>();
+		domain_get_assemblies = game_assembly.get_export("il2cpp_domain_get_assemblies").as<domain_get_assemblies_fn>();
+		assembly_get_image = game_assembly.get_export("il2cpp_assembly_get_image").as<assembly_get_image_fn>();
+		image_get_name = game_assembly.get_export("il2cpp_image_get_name").as<image_get_name_fn>();
+		class_from_name = game_assembly.get_export("il2cpp_class_from_name").as<class_from_name_fn>();
+		class_get_field_from_name = game_assembly.get_export("il2cpp_class_get_field_from_name").as<class_get_field_from_name_fn>();
+		field_get_offset = game_assembly.get_export("il2cpp_field_get_offset").as<field_get_offset_fn>();
+		field_static_get_value = game_assembly.get_export("il2cpp_field_static_get_value").as<field_static_get_value_fn>();
 
 		initialized = domain_get && domain_get_assemblies && assembly_get_image && image_get_name &&
 			class_from_name && class_get_field_from_name;

@@ -34,8 +34,6 @@
 
 #include <MinHook.h>
 
-#include "scan_pattern.hpp"
-
 #ifdef min
 #undef min
 #endif

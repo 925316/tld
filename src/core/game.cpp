@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "core/game.h"
+#include "memory/module.hpp"
 
 uintptr_t g_game_assembly_base = 0;
 bool g_game_ready = false;
@@ -148,14 +149,14 @@ static T resolve(uintptr_t base, uintptr_t rva)
 
 bool resolve_game_functions()
 {
-	HMODULE game_assembly = GetModuleHandleA("GameAssembly.dll");
-	if (!game_assembly)
+	memory::module game_assembly("GameAssembly.dll");
+	if (!game_assembly.loaded())
 	{
 		std::cout << "[ERROR] GameAssembly.dll not loaded\n";
 		return false;
 	}
 
-	g_game_assembly_base = reinterpret_cast<uintptr_t>(game_assembly);
+	g_game_assembly_base = game_assembly.begin().address();
 	uintptr_t base = g_game_assembly_base;
 	std::cout << "[INFO] GameAssembly.dll base: 0x" << std::hex << base << std::dec << '\n';
 
@@ -286,8 +287,7 @@ bool resolve_game_functions()
 	render_settings_set_fog_start_distance = resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_start_distance);
 	render_settings_set_fog_end_distance = resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_end_distance);
 
-	il2cpp_string_new = reinterpret_cast<il2cpp_string_new_fn>(
-		GetProcAddress(game_assembly, "il2cpp_string_new"));
+	il2cpp_string_new = game_assembly.get_export("il2cpp_string_new").as<il2cpp_string_new_fn>();
 
 	g_game_ready = get_vp_fps_camera && get_camera_component && get_transform && get_position &&
 		get_rotation && get_game_object && is_active && get_game_object_transform &&
