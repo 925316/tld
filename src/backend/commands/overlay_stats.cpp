@@ -3,10 +3,10 @@
 
 namespace
 {
-	float ReadComponentFloat(GameComponentGetter* getter, uintptr_t offset)
+	float ReadComponentFloat(game_component_getter* getter, uintptr_t offset)
 	{
-		void* obj = Comp(getter);
-		return obj ? ReadFloat(reinterpret_cast<uintptr_t>(obj), offset) : 0.0f;
+		void* obj = comp(getter);
+		return obj ? read_float(reinterpret_cast<uintptr_t>(obj), offset) : 0.0f;
 	}
 
 	class player_stats_hud : public command
@@ -22,24 +22,24 @@ namespace
 			ImGui::SetNextWindowSize(ImVec2(300, 0), ImGuiCond_FirstUseEver);
 			ImGui::Begin("Player Stats", &m_visible, ImGuiWindowFlags_AlwaysAutoResize);
 
-			float hp = ReadComponentFloat(&GetCondition, Offsets::ConditionHP);
-			float maxHp = ReadComponentFloat(&GetCondition, Offsets::ConditionMaxHP);
-			float fatigue = ReadComponentFloat(&GetFatigue, Offsets::CurrentFatigue);
-			float freezing = ReadComponentFloat(&GetFreezing, Offsets::CurrentFreezing);
-			float calories = ReadComponentFloat(&GetHunger, Offsets::CurrentCalories);
-			float maxCalories = ReadComponentFloat(&GetHunger, Offsets::MaxCalories);
-			float thirst = ReadComponentFloat(&GetThirst, Offsets::CurrentThirst);
-			float temperature = ReadComponentFloat(&GM_GetWeather, Offsets::WeatherCurrentTemperature);
-			float wind = ReadComponentFloat(&GM_GetWind, Offsets::WindCurrentMPH);
-			float windChill = ReadComponentFloat(&GM_GetWind, Offsets::WindChill);
+			float hp = ReadComponentFloat(&GetCondition, offsets::condition_hp);
+			float max_hp = ReadComponentFloat(&GetCondition, offsets::condition_max_hp);
+			float fatigue = ReadComponentFloat(&GetFatigue, offsets::current_fatigue);
+			float freezing = ReadComponentFloat(&GetFreezing, offsets::current_freezing);
+			float calories = ReadComponentFloat(&GetHunger, offsets::current_calories);
+			float max_calories = ReadComponentFloat(&GetHunger, offsets::max_calories);
+			float thirst = ReadComponentFloat(&GetThirst, offsets::current_thirst);
+			float temperature = ReadComponentFloat(&gm_get_weather, offsets::weather_current_temperature);
+			float wind = ReadComponentFloat(&gm_get_wind, offsets::wind_current_mph);
+			float wind_chill = ReadComponentFloat(&gm_get_wind, offsets::wind_chill);
 
-			ImGui::Text("HP:        %.1f / %.1f", hp, maxHp);
+			ImGui::Text("HP:        %.1f / %.1f", hp, max_hp);
 			ImGui::Text("Fatigue:   %.1f", fatigue);
 			ImGui::Text("Freezing:  %.1f", freezing);
-			ImGui::Text("Calories:  %.0f / %.0f", calories, maxCalories);
+			ImGui::Text("Calories:  %.0f / %.0f", calories, max_calories);
 			ImGui::Text("Thirst:    %.1f", thirst);
 			ImGui::Text("Temp:      %.1f C", temperature);
-			ImGui::Text("Wind:      %.1f mph (chill %.1f)", wind, windChill);
+			ImGui::Text("Wind:      %.1f mph (chill %.1f)", wind, wind_chill);
 
 			ImGui::End();
 		}

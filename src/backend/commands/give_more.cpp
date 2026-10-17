@@ -6,11 +6,11 @@ namespace
 {
 	void Give(const char* name, int count)
 	{
-		void* pm = Comp(&GetPlayerManager);
-		if (!pm || !PlayerManager_AddItemCONSOLE) return;
-		System_String* str = MakeString(name);
+		void* pm = comp(&GetPlayerManager);
+		if (!pm || !player_manager_add_item_console) return;
+		System_String* str = make_string(name);
 		if (!str) return;
-		PlayerManager_AddItemCONSOLE(pm, str, count, 1.0f, nullptr);
+		player_manager_add_item_console(pm, str, count, 1.0f, nullptr);
 	}
 
 	REGISTER_COMMAND_AS(give_improvised_knife, action_command, "Inventory", "Give Improvised Knife", [] { Give("GEAR_KnifeImprovised", 1); })

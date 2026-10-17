@@ -5,13 +5,13 @@ namespace
 {
 	void* FPSPlayer()
 	{
-		return Comp(&GM_GetVpFPSPlayer);
+		return comp(&gm_get_vp_fps_player);
 	}
 
 	void* FPSCamera()
 	{
 		void* player = FPSPlayer();
-		return player ? ReadPtr(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerCamera) : nullptr;
+		return player ? read_ptr(reinterpret_cast<uintptr_t>(player), offsets::fps_player_camera) : nullptr;
 	}
 
 	class field_of_view : public command
@@ -24,8 +24,8 @@ namespace
 			void* cam = FPSCamera();
 			if (!cam) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(cam);
-			WriteFloat(a, Offsets::CameraRenderingFOV, m_fov);
-			WriteFloat(a, Offsets::CameraUnzoomedFOV, m_fov);
+			write_float(a, offsets::camera_rendering_fov, m_fov);
+			write_float(a, offsets::camera_unzoomed_fov, m_fov);
 		}
 
 		void on_menu() override { ImGui::SliderFloat("FOV", &m_fov, 30.0f, 130.0f, "%.0f"); }
@@ -42,7 +42,7 @@ namespace
 		void on_tick() override
 		{
 			void* cam = FPSCamera();
-			if (cam) WriteFloat(reinterpret_cast<uintptr_t>(cam), Offsets::CameraMouseSensitivity, m_sensitivity);
+			if (cam) write_float(reinterpret_cast<uintptr_t>(cam), offsets::camera_mouse_sensitivity, m_sensitivity);
 		}
 
 		void on_menu() override { ImGui::SliderFloat("Sensitivity", &m_sensitivity, 0.0f, 5.0f, "%.2f"); }
@@ -59,7 +59,7 @@ namespace
 		void on_tick() override
 		{
 			void* cam = FPSCamera();
-			if (cam) WriteFloat(reinterpret_cast<uintptr_t>(cam), Offsets::CameraNearClip, m_clip);
+			if (cam) write_float(reinterpret_cast<uintptr_t>(cam), offsets::camera_near_clip, m_clip);
 		}
 
 		void on_menu() override { ImGui::SliderFloat("Near", &m_clip, 0.01f, 5.0f, "%.2f"); }
@@ -76,7 +76,7 @@ namespace
 		void on_tick() override
 		{
 			void* cam = FPSCamera();
-			if (cam) WriteStaticBool(cam, Offsets::CameraDisableAmbientSwayStatic, true);
+			if (cam) write_static_bool(cam, offsets::camera_disable_ambient_sway_static, true);
 		}
 	};
 
@@ -88,7 +88,7 @@ namespace
 		void on_tick() override
 		{
 			void* player = FPSPlayer();
-			if (player) WriteBool(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerInZoom, true);
+			if (player) write_bool(reinterpret_cast<uintptr_t>(player), offsets::fps_player_in_zoom, true);
 		}
 	};
 
@@ -100,7 +100,7 @@ namespace
 		void on_tick() override
 		{
 			void* player = FPSPlayer();
-			if (player) WriteBool(reinterpret_cast<uintptr_t>(player), Offsets::FPSPlayerAutoWalking, true);
+			if (player) write_bool(reinterpret_cast<uintptr_t>(player), offsets::fps_player_auto_walking, true);
 		}
 	};
 

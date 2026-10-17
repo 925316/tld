@@ -7,36 +7,36 @@ namespace
 {
 	command* g_self = nullptr;
 
-	FireManager_CalculateFireStartSuccess oFireStart = nullptr;
-	PanelRepair_GetChanceSuccess oRepair = nullptr;
-	Examine_RollForActionSuccess oExamine = nullptr;
-	IceFishingHole_OnActiveFishingComplete oFishing = nullptr;
+	fire_manager_calculate_fire_start_success o_fire_start = nullptr;
+	panel_repair_get_chance_success o_repair = nullptr;
+	examine_roll_for_action_success o_examine = nullptr;
+	ice_fishing_hole_on_active_fishing_complete o_fishing = nullptr;
 
-	float __fastcall hkFireStart(void* _this, void* starter, void* fuel, void* accel, void* method)
+	float __fastcall hk_fire_start(void* _this, void* starter, void* fuel, void* accel, void* method)
 	{
 		if (g_self->is_enabled()) return 100.0f;
-		return oFireStart(_this, starter, fuel, accel, method);
+		return o_fire_start(_this, starter, fuel, accel, method);
 	}
 
-	float __fastcall hkRepair(void* _this, void* method)
+	float __fastcall hk_repair(void* _this, void* method)
 	{
 		if (g_self->is_enabled()) return 100.0f;
-		return oRepair(_this, method);
+		return o_repair(_this, method);
 	}
 
-	bool __fastcall hkExamine(void* _this, float baseSkillChance, void* method)
+	bool __fastcall hk_examine(void* _this, float base_skill_chance, void* method)
 	{
 		if (g_self->is_enabled()) return true;
-		return oExamine(_this, baseSkillChance, method);
+		return o_examine(_this, base_skill_chance, method);
 	}
 
-	void __fastcall hkFishing(void* _this, bool success, bool playerCancel, float progress, void* method)
+	void __fastcall hk_fishing(void* _this, bool success, bool player_cancel, float progress, void* method)
 	{
-		if (g_self->is_enabled() && !playerCancel)
+		if (g_self->is_enabled() && !player_cancel)
 		{
 			success = true;
 		}
-		oFishing(_this, success, playerCancel, progress, method);
+		o_fishing(_this, success, player_cancel, progress, method);
 	}
 
 	class always_succeed : public command
@@ -49,10 +49,10 @@ namespace
 
 		void on_startup(uintptr_t) override
 		{
-			InstallHook(Rva::FireManager_CalculateFireStartSuccess, hkFireStart, reinterpret_cast<void**>(&oFireStart), "FireManager.CalculateFireStartSuccess");
-			InstallHook(Rva::PanelRepair_GetChanceSuccess, hkRepair, reinterpret_cast<void**>(&oRepair), "Panel_Repair.GetChanceSuccess");
-			InstallHook(Rva::Examine_RollForActionSuccess, hkExamine, reinterpret_cast<void**>(&oExamine), "Panel_Inventory_Examine.RollForActionSuccess");
-			InstallHook(Rva::IceFishingHole_OnActiveFishingComplete, hkFishing, reinterpret_cast<void**>(&oFishing), "IceFishingHole.OnActiveFishingComplete");
+			install_hook(rva::fire_manager_calculate_fire_start_success, hk_fire_start, reinterpret_cast<void**>(&o_fire_start), "FireManager.CalculateFireStartSuccess");
+			install_hook(rva::panel_repair_get_chance_success, hk_repair, reinterpret_cast<void**>(&o_repair), "Panel_Repair.GetChanceSuccess");
+			install_hook(rva::examine_roll_for_action_success, hk_examine, reinterpret_cast<void**>(&o_examine), "Panel_Inventory_Examine.RollForActionSuccess");
+			install_hook(rva::ice_fishing_hole_on_active_fishing_complete, hk_fishing, reinterpret_cast<void**>(&o_fishing), "IceFishingHole.OnActiveFishingComplete");
 		}
 
 		void on_menu() override

@@ -7,7 +7,7 @@ namespace
 	class skill_max : public command
 	{
 	public:
-		skill_max(const char* name, GameComponentGetter* getter)
+		skill_max(const char* name, game_component_getter* getter)
 			: command("Skills", name)
 			, m_getter(getter)
 		{
@@ -15,8 +15,8 @@ namespace
 
 		void on_tick() override
 		{
-			void* skill = Comp(m_getter);
-			if (skill && Skill_SetPoints) Skill_SetPoints(skill, m_points, 0, nullptr);
+			void* skill = comp(m_getter);
+			if (skill && skill_set_points) skill_set_points(skill, m_points, 0, nullptr);
 		}
 
 		void on_menu() override
@@ -25,34 +25,34 @@ namespace
 		}
 
 	private:
-		GameComponentGetter* m_getter;
+		game_component_getter* m_getter;
 		int m_points = 100000;
 	};
 
 	void MaxAllSkills()
 	{
-		GameComponentGetter* getters[] = {
-			&GM_GetSkillFireStarting, &GM_GetSkillCarcassHarvesting, &GM_GetSkillCooking,
-			&GM_GetSkillIceFishing, &GM_GetSkillRifle, &GM_GetSkillArchery,
-			&GM_GetSkillClothingRepair, &GM_GetSkillRevolver, &GM_GetSkillGunsmithing,
+		game_component_getter* getters[] = {
+			&gm_get_skill_fire_starting, &gm_get_skill_carcass_harvesting, &gm_get_skill_cooking,
+			&gm_get_skill_ice_fishing, &gm_get_skill_rifle, &gm_get_skill_archery,
+			&gm_get_skill_clothing_repair, &gm_get_skill_revolver, &gm_get_skill_gunsmithing,
 		};
-		for (GameComponentGetter* getter : getters)
+		for (game_component_getter* getter : getters)
 		{
-			if (void* skill = Comp(getter))
+			if (void* skill = comp(getter))
 			{
-				if (Skill_SetPoints) Skill_SetPoints(skill, 100000, 0, nullptr);
+				if (skill_set_points) skill_set_points(skill, 100000, 0, nullptr);
 			}
 		}
 	}
 
-	REGISTER_COMMAND_AS(skill_firestarting, skill_max, "Firestarting", &GM_GetSkillFireStarting)
-	REGISTER_COMMAND_AS(skill_carcass_harvesting, skill_max, "Carcass Harvesting", &GM_GetSkillCarcassHarvesting)
-	REGISTER_COMMAND_AS(skill_cooking, skill_max, "Cooking", &GM_GetSkillCooking)
-	REGISTER_COMMAND_AS(skill_ice_fishing, skill_max, "Ice Fishing", &GM_GetSkillIceFishing)
-	REGISTER_COMMAND_AS(skill_rifle, skill_max, "Rifle", &GM_GetSkillRifle)
-	REGISTER_COMMAND_AS(skill_archery, skill_max, "Archery", &GM_GetSkillArchery)
-	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &GM_GetSkillClothingRepair)
-	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &GM_GetSkillRevolver)
-	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &GM_GetSkillGunsmithing)
+	REGISTER_COMMAND_AS(skill_firestarting, skill_max, "Firestarting", &gm_get_skill_fire_starting)
+	REGISTER_COMMAND_AS(skill_carcass_harvesting, skill_max, "Carcass Harvesting", &gm_get_skill_carcass_harvesting)
+	REGISTER_COMMAND_AS(skill_cooking, skill_max, "Cooking", &gm_get_skill_cooking)
+	REGISTER_COMMAND_AS(skill_ice_fishing, skill_max, "Ice Fishing", &gm_get_skill_ice_fishing)
+	REGISTER_COMMAND_AS(skill_rifle, skill_max, "Rifle", &gm_get_skill_rifle)
+	REGISTER_COMMAND_AS(skill_archery, skill_max, "Archery", &gm_get_skill_archery)
+	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &gm_get_skill_clothing_repair)
+	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &gm_get_skill_revolver)
+	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &gm_get_skill_gunsmithing)
 	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", MaxAllSkills)
 }

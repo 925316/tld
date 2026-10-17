@@ -6,9 +6,9 @@ namespace
 {
 	void KillAllAnimals()
 	{
-		Tracking::AiList().for_each([](void* ai)
+		tracking::ai_list().for_each([](void* ai)
 			{
-				if (ai) WriteFloat(reinterpret_cast<uintptr_t>(ai), Offsets::AiCurrentHP, 0.0f);
+				if (ai) write_float(reinterpret_cast<uintptr_t>(ai), offsets::ai_current_hp, 0.0f);
 			});
 	}
 
@@ -19,12 +19,12 @@ namespace
 
 		void on_tick() override
 		{
-			Tracking::AiList().for_each([](void* ai)
+			tracking::ai_list().for_each([](void* ai)
 				{
 					if (!ai) return;
 					uintptr_t a = reinterpret_cast<uintptr_t>(ai);
-					if (ReadFloat(a, Offsets::AiCurrentHP) > 1.0f)
-						WriteFloat(a, Offsets::AiCurrentHP, 1.0f);
+					if (read_float(a, offsets::ai_current_hp) > 1.0f)
+						write_float(a, offsets::ai_current_hp, 1.0f);
 				});
 		}
 	};
@@ -36,12 +36,12 @@ namespace
 
 		void on_tick() override
 		{
-			Tracking::AiList().for_each([](void* ai)
+			tracking::ai_list().for_each([](void* ai)
 				{
 					if (!ai) return;
 					uintptr_t a = reinterpret_cast<uintptr_t>(ai);
-					WriteBool(a, 0xA0, true);                 // m_SpeedForPathfindingOverride
-					WriteFloat(a, Offsets::AiOverrideSpeed, 0.0f);
+					write_bool(a, 0xA0, true);                 // m_SpeedForPathfindingOverride
+					write_float(a, offsets::ai_override_speed, 0.0f);
 				});
 		}
 	};
@@ -53,11 +53,11 @@ namespace
 
 		void on_tick() override
 		{
-			Tracking::AiList().for_each([](void* ai)
+			tracking::ai_list().for_each([](void* ai)
 				{
 					if (!ai) return;
 					uintptr_t a = reinterpret_cast<uintptr_t>(ai);
-					WriteFloat(a, Offsets::AiCurrentHP, ReadFloat(a, Offsets::AiMaxHP));
+					write_float(a, offsets::ai_current_hp, read_float(a, offsets::ai_max_hp));
 				});
 		}
 	};

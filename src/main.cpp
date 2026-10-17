@@ -44,8 +44,8 @@ namespace
 		MH_Initialize();
 		MH_CreateHook(present, hk_present, &g_original_present);
 
-		ResolveGameFunctions();
-		Tracking::Install();
+		resolve_game_functions();
+		tracking::install();
 		registry::startup(g_game_assembly_base);
 
 		g_gui = &g_overlay;

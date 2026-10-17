@@ -11,12 +11,12 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearSnareItem, [](void* snare)
+			for_each_gear_subcomponent(offsets::gear_snare_item, [](void* snare)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(snare);
-					WriteFloat(a, 0x58, 1.0f); // m_ChanceSpawnCarcassOnRoll
-					WriteFloat(a, 0x5C, 0.0f); // m_ChanceBreakOnRoll
-					WriteFloat(a, 0x54, 0.0f); // m_HoursBeforeRoll
+					write_float(a, 0x58, 1.0f); // m_ChanceSpawnCarcassOnRoll
+					write_float(a, 0x5C, 0.0f); // m_ChanceBreakOnRoll
+					write_float(a, 0x54, 0.0f); // m_HoursBeforeRoll
 				});
 		}
 	};
@@ -28,9 +28,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearSnareItem, [](void* snare)
+			for_each_gear_subcomponent(offsets::gear_snare_item, [](void* snare)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(snare), 0x5C, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(snare), 0x5C, 0.0f);
 				});
 		}
 	};

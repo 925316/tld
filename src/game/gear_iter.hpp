@@ -4,14 +4,14 @@
 #include "core/tracking.h"
 
 // Runs func on each tracked gear item that exposes the given subcomponent
-// field (see Offsets::GearXxx).
+// field (see offsets::GearXxx).
 template<typename F>
-inline void ForEachGearSubcomponent(uintptr_t fieldOffset, F&& func)
+inline void for_each_gear_subcomponent(uintptr_t field_offset, F&& func)
 {
-	Tracking::GearList().for_each([&](void* gi)
+	tracking::gear_list().for_each([&](void* gi)
 		{
 			if (!gi) return;
-			void* component = ReadPtr(reinterpret_cast<uintptr_t>(gi), fieldOffset);
+			void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
 			if (component) func(component);
 		});
 }

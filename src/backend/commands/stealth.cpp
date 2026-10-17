@@ -11,11 +11,11 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = Comp(&GM_GetPlayerMovement);
+			void* pm = comp(&gm_get_player_movement);
 			if (!pm) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(pm);
-			WriteFloat(a, Offsets::FootStepRangeScaleCrouched, 0.0f);
-			WriteFloat(a, Offsets::FootStepRangeScaleWalking, 0.0f);
+			write_float(a, offsets::foot_step_range_scale_crouched, 0.0f);
+			write_float(a, offsets::foot_step_range_scale_walking, 0.0f);
 		}
 	};
 
@@ -26,11 +26,11 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = Comp(&GM_GetPlayerMovement);
+			void* pm = comp(&gm_get_player_movement);
 			if (!pm) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(pm);
-			WriteFloat(a, Offsets::DetectionRangeScaleCrouched, 0.0f);
-			WriteFloat(a, Offsets::FootStepRangeScaleWalking, 0.0f);
+			write_float(a, offsets::detection_range_scale_crouched, 0.0f);
+			write_float(a, offsets::foot_step_range_scale_walking, 0.0f);
 		}
 	};
 
@@ -41,8 +41,8 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = Comp(&GM_GetPlayerMovement);
-			if (pm) WriteFloat(reinterpret_cast<uintptr_t>(pm), Offsets::DetectionRangeScaleCrouched, m_scale);
+			void* pm = comp(&gm_get_player_movement);
+			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::detection_range_scale_crouched, m_scale);
 		}
 
 		void on_menu() override
@@ -59,7 +59,7 @@ namespace
 	REGISTER_COMMAND(detection_range)
 
 	REGISTER_COMMAND_AS(footstep_range_crouched, float_slider_command, "Stealth", "Footstep Range (Crouched)",
-		&GM_GetPlayerMovement, Offsets::FootStepRangeScaleCrouched, 0.0f, 0.0f, 2.0f, "%.2f")
+		&gm_get_player_movement, offsets::foot_step_range_scale_crouched, 0.0f, 0.0f, 2.0f, "%.2f")
 	REGISTER_COMMAND_AS(footstep_range_walking, float_slider_command, "Stealth", "Footstep Range (Walking)",
-		&GM_GetPlayerMovement, Offsets::FootStepRangeScaleWalking, 0.0f, 0.0f, 2.0f, "%.2f")
+		&gm_get_player_movement, offsets::foot_step_range_scale_walking, 0.0f, 0.0f, 2.0f, "%.2f")
 }

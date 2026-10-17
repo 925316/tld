@@ -10,18 +10,18 @@ namespace
 
 		void on_tick() override
 		{
-			void* scurvy = Comp(&GM_GetScurvy);
+			void* scurvy = comp(&gm_get_scurvy);
 			if (!scurvy) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(scurvy);
-			WriteFloat(a, Offsets::ScurvyRiskThreshold, 1.0e9f);
-			WriteFloat(a, Offsets::ScurvyCureThreshold, 0.0f);
-			WriteFloat(a, Offsets::ScurvyStaminaDrainMultiplier, 1.0f);
-			WriteFloat(a, Offsets::ScurvyFatigueMultiplier, 1.0f);
+			write_float(a, offsets::scurvy_risk_threshold, 1.0e9f);
+			write_float(a, offsets::scurvy_cure_threshold, 0.0f);
+			write_float(a, offsets::scurvy_stamina_drain_multiplier, 1.0f);
+			write_float(a, offsets::scurvy_fatigue_multiplier, 1.0f);
 		}
 	};
 
 	REGISTER_COMMAND(no_scurvy_impact)
 
 	REGISTER_COMMAND_AS(scurvy_risk_threshold, float_slider_command, "Medical", "Scurvy Risk Threshold",
-		&GM_GetScurvy, Offsets::ScurvyRiskThreshold, 1.0e9f, 0.0f, 1.0e9f, "%.0f")
+		&gm_get_scurvy, offsets::scurvy_risk_threshold, 1.0e9f, 0.0f, 1.0e9f, "%.0f")
 }

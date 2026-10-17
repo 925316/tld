@@ -2,10 +2,10 @@
 
 #include "core/object_list.h"
 
-namespace Tracking
+namespace tracking
 {
-	const ObjectList<void*>& AiList();
-	const ObjectList<void*>& GearList();
+	const ObjectList<void*>& ai_list();
+	const ObjectList<void*>& gear_list();
 
-	void Install();
+	void install();
 }

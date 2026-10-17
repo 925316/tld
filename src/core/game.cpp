@@ -4,17 +4,17 @@
 uintptr_t g_game_assembly_base = 0;
 bool g_gameReady = false;
 
-GameManager_GetVpFPSCamera GetVpFPSCamera = nullptr;
-vp_FPSCamera_GetCameraComponent GetCameraComponent = nullptr;
-Component_get_transform GetTransform = nullptr;
-Transform_get_position GetPosition = nullptr;
-Transform_get_rotation GetRotation = nullptr;
-Component_get_gameObject GetGameObject = nullptr;
-GameObject_get_activeInHierarchy IsActive = nullptr;
-GameObject_get_transform GetGameObjectTransform = nullptr;
-Camera_get_main GetMainCamera = nullptr;
-Camera_WorldToScreenPoint WorldToScreen = nullptr;
-GearItem_get_DisplayName GearItem_GetName = nullptr;
+GameManager_GetVpFPSCamera get_vp_fps_camera = nullptr;
+vp_FPSCamera_GetCameraComponent get_camera_component = nullptr;
+component_get_transform GetTransform = nullptr;
+transform_get_position GetPosition = nullptr;
+transform_get_rotation GetRotation = nullptr;
+component_get_game_object GetGameObject = nullptr;
+game_object_get_active_in_hierarchy IsActive = nullptr;
+game_object_get_transform GetGameObjectTransform = nullptr;
+camera_get_main get_main_camera = nullptr;
+camera_world_to_screen_point world_to_screen = nullptr;
+gear_item_get_display_name GearItem_GetName = nullptr;
 GameManager_GetPlayerManager GetPlayerManager = nullptr;
 GameManager_GetCondition GetCondition = nullptr;
 GameManager_GetFatigue GetFatigue = nullptr;
@@ -22,85 +22,85 @@ GameManager_GetFreezing GetFreezing = nullptr;
 GameManager_GetHunger GetHunger = nullptr;
 GameManager_GetThirst GetThirst = nullptr;
 vp_FPSCamera_SetAngle SetCameraAngle = nullptr;
-BaseAi_GetEyePos GetAiEyePos = nullptr;
+base_ai_get_eye_pos GetAiEyePos = nullptr;
 
 // GameManager component getters
-GameComponentGetter GM_GetVpFPSPlayer = nullptr;
-GameComponentGetter GM_GetUniStorm = nullptr;
-GameComponentGetter GM_GetAuroraManager = nullptr;
-GameComponentGetter GM_GetBurns = nullptr;
-GameComponentGetter GM_GetBurnsElectric = nullptr;
-GameComponentGetter GM_GetBloodLoss = nullptr;
-GameComponentGetter GM_GetBodyHarvestManager = nullptr;
-GameComponentGetter GM_GetBreath = nullptr;
-GameComponentGetter GM_GetBrokenRib = nullptr;
-GameComponentGetter GM_GetCabinFever = nullptr;
-GameComponentGetter GM_GetDysentery = nullptr;
-GameComponentGetter GM_GetEmergencyStim = nullptr;
-GameComponentGetter GM_GetEncumber = nullptr;
-GameComponentGetter GM_GetEnergyBoost = nullptr;
-GameComponentGetter GM_GetExperienceModeManager = nullptr;
-GameComponentGetter GM_GetFireManager = nullptr;
-GameComponentGetter GM_GetFoodPoisoning = nullptr;
-GameComponentGetter GM_GetFrostbite = nullptr;
-GameComponentGetter GM_GetSuffocating = nullptr;
-GameComponentGetter GM_GetHeatSourceManager = nullptr;
-GameComponentGetter GM_GetHeadache = nullptr;
-GameComponentGetter GM_GetHypothermia = nullptr;
-GameComponentGetter GM_GetInfection = nullptr;
-GameComponentGetter GM_GetInfectionRisk = nullptr;
-GameComponentGetter GM_GetIntestinalParasites = nullptr;
-GameComponentGetter GM_GetFallDamage = nullptr;
-GameComponentGetter GM_GetInventory = nullptr;
-GameComponentGetter GM_GetLog = nullptr;
-GameComponentGetter GM_GetPlayerClimbRope = nullptr;
-GameComponentGetter GM_GetPlayerGameStats = nullptr;
-GameComponentGetter GM_GetPlayerKnowledge = nullptr;
-GameComponentGetter GM_GetPlayerMovement = nullptr;
-GameComponentGetter GM_GetPlayerSkills = nullptr;
-GameComponentGetter GM_GetPlayerStruggle = nullptr;
-GameComponentGetter GM_GetPlayerStunned = nullptr;
-GameComponentGetter GM_GetPlayerSwing = nullptr;
-GameComponentGetter GM_GetPlayerVoice = nullptr;
-GameComponentGetter GM_GetRest = nullptr;
-GameComponentGetter GM_GetSkillArchery = nullptr;
-GameComponentGetter GM_GetSkillCarcassHarvesting = nullptr;
-GameComponentGetter GM_GetSkillClothingRepair = nullptr;
-GameComponentGetter GM_GetSkillCooking = nullptr;
-GameComponentGetter GM_GetSkillFireStarting = nullptr;
-GameComponentGetter GM_GetSkillIceFishing = nullptr;
-GameComponentGetter GM_GetSkillRifle = nullptr;
-GameComponentGetter GM_GetSkillRevolver = nullptr;
-GameComponentGetter GM_GetSkillGunsmithing = nullptr;
-GameComponentGetter GM_GetSkillsManager = nullptr;
-GameComponentGetter GM_GetSprainedAnkle = nullptr;
-GameComponentGetter GM_GetSprainedWrist = nullptr;
-GameComponentGetter GM_GetSprainPain = nullptr;
-GameComponentGetter GM_GetSprains = nullptr;
-GameComponentGetter GM_GetAnxiety = nullptr;
-GameComponentGetter GM_GetFear = nullptr;
-GameComponentGetter GM_GetToxicFog = nullptr;
-GameComponentGetter GM_GetStatsManager = nullptr;
-GameComponentGetter GM_GetTimeOfDay = nullptr;
-GameComponentGetter GM_GetWeather = nullptr;
-GameComponentGetter GM_GetWeatherTransition = nullptr;
-GameComponentGetter GM_GetWellFed = nullptr;
-GameComponentGetter GM_GetWillpower = nullptr;
-GameComponentGetter GM_GetWind = nullptr;
-GameComponentGetter GM_GetSprainProtection = nullptr;
-GameComponentGetter GM_GetInsomnia = nullptr;
-GameComponentGetter GM_GetChemicalPoisoning = nullptr;
-GameComponentGetter GM_GetScurvy = nullptr;
+game_component_getter gm_get_vp_fps_player = nullptr;
+game_component_getter gm_get_uni_storm = nullptr;
+game_component_getter gm_get_aurora_manager = nullptr;
+game_component_getter gm_get_burns = nullptr;
+game_component_getter gm_get_burns_electric = nullptr;
+game_component_getter gm_get_blood_loss = nullptr;
+game_component_getter gm_get_body_harvest_manager = nullptr;
+game_component_getter gm_get_breath = nullptr;
+game_component_getter gm_get_broken_rib = nullptr;
+game_component_getter gm_get_cabin_fever = nullptr;
+game_component_getter gm_get_dysentery = nullptr;
+game_component_getter gm_get_emergency_stim = nullptr;
+game_component_getter gm_get_encumber = nullptr;
+game_component_getter gm_get_energy_boost = nullptr;
+game_component_getter gm_get_experience_mode_manager = nullptr;
+game_component_getter gm_get_fire_manager = nullptr;
+game_component_getter gm_get_food_poisoning = nullptr;
+game_component_getter gm_get_frostbite = nullptr;
+game_component_getter gm_get_suffocating = nullptr;
+game_component_getter gm_get_heat_source_manager = nullptr;
+game_component_getter gm_get_headache = nullptr;
+game_component_getter gm_get_hypothermia = nullptr;
+game_component_getter gm_get_infection = nullptr;
+game_component_getter gm_get_infection_risk = nullptr;
+game_component_getter gm_get_intestinal_parasites = nullptr;
+game_component_getter gm_get_fall_damage = nullptr;
+game_component_getter gm_get_inventory = nullptr;
+game_component_getter gm_get_log = nullptr;
+game_component_getter gm_get_player_climb_rope = nullptr;
+game_component_getter gm_get_player_game_stats = nullptr;
+game_component_getter gm_get_player_knowledge = nullptr;
+game_component_getter gm_get_player_movement = nullptr;
+game_component_getter gm_get_player_skills = nullptr;
+game_component_getter gm_get_player_struggle = nullptr;
+game_component_getter gm_get_player_stunned = nullptr;
+game_component_getter gm_get_player_swing = nullptr;
+game_component_getter gm_get_player_voice = nullptr;
+game_component_getter gm_get_rest = nullptr;
+game_component_getter gm_get_skill_archery = nullptr;
+game_component_getter gm_get_skill_carcass_harvesting = nullptr;
+game_component_getter gm_get_skill_clothing_repair = nullptr;
+game_component_getter gm_get_skill_cooking = nullptr;
+game_component_getter gm_get_skill_fire_starting = nullptr;
+game_component_getter gm_get_skill_ice_fishing = nullptr;
+game_component_getter gm_get_skill_rifle = nullptr;
+game_component_getter gm_get_skill_revolver = nullptr;
+game_component_getter gm_get_skill_gunsmithing = nullptr;
+game_component_getter gm_get_skills_manager = nullptr;
+game_component_getter gm_get_sprained_ankle = nullptr;
+game_component_getter gm_get_sprained_wrist = nullptr;
+game_component_getter gm_get_sprain_pain = nullptr;
+game_component_getter gm_get_sprains = nullptr;
+game_component_getter gm_get_anxiety = nullptr;
+game_component_getter gm_get_fear = nullptr;
+game_component_getter gm_get_toxic_fog = nullptr;
+game_component_getter gm_get_stats_manager = nullptr;
+game_component_getter gm_get_time_of_day = nullptr;
+game_component_getter gm_get_weather = nullptr;
+game_component_getter gm_get_weather_transition = nullptr;
+game_component_getter gm_get_well_fed = nullptr;
+game_component_getter gm_get_willpower = nullptr;
+game_component_getter gm_get_wind = nullptr;
+game_component_getter gm_get_sprain_protection = nullptr;
+game_component_getter gm_get_insomnia = nullptr;
+game_component_getter gm_get_chemical_poisoning = nullptr;
+game_component_getter gm_get_scurvy = nullptr;
 
 // game methods
-PlayerManager_AddItemCONSOLE_fn PlayerManager_AddItemCONSOLE = nullptr;
-PlayerManager_TeleportPlayer_fn PlayerManager_TeleportPlayer = nullptr;
-GearItem_SetNormalizedHP_fn GearItem_SetNormalizedHP = nullptr;
-GearItem_GetNormalizedCondition_fn GearItem_GetNormalizedCondition = nullptr;
-GearItem_SetHaltDecay_fn GearItem_SetHaltDecay = nullptr;
-GearItem_SetDecayScale_fn GearItem_SetDecayScale = nullptr;
+PlayerManager_AddItemCONSOLE_fn player_manager_add_item_console = nullptr;
+PlayerManager_TeleportPlayer_fn player_manager_teleport_player = nullptr;
+GearItem_SetNormalizedHP_fn gear_item_set_normalized_hp = nullptr;
+GearItem_GetNormalizedCondition_fn gear_item_get_normalized_condition = nullptr;
+GearItem_SetHaltDecay_fn gear_item_set_halt_decay = nullptr;
+GearItem_SetDecayScale_fn gear_item_set_decay_scale = nullptr;
 Inventory_SetSuppressScentIndicator_fn Inventory_SetSuppressScent = nullptr;
-Skill_SetPoints_fn Skill_SetPoints = nullptr;
+Skill_SetPoints_fn skill_set_points = nullptr;
 ConsoleCommand_fn Console_AddAllGear = nullptr;
 ConsoleCommand_fn Console_BuffsAddAll = nullptr;
 ConsoleCommand_fn Console_ForceGearWeight = nullptr;
@@ -119,22 +119,22 @@ ConsoleCommand_fn Console_SpawnAuroraWolf = nullptr;
 ConsoleCommand_fn Console_SpawnAuroraBear = nullptr;
 ConsoleCommand_fn Console_UseBestGearItem = nullptr;
 ConsoleCommand_fn Console_DropLitItemInHands = nullptr;
-ConsoleCommand_fn GameManager_SaveGame = nullptr;
-ConsoleCommand_fn GameManager_ForceSaveGame = nullptr;
+ConsoleCommand_fn game_manager_save_game = nullptr;
+ConsoleCommand_fn game_manager_force_save_game = nullptr;
 
 WeatherTransition_SetStage_fn WeatherTransition_SetStage = nullptr;
 WeatherTransition_ForceStage_fn WeatherTransition_ForceStage = nullptr;
-ObjectGetter_fn BlueprintManager_GetInstance = nullptr;
-UnlockBlueprint_fn BlueprintManager_UnlockSilent = nullptr;
-RenderBool_fn RenderSettings_SetFog = nullptr;
-RenderFloat_fn RenderSettings_SetAmbientIntensity = nullptr;
-RenderFloat_fn RenderSettings_SetFogDensity = nullptr;
-RenderFloat_fn RenderSettings_SetFogStartDistance = nullptr;
-RenderFloat_fn RenderSettings_SetFogEndDistance = nullptr;
+ObjectGetter_fn blueprint_manager_get_instance = nullptr;
+UnlockBlueprint_fn blueprint_manager_unlock_silent = nullptr;
+RenderBool_fn render_settings_set_fog = nullptr;
+RenderFloat_fn render_settings_set_ambient_intensity = nullptr;
+RenderFloat_fn render_settings_set_fog_density = nullptr;
+RenderFloat_fn render_settings_set_fog_start_distance = nullptr;
+RenderFloat_fn render_settings_set_fog_end_distance = nullptr;
 
-Il2CppStringNew il2cpp_string_new = nullptr;
+il2cpp_string_new_fn il2cpp_string_new = nullptr;
 
-System_String* MakeString(const char* utf8)
+System_String* make_string(const char* utf8)
 {
 	if (!il2cpp_string_new || !utf8) return nullptr;
 	return il2cpp_string_new(utf8);
@@ -146,152 +146,152 @@ static T Resolve(uintptr_t base, uintptr_t rva)
 	return reinterpret_cast<T>(base + rva);
 }
 
-bool ResolveGameFunctions()
+bool resolve_game_functions()
 {
-	HMODULE gameAssembly = GetModuleHandleA("GameAssembly.dll");
-	if (!gameAssembly)
+	HMODULE game_assembly = GetModuleHandleA("GameAssembly.dll");
+	if (!game_assembly)
 	{
 		std::cout << "[ERROR] GameAssembly.dll not loaded\n";
 		return false;
 	}
 
-	g_game_assembly_base = reinterpret_cast<uintptr_t>(gameAssembly);
+	g_game_assembly_base = reinterpret_cast<uintptr_t>(game_assembly);
 	uintptr_t base = g_game_assembly_base;
 	std::cout << "[INFO] GameAssembly.dll base: 0x" << std::hex << base << std::dec << '\n';
 
-	GetVpFPSCamera = Resolve<GameManager_GetVpFPSCamera>(base, Rva::GetVpFPSCamera);
-	GetCameraComponent = Resolve<vp_FPSCamera_GetCameraComponent>(base, Rva::GetCameraComponent);
-	GetTransform = Resolve<Component_get_transform>(base, Rva::Component_get_transform);
-	GetPosition = Resolve<Transform_get_position>(base, Rva::Transform_get_position);
-	GetRotation = Resolve<Transform_get_rotation>(base, Rva::Transform_get_rotation);
-	GetGameObject = Resolve<Component_get_gameObject>(base, Rva::Component_get_gameObject);
-	IsActive = Resolve<GameObject_get_activeInHierarchy>(base, Rva::GameObject_get_activeInHierarchy);
-	GetGameObjectTransform = Resolve<GameObject_get_transform>(base, Rva::GameObject_get_transform);
-	GetMainCamera = Resolve<Camera_get_main>(base, Rva::Camera_get_main);
-	WorldToScreen = Resolve<Camera_WorldToScreenPoint>(base, Rva::Camera_WorldToScreenPoint);
-	GearItem_GetName = Resolve<GearItem_get_DisplayName>(base, Rva::GearItem_get_DisplayName);
-	GetPlayerManager = Resolve<GameManager_GetPlayerManager>(base, Rva::GetPlayerManagerComponent);
-	GetCondition = Resolve<GameManager_GetCondition>(base, Rva::GetConditionComponent);
-	GetFatigue = Resolve<GameManager_GetFatigue>(base, Rva::GetFatigueComponent);
-	GetFreezing = Resolve<GameManager_GetFreezing>(base, Rva::GetFreezingComponent);
-	GetHunger = Resolve<GameManager_GetHunger>(base, Rva::GetHungerComponent);
-	GetThirst = Resolve<GameManager_GetThirst>(base, Rva::GetThirstComponent);
-	SetCameraAngle = Resolve<vp_FPSCamera_SetAngle>(base, Rva::SetAngle);
-	GetAiEyePos = Resolve<BaseAi_GetEyePos>(base, Rva::BaseAi_GetEyePos);
+	get_vp_fps_camera = Resolve<GameManager_GetVpFPSCamera>(base, rva::get_vp_fps_camera);
+	get_camera_component = Resolve<vp_FPSCamera_GetCameraComponent>(base, rva::get_camera_component);
+	GetTransform = Resolve<component_get_transform>(base, rva::component_get_transform);
+	GetPosition = Resolve<transform_get_position>(base, rva::transform_get_position);
+	GetRotation = Resolve<transform_get_rotation>(base, rva::transform_get_rotation);
+	GetGameObject = Resolve<component_get_game_object>(base, rva::component_get_game_object);
+	IsActive = Resolve<game_object_get_active_in_hierarchy>(base, rva::game_object_get_active_in_hierarchy);
+	GetGameObjectTransform = Resolve<game_object_get_transform>(base, rva::game_object_get_transform);
+	get_main_camera = Resolve<camera_get_main>(base, rva::camera_get_main);
+	world_to_screen = Resolve<camera_world_to_screen_point>(base, rva::camera_world_to_screen_point);
+	GearItem_GetName = Resolve<gear_item_get_display_name>(base, rva::gear_item_get_display_name);
+	GetPlayerManager = Resolve<GameManager_GetPlayerManager>(base, rva::get_player_manager_component);
+	GetCondition = Resolve<GameManager_GetCondition>(base, rva::get_condition_component);
+	GetFatigue = Resolve<GameManager_GetFatigue>(base, rva::get_fatigue_component);
+	GetFreezing = Resolve<GameManager_GetFreezing>(base, rva::get_freezing_component);
+	GetHunger = Resolve<GameManager_GetHunger>(base, rva::get_hunger_component);
+	GetThirst = Resolve<GameManager_GetThirst>(base, rva::get_thirst_component);
+	SetCameraAngle = Resolve<vp_FPSCamera_SetAngle>(base, rva::set_angle);
+	GetAiEyePos = Resolve<base_ai_get_eye_pos>(base, rva::base_ai_get_eye_pos);
 
 	// component getters
-	GM_GetUniStorm = Resolve<GameComponentGetter>(base, Rva::GM_GetUniStorm);
-	GM_GetBurns = Resolve<GameComponentGetter>(base, Rva::GM_GetBurns);
-	GM_GetBurnsElectric = Resolve<GameComponentGetter>(base, Rva::GM_GetBurnsElectric);
-	GM_GetBloodLoss = Resolve<GameComponentGetter>(base, Rva::GM_GetBloodLoss);
-	GM_GetBodyHarvestManager = Resolve<GameComponentGetter>(base, Rva::GM_GetBodyHarvestManager);
-	GM_GetBreath = Resolve<GameComponentGetter>(base, Rva::GM_GetBreath);
-	GM_GetBrokenRib = Resolve<GameComponentGetter>(base, Rva::GM_GetBrokenRib);
-	GM_GetCabinFever = Resolve<GameComponentGetter>(base, Rva::GM_GetCabinFever);
-	GM_GetDysentery = Resolve<GameComponentGetter>(base, Rva::GM_GetDysentery);
-	GM_GetEmergencyStim = Resolve<GameComponentGetter>(base, Rva::GM_GetEmergencyStim);
-	GM_GetEncumber = Resolve<GameComponentGetter>(base, Rva::GM_GetEncumber);
-	GM_GetEnergyBoost = Resolve<GameComponentGetter>(base, Rva::GM_GetEnergyBoost);
-	GM_GetExperienceModeManager = Resolve<GameComponentGetter>(base, Rva::GM_GetExperienceModeManager);
-	GM_GetFireManager = Resolve<GameComponentGetter>(base, Rva::GM_GetFireManager);
-	GM_GetFoodPoisoning = Resolve<GameComponentGetter>(base, Rva::GM_GetFoodPoisoning);
-	GM_GetFrostbite = Resolve<GameComponentGetter>(base, Rva::GM_GetFrostbite);
-	GM_GetSuffocating = Resolve<GameComponentGetter>(base, Rva::GM_GetSuffocating);
-	GM_GetHeatSourceManager = Resolve<GameComponentGetter>(base, Rva::GM_GetHeatSourceManager);
-	GM_GetHeadache = Resolve<GameComponentGetter>(base, Rva::GM_GetHeadache);
-	GM_GetHypothermia = Resolve<GameComponentGetter>(base, Rva::GM_GetHypothermia);
-	GM_GetInfection = Resolve<GameComponentGetter>(base, Rva::GM_GetInfection);
-	GM_GetInfectionRisk = Resolve<GameComponentGetter>(base, Rva::GM_GetInfectionRisk);
-	GM_GetIntestinalParasites = Resolve<GameComponentGetter>(base, Rva::GM_GetIntestinalParasites);
-	GM_GetFallDamage = Resolve<GameComponentGetter>(base, Rva::GM_GetFallDamage);
-	GM_GetInventory = Resolve<GameComponentGetter>(base, Rva::GM_GetInventory);
-	GM_GetLog = Resolve<GameComponentGetter>(base, Rva::GM_GetLog);
-	GM_GetPlayerClimbRope = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerClimbRope);
-	GM_GetPlayerGameStats = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerGameStats);
-	GM_GetPlayerKnowledge = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerKnowledge);
-	GM_GetPlayerMovement = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerMovement);
-	GM_GetPlayerSkills = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerSkills);
-	GM_GetPlayerStruggle = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerStruggle);
-	GM_GetPlayerStunned = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerStunned);
-	GM_GetPlayerSwing = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerSwing);
-	GM_GetPlayerVoice = Resolve<GameComponentGetter>(base, Rva::GM_GetPlayerVoice);
-	GM_GetRest = Resolve<GameComponentGetter>(base, Rva::GM_GetRest);
-	GM_GetSkillArchery = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillArchery);
-	GM_GetSkillCarcassHarvesting = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillCarcassHarvesting);
-	GM_GetSkillClothingRepair = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillClothingRepair);
-	GM_GetSkillCooking = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillCooking);
-	GM_GetSkillFireStarting = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillFireStarting);
-	GM_GetSkillIceFishing = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillIceFishing);
-	GM_GetSkillRifle = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillRifle);
-	GM_GetSkillRevolver = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillRevolver);
-	GM_GetSkillGunsmithing = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillGunsmithing);
-	GM_GetSkillsManager = Resolve<GameComponentGetter>(base, Rva::GM_GetSkillsManager);
-	GM_GetSprainedAnkle = Resolve<GameComponentGetter>(base, Rva::GM_GetSprainedAnkle);
-	GM_GetSprainedWrist = Resolve<GameComponentGetter>(base, Rva::GM_GetSprainedWrist);
-	GM_GetSprainPain = Resolve<GameComponentGetter>(base, Rva::GM_GetSprainPain);
-	GM_GetSprains = Resolve<GameComponentGetter>(base, Rva::GM_GetSprains);
-	GM_GetAnxiety = Resolve<GameComponentGetter>(base, Rva::GM_GetAnxiety);
-	GM_GetFear = Resolve<GameComponentGetter>(base, Rva::GM_GetFear);
-	GM_GetToxicFog = Resolve<GameComponentGetter>(base, Rva::GM_GetToxicFog);
-	GM_GetStatsManager = Resolve<GameComponentGetter>(base, Rva::GM_GetStatsManager);
-	GM_GetTimeOfDay = Resolve<GameComponentGetter>(base, Rva::GM_GetTimeOfDay);
-	GM_GetWeather = Resolve<GameComponentGetter>(base, Rva::GM_GetWeather);
-	GM_GetWeatherTransition = Resolve<GameComponentGetter>(base, Rva::GM_GetWeatherTransition);
-	GM_GetWellFed = Resolve<GameComponentGetter>(base, Rva::GM_GetWellFed);
-	GM_GetWillpower = Resolve<GameComponentGetter>(base, Rva::GM_GetWillpower);
-	GM_GetWind = Resolve<GameComponentGetter>(base, Rva::GM_GetWind);
-	GM_GetSprainProtection = Resolve<GameComponentGetter>(base, Rva::GM_GetSprainProtection);
-	GM_GetInsomnia = Resolve<GameComponentGetter>(base, Rva::GM_GetInsomnia);
-	GM_GetChemicalPoisoning = Resolve<GameComponentGetter>(base, Rva::GM_GetChemicalPoisoning);
-	GM_GetScurvy = Resolve<GameComponentGetter>(base, Rva::GM_GetScurvy);
+	gm_get_uni_storm = Resolve<game_component_getter>(base, rva::gm_get_uni_storm);
+	gm_get_burns = Resolve<game_component_getter>(base, rva::gm_get_burns);
+	gm_get_burns_electric = Resolve<game_component_getter>(base, rva::gm_get_burns_electric);
+	gm_get_blood_loss = Resolve<game_component_getter>(base, rva::gm_get_blood_loss);
+	gm_get_body_harvest_manager = Resolve<game_component_getter>(base, rva::gm_get_body_harvest_manager);
+	gm_get_breath = Resolve<game_component_getter>(base, rva::gm_get_breath);
+	gm_get_broken_rib = Resolve<game_component_getter>(base, rva::gm_get_broken_rib);
+	gm_get_cabin_fever = Resolve<game_component_getter>(base, rva::gm_get_cabin_fever);
+	gm_get_dysentery = Resolve<game_component_getter>(base, rva::gm_get_dysentery);
+	gm_get_emergency_stim = Resolve<game_component_getter>(base, rva::gm_get_emergency_stim);
+	gm_get_encumber = Resolve<game_component_getter>(base, rva::gm_get_encumber);
+	gm_get_energy_boost = Resolve<game_component_getter>(base, rva::gm_get_energy_boost);
+	gm_get_experience_mode_manager = Resolve<game_component_getter>(base, rva::gm_get_experience_mode_manager);
+	gm_get_fire_manager = Resolve<game_component_getter>(base, rva::gm_get_fire_manager);
+	gm_get_food_poisoning = Resolve<game_component_getter>(base, rva::gm_get_food_poisoning);
+	gm_get_frostbite = Resolve<game_component_getter>(base, rva::gm_get_frostbite);
+	gm_get_suffocating = Resolve<game_component_getter>(base, rva::gm_get_suffocating);
+	gm_get_heat_source_manager = Resolve<game_component_getter>(base, rva::gm_get_heat_source_manager);
+	gm_get_headache = Resolve<game_component_getter>(base, rva::gm_get_headache);
+	gm_get_hypothermia = Resolve<game_component_getter>(base, rva::gm_get_hypothermia);
+	gm_get_infection = Resolve<game_component_getter>(base, rva::gm_get_infection);
+	gm_get_infection_risk = Resolve<game_component_getter>(base, rva::gm_get_infection_risk);
+	gm_get_intestinal_parasites = Resolve<game_component_getter>(base, rva::gm_get_intestinal_parasites);
+	gm_get_fall_damage = Resolve<game_component_getter>(base, rva::gm_get_fall_damage);
+	gm_get_inventory = Resolve<game_component_getter>(base, rva::gm_get_inventory);
+	gm_get_log = Resolve<game_component_getter>(base, rva::gm_get_log);
+	gm_get_player_climb_rope = Resolve<game_component_getter>(base, rva::gm_get_player_climb_rope);
+	gm_get_player_game_stats = Resolve<game_component_getter>(base, rva::gm_get_player_game_stats);
+	gm_get_player_knowledge = Resolve<game_component_getter>(base, rva::gm_get_player_knowledge);
+	gm_get_player_movement = Resolve<game_component_getter>(base, rva::gm_get_player_movement);
+	gm_get_player_skills = Resolve<game_component_getter>(base, rva::gm_get_player_skills);
+	gm_get_player_struggle = Resolve<game_component_getter>(base, rva::gm_get_player_struggle);
+	gm_get_player_stunned = Resolve<game_component_getter>(base, rva::gm_get_player_stunned);
+	gm_get_player_swing = Resolve<game_component_getter>(base, rva::gm_get_player_swing);
+	gm_get_player_voice = Resolve<game_component_getter>(base, rva::gm_get_player_voice);
+	gm_get_rest = Resolve<game_component_getter>(base, rva::gm_get_rest);
+	gm_get_skill_archery = Resolve<game_component_getter>(base, rva::gm_get_skill_archery);
+	gm_get_skill_carcass_harvesting = Resolve<game_component_getter>(base, rva::gm_get_skill_carcass_harvesting);
+	gm_get_skill_clothing_repair = Resolve<game_component_getter>(base, rva::gm_get_skill_clothing_repair);
+	gm_get_skill_cooking = Resolve<game_component_getter>(base, rva::gm_get_skill_cooking);
+	gm_get_skill_fire_starting = Resolve<game_component_getter>(base, rva::gm_get_skill_fire_starting);
+	gm_get_skill_ice_fishing = Resolve<game_component_getter>(base, rva::gm_get_skill_ice_fishing);
+	gm_get_skill_rifle = Resolve<game_component_getter>(base, rva::gm_get_skill_rifle);
+	gm_get_skill_revolver = Resolve<game_component_getter>(base, rva::gm_get_skill_revolver);
+	gm_get_skill_gunsmithing = Resolve<game_component_getter>(base, rva::gm_get_skill_gunsmithing);
+	gm_get_skills_manager = Resolve<game_component_getter>(base, rva::gm_get_skills_manager);
+	gm_get_sprained_ankle = Resolve<game_component_getter>(base, rva::gm_get_sprained_ankle);
+	gm_get_sprained_wrist = Resolve<game_component_getter>(base, rva::gm_get_sprained_wrist);
+	gm_get_sprain_pain = Resolve<game_component_getter>(base, rva::gm_get_sprain_pain);
+	gm_get_sprains = Resolve<game_component_getter>(base, rva::gm_get_sprains);
+	gm_get_anxiety = Resolve<game_component_getter>(base, rva::gm_get_anxiety);
+	gm_get_fear = Resolve<game_component_getter>(base, rva::gm_get_fear);
+	gm_get_toxic_fog = Resolve<game_component_getter>(base, rva::gm_get_toxic_fog);
+	gm_get_stats_manager = Resolve<game_component_getter>(base, rva::gm_get_stats_manager);
+	gm_get_time_of_day = Resolve<game_component_getter>(base, rva::gm_get_time_of_day);
+	gm_get_weather = Resolve<game_component_getter>(base, rva::gm_get_weather);
+	gm_get_weather_transition = Resolve<game_component_getter>(base, rva::gm_get_weather_transition);
+	gm_get_well_fed = Resolve<game_component_getter>(base, rva::gm_get_well_fed);
+	gm_get_willpower = Resolve<game_component_getter>(base, rva::gm_get_willpower);
+	gm_get_wind = Resolve<game_component_getter>(base, rva::gm_get_wind);
+	gm_get_sprain_protection = Resolve<game_component_getter>(base, rva::gm_get_sprain_protection);
+	gm_get_insomnia = Resolve<game_component_getter>(base, rva::gm_get_insomnia);
+	gm_get_chemical_poisoning = Resolve<game_component_getter>(base, rva::gm_get_chemical_poisoning);
+	gm_get_scurvy = Resolve<game_component_getter>(base, rva::gm_get_scurvy);
 
 	// game methods
-	PlayerManager_AddItemCONSOLE = Resolve<PlayerManager_AddItemCONSOLE_fn>(base, Rva::PlayerManager_AddItemCONSOLE);
-	PlayerManager_TeleportPlayer = Resolve<PlayerManager_TeleportPlayer_fn>(base, Rva::PlayerManager_TeleportPlayer);
-	GearItem_SetNormalizedHP = Resolve<GearItem_SetNormalizedHP_fn>(base, Rva::GearItem_SetNormalizedHP);
-	GearItem_GetNormalizedCondition = Resolve<GearItem_GetNormalizedCondition_fn>(base, Rva::GearItem_GetNormalizedCondition);
-	GearItem_SetHaltDecay = Resolve<GearItem_SetHaltDecay_fn>(base, Rva::GearItem_SetHaltDecay);
-	GearItem_SetDecayScale = Resolve<GearItem_SetDecayScale_fn>(base, Rva::GearItem_SetDecayScale);
-	Inventory_SetSuppressScent = Resolve<Inventory_SetSuppressScentIndicator_fn>(base, Rva::Inventory_SetSuppressScentIndicator);
-	Skill_SetPoints = Resolve<Skill_SetPoints_fn>(base, Rva::Skill_SetPoints);
-	Console_AddAllGear = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_AddAllGear);
-	Console_BuffsAddAll = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_BuffsAddAll);
-	Console_ForceGearWeight = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_ForceGearWeight);
-	Console_ResetForcedGearWeight = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_ResetForcedGearWeight);
-	Console_SpawnBear = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnBear);
-	Console_SpawnDoe = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnDoe);
-	Console_SpawnMoose = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnMoose);
-	Console_SpawnRabbit = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnRabbit);
-	Console_SpawnStag = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnStag);
-	Console_SpawnPtarmigan = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnPtarmigan);
-	Console_SpawnWolf = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnWolf);
-	Console_SpawnWolfStarving = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnWolfStarving);
-	Console_SpawnGreyWolf = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnGreyWolf);
-	Console_SpawnCougar = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnCougar);
-	Console_SpawnAuroraWolf = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnAuroraWolf);
-	Console_SpawnAuroraBear = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_SpawnAuroraBear);
-	Console_UseBestGearItem = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_UseBestGearItem);
-	Console_DropLitItemInHands = Resolve<ConsoleCommand_fn>(base, Rva::ConsoleManager_DropLitItemInHands);
-	GameManager_SaveGame = Resolve<ConsoleCommand_fn>(base, Rva::GameManager_SaveGame);
-	GameManager_ForceSaveGame = Resolve<ConsoleCommand_fn>(base, Rva::GameManager_ForceSaveGame);
-	GM_GetVpFPSPlayer = Resolve<GameComponentGetter>(base, Rva::GM_GetVpFPSPlayer);
-	GM_GetAuroraManager = Resolve<GameComponentGetter>(base, Rva::GM_GetAuroraManager);
-	WeatherTransition_SetStage = Resolve<WeatherTransition_SetStage_fn>(base, Rva::WeatherTransition_ActivateStage);
-	WeatherTransition_ForceStage = Resolve<WeatherTransition_ForceStage_fn>(base, Rva::WeatherTransition_ForceUnmanagedStage);
-	BlueprintManager_GetInstance = Resolve<ObjectGetter_fn>(base, Rva::BlueprintManager_GetInstance);
-	BlueprintManager_UnlockSilent = Resolve<UnlockBlueprint_fn>(base, Rva::BlueprintManager_UnlockSilent);
-	RenderSettings_SetFog = Resolve<RenderBool_fn>(base, Rva::RenderSettings_SetFog);
-	RenderSettings_SetAmbientIntensity = Resolve<RenderFloat_fn>(base, Rva::RenderSettings_SetAmbientIntensity);
-	RenderSettings_SetFogDensity = Resolve<RenderFloat_fn>(base, Rva::RenderSettings_SetFogDensity);
-	RenderSettings_SetFogStartDistance = Resolve<RenderFloat_fn>(base, Rva::RenderSettings_SetFogStartDistance);
-	RenderSettings_SetFogEndDistance = Resolve<RenderFloat_fn>(base, Rva::RenderSettings_SetFogEndDistance);
+	player_manager_add_item_console = Resolve<PlayerManager_AddItemCONSOLE_fn>(base, rva::player_manager_add_item_console);
+	player_manager_teleport_player = Resolve<PlayerManager_TeleportPlayer_fn>(base, rva::player_manager_teleport_player);
+	gear_item_set_normalized_hp = Resolve<GearItem_SetNormalizedHP_fn>(base, rva::gear_item_set_normalized_hp);
+	gear_item_get_normalized_condition = Resolve<GearItem_GetNormalizedCondition_fn>(base, rva::gear_item_get_normalized_condition);
+	gear_item_set_halt_decay = Resolve<GearItem_SetHaltDecay_fn>(base, rva::gear_item_set_halt_decay);
+	gear_item_set_decay_scale = Resolve<GearItem_SetDecayScale_fn>(base, rva::gear_item_set_decay_scale);
+	Inventory_SetSuppressScent = Resolve<Inventory_SetSuppressScentIndicator_fn>(base, rva::inventory_set_suppress_scent_indicator);
+	skill_set_points = Resolve<Skill_SetPoints_fn>(base, rva::skill_set_points);
+	Console_AddAllGear = Resolve<ConsoleCommand_fn>(base, rva::console_manager_add_all_gear);
+	Console_BuffsAddAll = Resolve<ConsoleCommand_fn>(base, rva::console_manager_buffs_add_all);
+	Console_ForceGearWeight = Resolve<ConsoleCommand_fn>(base, rva::console_manager_force_gear_weight);
+	Console_ResetForcedGearWeight = Resolve<ConsoleCommand_fn>(base, rva::console_manager_reset_forced_gear_weight);
+	Console_SpawnBear = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_bear);
+	Console_SpawnDoe = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_doe);
+	Console_SpawnMoose = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_moose);
+	Console_SpawnRabbit = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_rabbit);
+	Console_SpawnStag = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_stag);
+	Console_SpawnPtarmigan = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_ptarmigan);
+	Console_SpawnWolf = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_wolf);
+	Console_SpawnWolfStarving = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_wolf_starving);
+	Console_SpawnGreyWolf = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_grey_wolf);
+	Console_SpawnCougar = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_cougar);
+	Console_SpawnAuroraWolf = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_aurora_wolf);
+	Console_SpawnAuroraBear = Resolve<ConsoleCommand_fn>(base, rva::console_manager_spawn_aurora_bear);
+	Console_UseBestGearItem = Resolve<ConsoleCommand_fn>(base, rva::console_manager_use_best_gear_item);
+	Console_DropLitItemInHands = Resolve<ConsoleCommand_fn>(base, rva::console_manager_drop_lit_item_in_hands);
+	game_manager_save_game = Resolve<ConsoleCommand_fn>(base, rva::game_manager_save_game);
+	game_manager_force_save_game = Resolve<ConsoleCommand_fn>(base, rva::game_manager_force_save_game);
+	gm_get_vp_fps_player = Resolve<game_component_getter>(base, rva::gm_get_vp_fps_player);
+	gm_get_aurora_manager = Resolve<game_component_getter>(base, rva::gm_get_aurora_manager);
+	WeatherTransition_SetStage = Resolve<WeatherTransition_SetStage_fn>(base, rva::weather_transition_activate_stage);
+	WeatherTransition_ForceStage = Resolve<WeatherTransition_ForceStage_fn>(base, rva::weather_transition_force_unmanaged_stage);
+	blueprint_manager_get_instance = Resolve<ObjectGetter_fn>(base, rva::blueprint_manager_get_instance);
+	blueprint_manager_unlock_silent = Resolve<UnlockBlueprint_fn>(base, rva::blueprint_manager_unlock_silent);
+	render_settings_set_fog = Resolve<RenderBool_fn>(base, rva::render_settings_set_fog);
+	render_settings_set_ambient_intensity = Resolve<RenderFloat_fn>(base, rva::render_settings_set_ambient_intensity);
+	render_settings_set_fog_density = Resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_density);
+	render_settings_set_fog_start_distance = Resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_start_distance);
+	render_settings_set_fog_end_distance = Resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_end_distance);
 
-	il2cpp_string_new = reinterpret_cast<Il2CppStringNew>(
-		GetProcAddress(gameAssembly, "il2cpp_string_new"));
+	il2cpp_string_new = reinterpret_cast<il2cpp_string_new_fn>(
+		GetProcAddress(game_assembly, "il2cpp_string_new"));
 
-	g_gameReady = GetVpFPSCamera && GetCameraComponent && GetTransform && GetPosition &&
+	g_gameReady = get_vp_fps_camera && get_camera_component && GetTransform && GetPosition &&
 		GetRotation && GetGameObject && IsActive && GetGameObjectTransform &&
-		GetMainCamera && WorldToScreen && GearItem_GetName &&
+		get_main_camera && world_to_screen && GearItem_GetName &&
 		GetPlayerManager && GetCondition && GetFatigue && GetFreezing &&
 		GetHunger && GetThirst && SetCameraAngle && GetAiEyePos;
 
@@ -306,9 +306,9 @@ bool ResolveGameFunctions()
 	return g_gameReady;
 }
 
-const char* AiSubTypeName(int subType)
+const char* ai_sub_type_name(int sub_type)
 {
-	switch (subType)
+	switch (sub_type)
 	{
 	case 1: return "Wolf";
 	case 2: return "Bear";
@@ -320,23 +320,23 @@ const char* AiSubTypeName(int subType)
 	}
 }
 
-bool AiModeIsHostile(int mode)
+bool ai_mode_is_hostile(int mode)
 {
 	return mode == 1 || mode == 13 || mode == 14 || mode == 25; // Attack/Stalking/Struggle/PassingAttack
 }
 
-Vector3 GetWorldPosition(void* component)
+Vector3 get_world_position(void* component)
 {
 	if (!component) return { -9999.0f, -9999.0f, -9999.0f };
 	void* transform = GetTransform(component);
 	return transform ? GetPosition(transform) : Vector3{ -9999.0f, -9999.0f, -9999.0f };
 }
 
-Vector3 GetGearItemWorldPosition(void* gearItem)
+Vector3 get_gear_item_world_position(void* gear_item)
 {
-	if (!gearItem) return { -9999.0f, -9999.0f, -9999.0f };
-	void* gameObject = GetGameObject(gearItem);
-	if (!gameObject || !IsActive(gameObject)) return { -9999.0f, -9999.0f, -9999.0f };
-	void* transform = GetGameObjectTransform(gameObject);
+	if (!gear_item) return { -9999.0f, -9999.0f, -9999.0f };
+	void* game_object = GetGameObject(gear_item);
+	if (!game_object || !IsActive(game_object)) return { -9999.0f, -9999.0f, -9999.0f };
+	void* transform = GetGameObjectTransform(game_object);
 	return transform ? GetPosition(transform) : Vector3{ -9999.0f, -9999.0f, -9999.0f };
 }

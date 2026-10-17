@@ -5,12 +5,12 @@
 namespace
 {
 	template<typename F>
-	void ForEachSubcomponent(uintptr_t fieldOffset, F&& func)
+	void for_each_subcomponent(uintptr_t field_offset, F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
-				void* component = ReadPtr(reinterpret_cast<uintptr_t>(gi), fieldOffset);
+				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
 				if (component) func(component);
 			});
 	}
@@ -22,9 +22,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearRepairable, [](void* c)
+			for_each_subcomponent(offsets::gear_repairable, [](void* c)
 				{
-					WriteInt(reinterpret_cast<uintptr_t>(c), Offsets::RepairableDurationMinutes, 0);
+					write_int(reinterpret_cast<uintptr_t>(c), offsets::repairable_duration_minutes, 0);
 				});
 		}
 	};
@@ -36,11 +36,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearSharpenable, [](void* c)
+			for_each_subcomponent(offsets::gear_sharpenable, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteInt(a, Offsets::SharpenDurationMinutesMin, 0);
-					WriteInt(a, Offsets::SharpenDurationMinutesMax, 0);
+					write_int(a, offsets::sharpen_duration_minutes_min, 0);
+					write_int(a, offsets::sharpen_duration_minutes_max, 0);
 				});
 		}
 	};
@@ -52,9 +52,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearRepairable, [&](void* c)
+			for_each_subcomponent(offsets::gear_repairable, [&](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::RepairConditionIncrease, m_amount);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::repair_condition_increase, m_amount);
 				});
 		}
 

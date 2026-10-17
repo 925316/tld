@@ -7,10 +7,10 @@ namespace
 	template<typename F>
 	void ForEachClothing(F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
-				void* clothing = ReadPtr(reinterpret_cast<uintptr_t>(gi), Offsets::GearClothingItem);
+				void* clothing = read_ptr(reinterpret_cast<uintptr_t>(gi), offsets::gear_clothing_item);
 				if (clothing) func(clothing);
 			});
 	}
@@ -25,8 +25,8 @@ namespace
 			ForEachClothing([](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::ClothingDecayWornOutside, 0.0f);
-					WriteFloat(a, Offsets::ClothingDecayWornInside, 0.0f);
+					write_float(a, offsets::clothing_decay_worn_outside, 0.0f);
+					write_float(a, offsets::clothing_decay_worn_inside, 0.0f);
 				});
 		}
 	};

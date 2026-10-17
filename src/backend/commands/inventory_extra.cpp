@@ -11,10 +11,10 @@ namespace
 
 		void on_tick() override
 		{
-			if (!GearItem_SetNormalizedHP) return;
-			Tracking::GearList().for_each([&](void* gi)
+			if (!gear_item_set_normalized_hp) return;
+			tracking::gear_list().for_each([&](void* gi)
 				{
-					if (gi) GearItem_SetNormalizedHP(gi, m_condition, true, nullptr);
+					if (gi) gear_item_set_normalized_hp(gi, m_condition, true, nullptr);
 				});
 		}
 
@@ -34,10 +34,10 @@ namespace
 
 		void on_tick() override
 		{
-			if (!GearItem_SetNormalizedHP) return;
-			Tracking::GearList().for_each([](void* gi)
+			if (!gear_item_set_normalized_hp) return;
+			tracking::gear_list().for_each([](void* gi)
 				{
-					if (gi) GearItem_SetNormalizedHP(gi, 0.0f, true, nullptr);
+					if (gi) gear_item_set_normalized_hp(gi, 0.0f, true, nullptr);
 				});
 		}
 	};

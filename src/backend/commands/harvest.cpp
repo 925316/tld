@@ -12,12 +12,12 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachStaticList("HarvestableManager", "m_Harvestables", [](void* harvestable)
+			for_each_static_list("HarvestableManager", "m_Harvestables", [](void* harvestable)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(harvestable);
-					WriteBool(a, Offsets::HarvestableHarvested, false);
-					WriteFloat(a, Offsets::HarvestableRefreshMin, 0.0f);
-					WriteFloat(a, Offsets::HarvestableRefreshMax, 0.0f);
+					write_bool(a, offsets::harvestable_harvested, false);
+					write_float(a, offsets::harvestable_refresh_min, 0.0f);
+					write_float(a, offsets::harvestable_refresh_max, 0.0f);
 				});
 		}
 	};
@@ -29,11 +29,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachStaticList("HarvestableManager", "m_Harvestables", [&](void* harvestable)
+			for_each_static_list("HarvestableManager", "m_Harvestables", [&](void* harvestable)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(harvestable);
-					WriteInt(a, Offsets::HarvestableNumPrimary, m_units);
-					WriteInt(a, Offsets::HarvestableNumSecondary, m_units);
+					write_int(a, offsets::harvestable_num_primary, m_units);
+					write_int(a, offsets::harvestable_num_secondary, m_units);
 				});
 		}
 

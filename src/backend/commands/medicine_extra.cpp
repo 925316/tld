@@ -4,11 +4,11 @@
 namespace
 {
 	REGISTER_COMMAND_AS(no_headache, clear_lists_command, "Medical", "No Headache",
-		&GM_GetHeadache, { Offsets::HeadacheInstances })
+		&gm_get_headache, { offsets::headache_instances })
 	REGISTER_COMMAND_AS(no_sprain_pain, clear_lists_command, "Medical", "No Pain",
-		&GM_GetSprainPain, { Offsets::SprainPainInstances })
+		&gm_get_sprain_pain, { offsets::sprain_pain_instances })
 	REGISTER_COMMAND_AS(no_toxicity, float_field_command, "Medical", "No Chemical Poisoning",
-		&GM_GetChemicalPoisoning, Offsets::ChemPoisonToxicity, 0.0f)
+		&gm_get_chemical_poisoning, offsets::chem_poison_toxicity, 0.0f)
 	REGISTER_COMMAND_AS(no_starvation_damage, float_field_command, "Medical", "No Starving Damage Rate",
 		&GetCondition, 0x38, 0.0f)
 	REGISTER_COMMAND_AS(no_dehydration_damage, float_field_command, "Medical", "No Dehydration Damage Rate",

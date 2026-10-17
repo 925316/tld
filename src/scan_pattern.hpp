@@ -3,16 +3,16 @@
 // Boyer-Moore-Horspool
 uintptr_t scan_pattern(const std::string& module_name, const std::string& sig)
 {
-	HMODULE hMod = GetModuleHandleA(module_name.c_str());
-	if (!hMod)
+	HMODULE hmod = GetModuleHandleA(module_name.c_str());
+	if (!hmod)
 		return 0;
 
-	MODULEINFO modInfo;
-	if (!GetModuleInformation(GetCurrentProcess(), hMod, &modInfo, sizeof(modInfo)))
+	MODULEINFO mod_info;
+	if (!GetModuleInformation(GetCurrentProcess(), hmod, &mod_info, sizeof(mod_info)))
 		return 0;
 
-	const uint8_t* module_base = static_cast<const uint8_t*>(modInfo.lpBaseOfDll);
-	size_t module_size = modInfo.SizeOfImage;
+	const uint8_t* module_base = static_cast<const uint8_t*>(mod_info.lpBaseOfDll);
+	size_t module_size = mod_info.SizeOfImage;
 
 	std::vector<uint8_t> pattern;
 	std::vector<uint8_t> mask;

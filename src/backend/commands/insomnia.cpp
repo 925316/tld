@@ -10,11 +10,11 @@ namespace
 
 		void on_tick() override
 		{
-			void* insomnia = Comp(&GM_GetInsomnia);
+			void* insomnia = comp(&gm_get_insomnia);
 			if (!insomnia) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(insomnia);
-			WriteFloat(a, Offsets::InsomniaResistHours, 1.0e9f);
-			WriteFloat(a, Offsets::InsomniaResistMultiplier, 1.0f);
+			write_float(a, offsets::insomnia_resist_hours, 1.0e9f);
+			write_float(a, offsets::insomnia_resist_multiplier, 1.0f);
 		}
 	};
 

@@ -6,19 +6,19 @@ namespace
 {
 	void GiveItem(const char* name, int count)
 	{
-		void* pm = Comp(&GetPlayerManager);
-		if (!pm || !PlayerManager_AddItemCONSOLE) return;
-		System_String* str = MakeString(name);
+		void* pm = comp(&GetPlayerManager);
+		if (!pm || !player_manager_add_item_console) return;
+		System_String* str = make_string(name);
 		if (!str) return;
-		PlayerManager_AddItemCONSOLE(pm, str, count, 1.0f, nullptr);
+		player_manager_add_item_console(pm, str, count, 1.0f, nullptr);
 	}
 
 	void RepairAllItems()
 	{
-		if (!GearItem_SetNormalizedHP) return;
-		Tracking::GearList().for_each([](void* gi)
+		if (!gear_item_set_normalized_hp) return;
+		tracking::gear_list().for_each([](void* gi)
 			{
-				if (gi) GearItem_SetNormalizedHP(gi, 1.0f, true, nullptr);
+				if (gi) gear_item_set_normalized_hp(gi, 1.0f, true, nullptr);
 			});
 	}
 
@@ -30,11 +30,11 @@ namespace
 
 		void on_tick() override
 		{
-			void* inv = Comp(&GM_GetInventory);
+			void* inv = comp(&gm_get_inventory);
 			if (!inv) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(inv);
-			WriteBool(a, Offsets::InvForceOverrideWeight, true);
-			WriteInt64(a, Offsets::InvOverridedWeight, 0);
+			write_bool(a, offsets::inv_force_override_weight, true);
+			write_int64(a, offsets::inv_overrided_weight, 0);
 		}
 	};
 
@@ -57,12 +57,12 @@ namespace
 
 		void on_tick() override
 		{
-			Tracking::GearList().for_each([](void* gi)
+			tracking::gear_list().for_each([](void* gi)
 				{
 					if (!gi) return;
 					uintptr_t a = reinterpret_cast<uintptr_t>(gi);
-					WriteBool(a, Offsets::GearHaltDecay, true);
-					WriteFloat(a, Offsets::GearDecayScalar, 0.0f);
+					write_bool(a, offsets::gear_halt_decay, true);
+					write_float(a, offsets::gear_decay_scalar, 0.0f);
 				});
 		}
 	};

@@ -11,9 +11,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [&](void* aid)
+			for_each_gear_subcomponent(offsets::gear_first_aid_item, [&](void* aid)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(aid), 0x38, m_hp); // m_HPIncrease
+					write_float(reinterpret_cast<uintptr_t>(aid), 0x38, m_hp); // m_HPIncrease
 				});
 		}
 
@@ -30,9 +30,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [](void* aid)
+			for_each_gear_subcomponent(offsets::gear_first_aid_item, [](void* aid)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(aid), 0x44, 0.0f); // m_TimeToUseSeconds
+					write_float(reinterpret_cast<uintptr_t>(aid), 0x44, 0.0f); // m_TimeToUseSeconds
 				});
 		}
 	};
@@ -44,9 +44,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearFirstAidItem, [](void* aid)
+			for_each_gear_subcomponent(offsets::gear_first_aid_item, [](void* aid)
 				{
-					WriteInt(reinterpret_cast<uintptr_t>(aid), 0x50, 0); // m_UnitsPerUse
+					write_int(reinterpret_cast<uintptr_t>(aid), 0x50, 0); // m_UnitsPerUse
 				});
 		}
 	};
@@ -58,11 +58,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearPurifyWater, [](void* purify)
+			for_each_gear_subcomponent(offsets::gear_purify_water, [](void* purify)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(purify);
-					WriteFloat(a, 0x28, 0.0f); // m_ProgressBarDurationSeconds
-					WriteFloat(a, 0x20, 5.0f); // m_LitersPurify
+					write_float(a, 0x28, 0.0f); // m_ProgressBarDurationSeconds
+					write_float(a, 0x20, 5.0f); // m_LitersPurify
 				});
 		}
 	};

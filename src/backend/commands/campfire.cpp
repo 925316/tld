@@ -12,29 +12,29 @@ namespace
 
 		void on_tick() override
 		{
-			void* manager = Comp(&GM_GetFireManager);
+			void* manager = comp(&gm_get_fire_manager);
 			if (!manager) return;
-			void* statics = StaticFields(manager);
+			void* statics = static_fields(manager);
 			if (!statics) return;
 
 			const uintptr_t lists[] = { 0x18, 0x10 }; // Campfires, WoodStoves
 			for (uintptr_t offset : lists)
 			{
-				void* list = ReadPtr(reinterpret_cast<uintptr_t>(statics), offset);
+				void* list = read_ptr(reinterpret_cast<uintptr_t>(statics), offset);
 				if (!list) continue;
 
-				void* items = ManagedListItems(list);
-				int count = ManagedListCount(list);
+				void* items = managed_list_items(list);
+				int count = managed_list_count(list);
 				if (count > 4096) count = 4096;
 				for (int i = 0; i < count; ++i)
 				{
-					void* place = ManagedArrayAt(items, i);
+					void* place = managed_array_at(items, i);
 					if (!place) continue;
 
-					WriteBool(reinterpret_cast<uintptr_t>(place), Offsets::CampfireBurnedOut, false);
+					write_bool(reinterpret_cast<uintptr_t>(place), offsets::campfire_burned_out, false);
 
-					void* fire = ReadPtr(reinterpret_cast<uintptr_t>(place), Offsets::FireplaceFire);
-					if (fire) WriteBool(reinterpret_cast<uintptr_t>(fire), Offsets::FireIsPerpetual, true);
+					void* fire = read_ptr(reinterpret_cast<uintptr_t>(place), offsets::fireplace_fire);
+					if (fire) write_bool(reinterpret_cast<uintptr_t>(fire), offsets::fire_is_perpetual, true);
 				}
 			}
 		}
@@ -48,24 +48,24 @@ namespace
 
 		void on_tick() override
 		{
-			void* manager = Comp(&GM_GetFireManager);
+			void* manager = comp(&gm_get_fire_manager);
 			if (!manager) return;
-			void* statics = StaticFields(manager);
+			void* statics = static_fields(manager);
 			if (!statics) return;
 
-			void* list = ReadPtr(reinterpret_cast<uintptr_t>(statics), 0x0); // m_Fires
+			void* list = read_ptr(reinterpret_cast<uintptr_t>(statics), 0x0); // m_Fires
 			if (!list) return;
 
-			void* items = ManagedListItems(list);
-			int count = ManagedListCount(list);
+			void* items = managed_list_items(list);
+			int count = managed_list_count(list);
 			if (count > 4096) count = 4096;
 			for (int i = 0; i < count; ++i)
 			{
-				void* fire = ManagedArrayAt(items, i);
+				void* fire = managed_array_at(items, i);
 				if (!fire) continue;
 				uintptr_t a = reinterpret_cast<uintptr_t>(fire);
-				WriteBool(a, Offsets::FireIsPerpetual, true);
-				WriteFloat(a, Offsets::FireElapsedOnTOD, 0.0f);
+				write_bool(a, offsets::fire_is_perpetual, true);
+				write_float(a, offsets::fire_elapsed_on_tod, 0.0f);
 			}
 		}
 	};

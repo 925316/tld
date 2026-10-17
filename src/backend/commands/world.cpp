@@ -8,19 +8,19 @@ namespace
 	template<typename F>
 	void ForEachCorpse(F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
-				void* corpse = ReadPtr(reinterpret_cast<uintptr_t>(gi), Offsets::GearBodyHarvest);
+				void* corpse = read_ptr(reinterpret_cast<uintptr_t>(gi), offsets::gear_body_harvest);
 				if (corpse) func(corpse);
 			});
 	}
 
 	void TeleportTo(const Vector3& position)
 	{
-		void* pm = Comp(&GetPlayerManager);
-		if (!pm || !PlayerManager_TeleportPlayer) return;
-		PlayerManager_TeleportPlayer(pm, position, g_camera.rotation, nullptr);
+		void* pm = comp(&GetPlayerManager);
+		if (!pm || !player_manager_teleport_player) return;
+		player_manager_teleport_player(pm, position, g_camera.rotation, nullptr);
 	}
 
 	class teleport_to_animal : public command
@@ -32,27 +32,27 @@ namespace
 
 		void on_action() override
 		{
-			const Vector3 camPos = g_camera.position;
+			const Vector3 cam_pos = g_camera.position;
 			void* best = nullptr;
-			float bestDistance = 1.0e30f;
-			Vector3 bestPosition{};
+			float best_distance = 1.0e30f;
+			Vector3 best_position{};
 
-			Tracking::AiList().for_each([&](void* ai)
+			tracking::ai_list().for_each([&](void* ai)
 				{
 					if (!ai) return;
-					Vector3 position = GetWorldPosition(ai);
-					float distance = Vector3_Distance(camPos, position);
-					if (distance < bestDistance)
+					Vector3 position = get_world_position(ai);
+					float distance = Vector3_Distance(cam_pos, position);
+					if (distance < best_distance)
 					{
-						bestDistance = distance;
+						best_distance = distance;
 						best = ai;
-						bestPosition = position;
+						best_position = position;
 					}
 				});
 
 			if (!best) return;
-			bestPosition.y += 1.5f;
-			TeleportTo(bestPosition);
+			best_position.y += 1.5f;
+			TeleportTo(best_position);
 		}
 	};
 
@@ -108,9 +108,9 @@ namespace
 			ForEachCorpse([](void* corpse)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(corpse);
-					WriteBool(a, Offsets::CorpseFrozen, false);
-					WriteBool(a, Offsets::CorpseAllowFreezing, false);
-					WriteFloat(a, Offsets::CorpsePercentFrozen, 0.0f);
+					write_bool(a, offsets::corpse_frozen, false);
+					write_bool(a, offsets::corpse_allow_freezing, false);
+					write_float(a, offsets::corpse_percent_frozen, 0.0f);
 				});
 		}
 	};
@@ -125,8 +125,8 @@ namespace
 			ForEachCorpse([](void* corpse)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(corpse);
-					WriteBool(a, Offsets::CorpseAllowDecay, false);
-					WriteFloat(a, Offsets::CorpseCondition, 1.0f);
+					write_bool(a, offsets::corpse_allow_decay, false);
+					write_float(a, offsets::corpse_condition, 1.0f);
 				});
 		}
 	};
@@ -140,7 +140,7 @@ namespace
 		{
 			ForEachCorpse([](void* corpse)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(corpse), Offsets::CorpseCondition, 1.0f);
+					write_float(reinterpret_cast<uintptr_t>(corpse), offsets::corpse_condition, 1.0f);
 				});
 		}
 	};

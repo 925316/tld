@@ -10,7 +10,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (RenderSettings_SetAmbientIntensity) RenderSettings_SetAmbientIntensity(m_intensity, nullptr);
+			if (render_settings_set_ambient_intensity) render_settings_set_ambient_intensity(m_intensity, nullptr);
 		}
 
 		void on_menu() override
@@ -29,7 +29,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (RenderSettings_SetFog) RenderSettings_SetFog(false, nullptr);
+			if (render_settings_set_fog) render_settings_set_fog(false, nullptr);
 		}
 	};
 
@@ -40,7 +40,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (RenderSettings_SetFogDensity) RenderSettings_SetFogDensity(m_density, nullptr);
+			if (render_settings_set_fog_density) render_settings_set_fog_density(m_density, nullptr);
 		}
 
 		void on_menu() override
@@ -59,7 +59,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (RenderSettings_SetFogStartDistance) RenderSettings_SetFogStartDistance(m_distance, nullptr);
+			if (render_settings_set_fog_start_distance) render_settings_set_fog_start_distance(m_distance, nullptr);
 		}
 
 		void on_menu() override
@@ -78,7 +78,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (RenderSettings_SetFogEndDistance) RenderSettings_SetFogEndDistance(m_distance, nullptr);
+			if (render_settings_set_fog_end_distance) render_settings_set_fog_end_distance(m_distance, nullptr);
 		}
 
 		void on_menu() override

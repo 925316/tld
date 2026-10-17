@@ -5,9 +5,9 @@
 
 namespace
 {
-	void DrawLabel(ImDrawList* draw, const Vector3& worldPos, const std::string& text, ImU32 color)
+	void draw_label(ImDrawList* draw, const Vector3& world_pos, const std::string& text, ImU32 color)
 	{
-		Vector3 screen = WorldToScreen(GetMainCamera(), worldPos, 0);
+		Vector3 screen = world_to_screen(get_main_camera(), world_pos, 0);
 		if (screen.z < 0.1f) return;
 		ImGuiIO& io = ImGui::GetIO();
 		draw->AddText(ImVec2(screen.x, io.DisplaySize.y - screen.y), color, text.c_str());
@@ -20,30 +20,30 @@ namespace
 
 		void on_tick() override
 		{
-			void* camera = GetMainCamera();
+			void* camera = get_main_camera();
 			if (!camera) return;
 
 			ImDrawList* draw = ImGui::GetForegroundDrawList();
-			const Vector3 camPos = g_camera.position;
+			const Vector3 cam_pos = g_camera.position;
 
-			Tracking::GearList().for_each([&](void* gi)
+			tracking::gear_list().for_each([&](void* gi)
 				{
 					if (!gi) return;
-					void* corpse = ReadPtr(reinterpret_cast<uintptr_t>(gi), Offsets::GearBodyHarvest);
+					void* corpse = read_ptr(reinterpret_cast<uintptr_t>(gi), offsets::gear_body_harvest);
 					if (!corpse) return;
 
-					Vector3 worldPos = GetGearItemWorldPosition(gi);
-					if (worldPos.x == -9999.0f) return;
+					Vector3 world_pos = get_gear_item_world_position(gi);
+					if (world_pos.x == -9999.0f) return;
 
-					float distance = Vector3_Distance(camPos, worldPos);
+					float distance = Vector3_Distance(cam_pos, world_pos);
 					if (distance > m_distance) return;
 
 					char buffer[96];
 					snprintf(buffer, sizeof(buffer), "Corpse\n%.1fm\nfrozen %d%%",
 						distance,
-						static_cast<int>(ReadFloat(reinterpret_cast<uintptr_t>(corpse), Offsets::CorpsePercentFrozen) * 100.0f));
+						static_cast<int>(read_float(reinterpret_cast<uintptr_t>(corpse), offsets::corpse_percent_frozen) * 100.0f));
 
-					DrawLabel(draw, worldPos, buffer, IM_COL32(200, 140, 255, 255));
+					draw_label(draw, world_pos, buffer, IM_COL32(200, 140, 255, 255));
 				});
 		}
 

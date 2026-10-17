@@ -77,7 +77,7 @@ namespace views::root
 		}
 
 		ImGui::Separator();
-		ImGui::Text("Animals: %zu  Items: %zu", Tracking::AiList().size(), Tracking::GearList().size());
+		ImGui::Text("Animals: %zu  Items: %zu", tracking::ai_list().size(), tracking::gear_list().size());
 		ImGui::End();
 
 		ImDrawList* bg = ImGui::GetBackgroundDrawList();

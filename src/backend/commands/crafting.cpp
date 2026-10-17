@@ -5,12 +5,12 @@
 namespace
 {
 	template<typename F>
-	void ForEachSubcomponent(uintptr_t fieldOffset, F&& func)
+	void for_each_subcomponent(uintptr_t field_offset, F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
-				void* component = ReadPtr(reinterpret_cast<uintptr_t>(gi), fieldOffset);
+				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
 				if (component) func(component);
 			});
 	}
@@ -22,11 +22,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearCookable, [](void* c)
+			for_each_subcomponent(offsets::gear_cookable, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::CookTimeMinutes, 0.0f);
-					WriteFloat(a, 0x34, 0.0f); // m_ReadyTimeMinutes
+					write_float(a, offsets::cook_time_minutes, 0.0f);
+					write_float(a, 0x34, 0.0f); // m_ReadyTimeMinutes
 				});
 		}
 	};
@@ -38,9 +38,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearCookable, [&](void* c)
+			for_each_subcomponent(offsets::gear_cookable, [&](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::CookTimeMinutes, m_minutes);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::cook_time_minutes, m_minutes);
 				});
 		}
 
@@ -60,11 +60,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearFireStarterItem, [](void* c)
+			for_each_subcomponent(offsets::gear_fire_starter_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::FireStarterIgniteTinder, 0.0f);
-					WriteFloat(a, Offsets::FireStarterIgniteTorch, 0.0f);
+					write_float(a, offsets::fire_starter_ignite_tinder, 0.0f);
+					write_float(a, offsets::fire_starter_ignite_torch, 0.0f);
 				});
 		}
 	};
@@ -76,9 +76,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearCookingPotItem, [&](void* c)
+			for_each_subcomponent(offsets::gear_cooking_pot_item, [&](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::PotCookingTimeMultiplier, m_multiplier);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::pot_cooking_time_multiplier, m_multiplier);
 				});
 		}
 

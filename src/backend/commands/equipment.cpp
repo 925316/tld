@@ -7,7 +7,7 @@ namespace
 	template<typename F>
 	void ForEachGearItem(F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (gi) func(gi);
 			});
@@ -16,11 +16,11 @@ namespace
 	// Applies a subcomponent action to every gear item that exposes the
 	// given subcomponent field.
 	template<typename F>
-	void ForEachSubcomponent(uintptr_t fieldOffset, F&& func)
+	void for_each_subcomponent(uintptr_t field_offset, F&& func)
 	{
 		ForEachGearItem([&](void* gi)
 			{
-				void* component = ReadPtr(reinterpret_cast<uintptr_t>(gi), fieldOffset);
+				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
 				if (component) func(component);
 			});
 	}
@@ -32,9 +32,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
+			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::ClothingPercentWet, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_wet, 0.0f);
 				});
 		}
 	};
@@ -46,9 +46,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
+			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::ClothingPercentFrozen, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_frozen, 0.0f);
 				});
 		}
 	};
@@ -60,11 +60,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearClothingItem, [&](void* c)
+			for_each_subcomponent(offsets::gear_clothing_item, [&](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::ClothingWarmth, m_warmth);
-					WriteFloat(a, Offsets::ClothingWindproof, m_windproof);
+					write_float(a, offsets::clothing_warmth, m_warmth);
+					write_float(a, offsets::clothing_windproof, m_windproof);
 				});
 		}
 
@@ -86,9 +86,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearClothingItem, [](void* c)
+			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::ClothingWaterproofness, 1.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_waterproofness, 1.0f);
 				});
 		}
 	};
@@ -100,9 +100,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearTorchItem, [](void* c)
+			for_each_subcomponent(offsets::gear_torch_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::TorchElapsedBurn, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_elapsed_burn, 0.0f);
 				});
 		}
 	};
@@ -114,9 +114,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearTorchItem, [](void* c)
+			for_each_subcomponent(offsets::gear_torch_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::TorchWindExtinguish, 9999.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_wind_extinguish, 9999.0f);
 				});
 		}
 	};
@@ -128,10 +128,10 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearKeroseneLampItem, [](void* c)
+			for_each_subcomponent(offsets::gear_kerosene_lamp_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::LampCurrentFuel, ReadFloat(a, Offsets::LampMaxFuel));
+					write_float(a, offsets::lamp_current_fuel, read_float(a, offsets::lamp_max_fuel));
 				});
 		}
 	};
@@ -143,9 +143,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearFlashlightItem, [](void* c)
+			for_each_subcomponent(offsets::gear_flashlight_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::FlashlightBattery, 1.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::flashlight_battery, 1.0f);
 				});
 		}
 	};
@@ -157,9 +157,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearFlareItem, [](void* c)
+			for_each_subcomponent(offsets::gear_flare_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::FlareElapsedBurn, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::flare_elapsed_burn, 0.0f);
 				});
 		}
 	};
@@ -171,11 +171,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearFoodItem, [](void* c)
+			for_each_subcomponent(offsets::gear_food_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
-					WriteFloat(a, Offsets::FoodCaloriesRemaining, ReadFloat(a, Offsets::FoodCaloriesTotal));
-					WriteFloat(a, Offsets::FoodHeatPercent, 1.0f);
+					write_float(a, offsets::food_calories_remaining, read_float(a, offsets::food_calories_total));
+					write_float(a, offsets::food_heat_percent, 1.0f);
 				});
 		}
 	};
@@ -187,9 +187,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearFoodItem, [](void* c)
+			for_each_subcomponent(offsets::gear_food_item, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::FoodChancePoisoning, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::food_chance_poisoning, 0.0f);
 				});
 		}
 	};
@@ -201,9 +201,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearWaterSupply, [](void* c)
+			for_each_subcomponent(offsets::gear_water_supply, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::WaterVolume, 10.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::water_volume, 10.0f);
 				});
 		}
 	};
@@ -215,9 +215,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearDegradeOnUse, [](void* c)
+			for_each_subcomponent(offsets::gear_degrade_on_use, [](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::DegradeHP, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::degrade_hp, 0.0f);
 				});
 		}
 	};
@@ -244,9 +244,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearRepairable, [](void* c)
+			for_each_subcomponent(offsets::gear_repairable, [](void* c)
 				{
-					WriteBool(reinterpret_cast<uintptr_t>(c), Offsets::RepairNeverFail, true);
+					write_bool(reinterpret_cast<uintptr_t>(c), offsets::repair_never_fail, true);
 				});
 		}
 	};
@@ -258,9 +258,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachSubcomponent(Offsets::GearSharpenable, [&](void* c)
+			for_each_subcomponent(offsets::gear_sharpenable, [&](void* c)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(c), Offsets::SharpenConditionIncreaseMin, m_amount);
+					write_float(reinterpret_cast<uintptr_t>(c), offsets::sharpen_condition_increase_min, m_amount);
 				});
 		}
 

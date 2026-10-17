@@ -35,7 +35,7 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 			SetWindowLongPtr(renderer::window(), GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(wnd_proc_thunk)));
 	}
 
-	g_camera.Update();
+	g_camera.update();
 	registry::tick();
 
 	renderer::new_frame();

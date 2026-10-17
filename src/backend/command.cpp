@@ -48,11 +48,11 @@ namespace registry
 	{
 		for (command* feature : Features())
 		{
-			bool wasEnabled = feature->is_enabled();
+			bool was_enabled = feature->is_enabled();
 			feature->poll_toggle_key();
 
-			if (!wasEnabled && feature->is_enabled()) feature->on_enable();
-			if (wasEnabled && !feature->is_enabled()) feature->on_disable();
+			if (!was_enabled && feature->is_enabled()) feature->on_enable();
+			if (was_enabled && !feature->is_enabled()) feature->on_disable();
 
 			if (feature->is_enabled())
 			{

@@ -11,13 +11,13 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearHeatPadItem, [&](void* pad)
+			for_each_gear_subcomponent(offsets::gear_heat_pad_item, [&](void* pad)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(pad);
-					WriteFloat(a, 0x2C, m_heat);   // m_MaxHeatBonus
-					WriteFloat(a, 0x20, 0.0f);     // m_HoursUntilFullyActive
-					WriteFloat(a, 0x24, 999.0f);   // m_HoursFullyActive
-					WriteFloat(a, 0x28, 999.0f);   // m_HoursUntilExpired
+					write_float(a, 0x2C, m_heat);   // m_MaxHeatBonus
+					write_float(a, 0x20, 0.0f);     // m_HoursUntilFullyActive
+					write_float(a, 0x24, 999.0f);   // m_HoursFullyActive
+					write_float(a, 0x28, 999.0f);   // m_HoursUntilExpired
 				});
 		}
 
@@ -34,11 +34,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearInsulatedFlask, [](void* flask)
+			for_each_gear_subcomponent(offsets::gear_insulated_flask, [](void* flask)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(flask);
-					WriteFloat(a, 0x28, 0.0f); // Indoors
-					WriteFloat(a, 0x2C, 0.0f); // Outdoors
+					write_float(a, 0x28, 0.0f); // Indoors
+					write_float(a, 0x2C, 0.0f); // Outdoors
 				});
 		}
 	};

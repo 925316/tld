@@ -6,15 +6,15 @@
 
 namespace
 {
-	void DrawEspText(ImDrawList* draw, const Vector3& worldPos, const std::string& text, ImU32 color, float maxDistance)
+	void draw_esp_text(ImDrawList* draw, const Vector3& world_pos, const std::string& text, ImU32 color, float max_distance)
 	{
-		Vector3 screenPos = WorldToScreen(GetMainCamera(), worldPos, 0);
-		if (screenPos.z < 0.1f) return;
+		Vector3 screen_pos = world_to_screen(get_main_camera(), world_pos, 0);
+		if (screen_pos.z < 0.1f) return;
 
-		if (Vector3_Distance(g_camera.position, worldPos) > maxDistance) return;
+		if (Vector3_Distance(g_camera.position, world_pos) > max_distance) return;
 
 		ImGuiIO& io = ImGui::GetIO();
-		draw->AddText(ImVec2(screenPos.x, io.DisplaySize.y - screenPos.y), color, text.c_str());
+		draw->AddText(ImVec2(screen_pos.x, io.DisplaySize.y - screen_pos.y), color, text.c_str());
 	}
 
 	class animal_esp : public command
@@ -24,49 +24,49 @@ namespace
 
 		void on_tick() override
 		{
-			void* camera = GetMainCamera();
+			void* camera = get_main_camera();
 			if (!camera) return;
 
 			ImDrawList* draw = ImGui::GetForegroundDrawList();
-			const Vector3 camPos = g_camera.position;
+			const Vector3 cam_pos = g_camera.position;
 
-			Tracking::AiList().for_each([&](void* ai)
+			tracking::ai_list().for_each([&](void* ai)
 				{
-					Vector3 worldPos = GetWorldPosition(ai);
-					bool dead = AiHP(ai) <= 0.0f;
+					Vector3 world_pos = get_world_position(ai);
+					bool dead = ai_hp(ai) <= 0.0f;
 					if (dead && !m_showDead) return;
 
-					std::string text = AiSubTypeName(AiSubType(ai));
+					std::string text = ai_sub_type_name(ai_sub_type(ai));
 					text += '\n';
 					if (m_showHp)
 					{
-						text += std::to_string(static_cast<int>(AiHP(ai))) + '/' +
-							std::to_string(static_cast<int>(AiMaxHP(ai))) + '\n';
+						text += std::to_string(static_cast<int>(ai_hp(ai))) + '/' +
+							std::to_string(static_cast<int>(ai_max_hp(ai))) + '\n';
 					}
-					char distBuf[32];
-					sprintf_s(distBuf, "%.1fm", Vector3_Distance(camPos, worldPos));
-					text += distBuf;
+					char dist_buf[32];
+					sprintf_s(dist_buf, "%.1fm", Vector3_Distance(cam_pos, world_pos));
+					text += dist_buf;
 					if (m_showName)
 					{
-						System_String* name = AiDisplayName(ai);
+						System_String* name = ai_display_name(ai);
 						if (name)
 						{
-							text += '\n' + name->ToString();
+							text += '\n' + name->to_string();
 						}
 					}
 
-					if (AiModeIsHostile(AiMode(ai)))
+					if (ai_mode_is_hostile(ai_mode(ai)))
 					{
-						Vector3 screenPos = WorldToScreen(camera, worldPos, 0);
-						if (screenPos.z >= 0.1f)
+						Vector3 screen_pos = world_to_screen(camera, world_pos, 0);
+						if (screen_pos.z >= 0.1f)
 						{
 							ImGuiIO& io = ImGui::GetIO();
-							draw->AddText(ImVec2(screenPos.x, io.DisplaySize.y - screenPos.y),
+							draw->AddText(ImVec2(screen_pos.x, io.DisplaySize.y - screen_pos.y),
 								IM_COL32(255, 40, 40, 255), text.c_str());
 						}
 						return;
 					}
-					DrawEspText(draw, worldPos, text, IM_COL32(255, 100, 100, 255), m_distance);
+					draw_esp_text(draw, world_pos, text, IM_COL32(255, 100, 100, 255), m_distance);
 				});
 		}
 
@@ -93,31 +93,31 @@ namespace
 
 		void on_tick() override
 		{
-			if (!GetMainCamera()) return;
+			if (!get_main_camera()) return;
 
 			ImDrawList* draw = ImGui::GetForegroundDrawList();
-			const Vector3 camPos = g_camera.position;
+			const Vector3 cam_pos = g_camera.position;
 
-			Tracking::GearList().for_each([&](void* item)
+			tracking::gear_list().for_each([&](void* item)
 				{
-					Vector3 worldPos = GetGearItemWorldPosition(item);
-					if (worldPos.x == -9999.0f) return;
+					Vector3 world_pos = get_gear_item_world_position(item);
+					if (world_pos.x == -9999.0f) return;
 
 					std::string text = "*\n";
-					char distBuf[32];
-					sprintf_s(distBuf, "%.1fm", Vector3_Distance(camPos, worldPos));
-					text += distBuf;
+					char dist_buf[32];
+					sprintf_s(dist_buf, "%.1fm", Vector3_Distance(cam_pos, world_pos));
+					text += dist_buf;
 
-					System_String* nameStr = GearItem_GetName(item);
-					if (nameStr)
+					System_String* name_str = GearItem_GetName(item);
+					if (name_str)
 					{
-						std::string name = nameStr->ToString();
+						std::string name = name_str->to_string();
 						if (name.find('[') == std::string::npos)
 						{
 							text += '\n' + name;
 						}
 					}
-					DrawEspText(draw, worldPos, text, IM_COL32(255, 255, 100, 255), m_distance);
+					draw_esp_text(draw, world_pos, text, IM_COL32(255, 255, 100, 255), m_distance);
 				});
 		}
 

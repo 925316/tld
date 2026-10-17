@@ -11,12 +11,12 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearHandheldShortwave, [](void* shortwave)
+			for_each_gear_subcomponent(offsets::gear_handheld_shortwave, [](void* shortwave)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(shortwave);
-					WriteFloat(a, Offsets::ShortwaveIntensity, 1.0f);
-					WriteFloat(a, Offsets::ShortwaveFullSignalRange, 99999.0f);
-					WriteFloat(a, Offsets::ShortwaveMaxRange, 99999.0f);
+					write_float(a, offsets::shortwave_intensity, 1.0f);
+					write_float(a, offsets::shortwave_full_signal_range, 99999.0f);
+					write_float(a, offsets::shortwave_max_range, 99999.0f);
 				});
 		}
 	};

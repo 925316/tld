@@ -7,10 +7,10 @@ namespace
 	template<typename F>
 	void ForEachGun(F&& func)
 	{
-		Tracking::GearList().for_each([&](void* gi)
+		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
-				void* gun = ReadPtr(reinterpret_cast<uintptr_t>(gi), Offsets::GearGunItem);
+				void* gun = read_ptr(reinterpret_cast<uintptr_t>(gi), offsets::gear_gun_item);
 				if (gun) func(gun);
 			});
 	}
@@ -25,10 +25,10 @@ namespace
 			ForEachGun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					WriteFloat(a, Offsets::GunPitchRecoilMin, 0.0f);
-					WriteFloat(a, Offsets::GunPitchRecoilMax, 0.0f);
-					WriteFloat(a, Offsets::GunYawRecoilMin, 0.0f);
-					WriteFloat(a, Offsets::GunYawRecoilMax, 0.0f);
+					write_float(a, offsets::gun_pitch_recoil_min, 0.0f);
+					write_float(a, offsets::gun_pitch_recoil_max, 0.0f);
+					write_float(a, offsets::gun_yaw_recoil_min, 0.0f);
+					write_float(a, offsets::gun_yaw_recoil_max, 0.0f);
 				});
 		}
 	};
@@ -43,8 +43,8 @@ namespace
 			ForEachGun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					WriteFloat(a, Offsets::GunSwayZeroFatigue, 0.0f);
-					WriteFloat(a, Offsets::GunSwayMaxFatigue, 0.0f);
+					write_float(a, offsets::gun_sway_zero_fatigue, 0.0f);
+					write_float(a, offsets::gun_sway_max_fatigue, 0.0f);
 				});
 		}
 	};
@@ -58,7 +58,7 @@ namespace
 		{
 			ForEachGun([](void* gun)
 				{
-					WriteStaticBool(gun, Offsets::GunForceNoJamStatic, true);
+					write_static_bool(gun, offsets::gun_force_no_jam_static, true);
 				});
 		}
 	};
@@ -73,7 +73,7 @@ namespace
 			ForEachGun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					WriteInt(a, Offsets::GunRoundsInClip, ReadInt(a, Offsets::GunClipSize));
+					write_int(a, offsets::gun_rounds_in_clip, read_int(a, offsets::gun_clip_size));
 				});
 		}
 	};
@@ -88,8 +88,8 @@ namespace
 			ForEachGun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					WriteFloat(a, Offsets::GunFiringRate, 0.0f);
-					WriteFloat(a, Offsets::GunReloadCooldown, 0.0f);
+					write_float(a, offsets::gun_firing_rate, 0.0f);
+					write_float(a, offsets::gun_reload_cooldown, 0.0f);
 				});
 		}
 	};
@@ -103,7 +103,7 @@ namespace
 		{
 			ForEachGun([&](void* gun)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(gun), Offsets::GunDamageHP, m_damage);
+					write_float(reinterpret_cast<uintptr_t>(gun), offsets::gun_damage_hp, m_damage);
 				});
 		}
 
@@ -125,7 +125,7 @@ namespace
 		{
 			ForEachGun([&](void* gun)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(gun), Offsets::GunAccuracyRange, m_range);
+					write_float(reinterpret_cast<uintptr_t>(gun), offsets::gun_accuracy_range, m_range);
 				});
 		}
 

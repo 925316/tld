@@ -11,12 +11,12 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearBowItem, [](void* bow)
+			for_each_gear_subcomponent(offsets::gear_bow_item, [](void* bow)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(bow);
-					WriteFloat(a, 0x48, 0.0f); // m_SwayValueZeroFatigue
-					WriteFloat(a, 0x4C, 0.0f); // m_SwayValueMaxFatigue
-					WriteFloat(a, 0x50, 0.0f); // m_SwayIncreasePerSecond
+					write_float(a, 0x48, 0.0f); // m_SwayValueZeroFatigue
+					write_float(a, 0x4C, 0.0f); // m_SwayValueMaxFatigue
+					write_float(a, 0x50, 0.0f); // m_SwayIncreasePerSecond
 				});
 		}
 	};
@@ -28,9 +28,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearBowItem, [&](void* bow)
+			for_each_gear_subcomponent(offsets::gear_bow_item, [&](void* bow)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(bow), 0x64, m_multiplier);
+					write_float(reinterpret_cast<uintptr_t>(bow), 0x64, m_multiplier);
 				});
 		}
 
@@ -47,9 +47,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearArrowItem, [&](void* arrow)
+			for_each_gear_subcomponent(offsets::gear_arrow_item, [&](void* arrow)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(arrow), 0x70, m_damage);
+					write_float(reinterpret_cast<uintptr_t>(arrow), 0x70, m_damage);
 				});
 		}
 
@@ -66,9 +66,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearArrowItem, [&](void* arrow)
+			for_each_gear_subcomponent(offsets::gear_arrow_item, [&](void* arrow)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(arrow), 0x68, m_velocity);
+					write_float(reinterpret_cast<uintptr_t>(arrow), 0x68, m_velocity);
 				});
 		}
 
@@ -85,9 +85,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearArrowItem, [](void* arrow)
+			for_each_gear_subcomponent(offsets::gear_arrow_item, [](void* arrow)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(arrow), 0x84, 0.0f); // m_BowDegradeModifier
+					write_float(reinterpret_cast<uintptr_t>(arrow), 0x84, 0.0f); // m_BowDegradeModifier
 				});
 		}
 	};

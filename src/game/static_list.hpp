@@ -6,32 +6,32 @@
 // Iterates every element of a static List<T> field (found by class name).
 // Used for systems that expose their instances through a static list
 // (HarvestableManager.m_Harvestables, MapDetailManager.s_MapDetails, ...).
-inline void* CachedClass(const char* className)
+inline void* cached_class(const char* class_name)
 {
 	static std::map<std::string, void*> cache;
-	auto it = cache.find(className);
+	auto it = cache.find(class_name);
 	if (it != cache.end()) return it->second;
 
-	void* klass = Il2Cpp::FindClass("", className);
-	cache[className] = klass;
+	void* klass = il2cpp::find_class("", class_name);
+	cache[class_name] = klass;
 	return klass;
 }
 
 template<typename F>
-inline bool ForEachStaticList(const char* className, const char* fieldName, F&& func)
+inline bool for_each_static_list(const char* class_name, const char* field_name, F&& func)
 {
-	void* klass = CachedClass(className);
+	void* klass = cached_class(class_name);
 	if (!klass) return false;
 
-	void* list = Il2Cpp::GetStaticFieldValue(klass, fieldName);
+	void* list = il2cpp::get_static_field_value(klass, field_name);
 	if (!list) return false;
 
-	void* items = ManagedListItems(list);
-	int count = ManagedListCount(list);
+	void* items = managed_list_items(list);
+	int count = managed_list_count(list);
 	if (count > 65536) count = 65536;
 	for (int i = 0; i < count; ++i)
 	{
-		if (void* item = ManagedArrayAt(items, i)) func(item);
+		if (void* item = managed_array_at(items, i)) func(item);
 	}
 	return true;
 }

@@ -8,7 +8,7 @@ namespace
 	void* IceHoleClass()
 	{
 		static void* klass = nullptr;
-		if (!klass) klass = Il2Cpp::FindClass("", "IceFishingHole");
+		if (!klass) klass = il2cpp::find_class("", "IceFishingHole");
 		return klass;
 	}
 
@@ -18,15 +18,15 @@ namespace
 		void* klass = IceHoleClass();
 		if (!klass) return;
 
-		void* list = Il2Cpp::GetStaticFieldValue(klass, "s_IceFishingHoles");
+		void* list = il2cpp::get_static_field_value(klass, "s_IceFishingHoles");
 		if (!list) return;
 
-		void* items = ManagedListItems(list);
-		int count = ManagedListCount(list);
+		void* items = managed_list_items(list);
+		int count = managed_list_count(list);
 		if (count > 4096) count = 4096;
 		for (int i = 0; i < count; ++i)
 		{
-			if (void* hole = ManagedArrayAt(items, i)) func(hole);
+			if (void* hole = managed_array_at(items, i)) func(hole);
 		}
 	}
 
@@ -40,8 +40,8 @@ namespace
 			ForEachIceHole([](void* hole)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(hole);
-					WriteFloat(a, Offsets::IceFreezePercentPerHour, 0.0f);
-					WriteBool(a, Offsets::IcePauseFreezing, true);
+					write_float(a, offsets::ice_freeze_percent_per_hour, 0.0f);
+					write_bool(a, offsets::ice_pause_freezing, true);
 				});
 		}
 	};
@@ -56,8 +56,8 @@ namespace
 			ForEachIceHole([](void* hole)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(hole);
-					WriteFloat(a, Offsets::IceMinMinutesCatch, 0.0f);
-					WriteFloat(a, Offsets::IceMaxMinutesCatch, 0.0f);
+					write_float(a, offsets::ice_min_minutes_catch, 0.0f);
+					write_float(a, offsets::ice_max_minutes_catch, 0.0f);
 				});
 		}
 	};
@@ -71,7 +71,7 @@ namespace
 		{
 			ForEachIceHole([](void* hole)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(hole), Offsets::IceLineSnapDecay, 0.0f);
+					write_float(reinterpret_cast<uintptr_t>(hole), offsets::ice_line_snap_decay, 0.0f);
 				});
 		}
 	};
@@ -85,7 +85,7 @@ namespace
 		{
 			ForEachIceHole([](void* hole)
 				{
-					WriteInt(reinterpret_cast<uintptr_t>(hole), Offsets::IceOverfishingLimit, 9999);
+					write_int(reinterpret_cast<uintptr_t>(hole), offsets::ice_overfishing_limit, 9999);
 				});
 		}
 	};

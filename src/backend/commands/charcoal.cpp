@@ -11,11 +11,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearCharcoalItem, [](void* charcoal)
+			for_each_gear_subcomponent(offsets::gear_charcoal_item, [](void* charcoal)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(charcoal);
-					WriteFloat(a, Offsets::CharcoalSurveyGameMinutes, 0.0f);
-					WriteFloat(a, Offsets::CharcoalSurveyRealSeconds, 0.0f);
+					write_float(a, offsets::charcoal_survey_game_minutes, 0.0f);
+					write_float(a, offsets::charcoal_survey_real_seconds, 0.0f);
 				});
 		}
 	};

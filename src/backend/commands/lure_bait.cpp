@@ -11,11 +11,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearLureItem, [&](void* lure)
+			for_each_gear_subcomponent(offsets::gear_lure_item, [&](void* lure)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(lure);
-					WriteFloat(a, 0x20, m_catch);   // m_CatchModifier
-					WriteFloat(a, 0x24, m_rare);    // m_RareFishModifier
+					write_float(a, 0x20, m_catch);   // m_CatchModifier
+					write_float(a, 0x24, m_rare);    // m_RareFishModifier
 				});
 		}
 
@@ -37,9 +37,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearBaitItem, [&](void* bait)
+			for_each_gear_subcomponent(offsets::gear_bait_item, [&](void* bait)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(bait), 0x20, m_weight); // m_MinFishWeightModifier
+					write_float(reinterpret_cast<uintptr_t>(bait), 0x20, m_weight); // m_MinFishWeightModifier
 				});
 		}
 

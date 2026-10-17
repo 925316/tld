@@ -7,7 +7,7 @@
 // target object lazily (at tick time), so passing the address of a global
 // getter is safe even though the getters are null during static init.
 
-inline void* Comp(GameComponentGetter* getter)
+inline void* comp(game_component_getter* getter)
 {
 	if (!g_gameReady || !getter || !*getter) return nullptr;
 	return (*getter)(nullptr);
@@ -17,7 +17,7 @@ inline void* Comp(GameComponentGetter* getter)
 class bool_field_command : public command
 {
 public:
-	bool_field_command(const char* category, const char* name, GameComponentGetter* getter,
+	bool_field_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, bool value, int toggle_key = 0)
 		: command(category, name, toggle_key)
 		, m_getter(getter)
@@ -28,12 +28,12 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteBool(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_bool(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	bool m_value;
 };
@@ -42,7 +42,7 @@ private:
 class float_field_command : public command
 {
 public:
-	float_field_command(const char* category, const char* name, GameComponentGetter* getter,
+	float_field_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, float value)
 		: command(category, name)
 		, m_getter(getter)
@@ -53,12 +53,12 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteFloat(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_float(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
 };
@@ -67,7 +67,7 @@ private:
 class int_field_command : public command
 {
 public:
-	int_field_command(const char* category, const char* name, GameComponentGetter* getter,
+	int_field_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, int value)
 		: command(category, name)
 		, m_getter(getter)
@@ -78,12 +78,12 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteInt(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_int(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	int m_value;
 };
@@ -156,7 +156,7 @@ private:
 class clear_lists_command : public command
 {
 public:
-	clear_lists_command(const char* category, const char* name, GameComponentGetter* getter,
+	clear_lists_command(const char* category, const char* name, game_component_getter* getter,
 		std::initializer_list<uintptr_t> offsets)
 		: command(category, name)
 		, m_getter(getter)
@@ -166,16 +166,16 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
+		void* obj = comp(m_getter);
 		if (!obj) return;
 		for (uintptr_t offset : m_offsets)
 		{
-			ClearManagedList(ReadPtr(reinterpret_cast<uintptr_t>(obj), offset));
+			clear_managed_list(read_ptr(reinterpret_cast<uintptr_t>(obj), offset));
 		}
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	std::vector<uintptr_t> m_offsets;
 };
 
@@ -183,7 +183,7 @@ private:
 class float_slider_command : public command
 {
 public:
-	float_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+	float_slider_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
 		: command(category, name)
 		, m_getter(getter)
@@ -197,8 +197,8 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteFloat(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_float(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
 	void on_menu() override
@@ -207,7 +207,7 @@ public:
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
 	float m_min;
@@ -219,7 +219,7 @@ private:
 class int_slider_command : public command
 {
 public:
-	int_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+	int_slider_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, int value, int min_value, int max_value)
 		: command(category, name)
 		, m_getter(getter)
@@ -232,8 +232,8 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteInt(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_int(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
 	void on_menu() override
@@ -242,7 +242,7 @@ public:
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	int m_value;
 	int m_min;
@@ -253,7 +253,7 @@ private:
 class static_bool_field_command : public command
 {
 public:
-	static_bool_field_command(const char* category, const char* name, GameComponentGetter* getter,
+	static_bool_field_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, bool value)
 		: command(category, name)
 		, m_getter(getter)
@@ -264,12 +264,12 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteStaticBool(obj, m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_static_bool(obj, m_offset, m_value);
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	bool m_value;
 };
@@ -278,7 +278,7 @@ private:
 class static_float_slider_command : public command
 {
 public:
-	static_float_slider_command(const char* category, const char* name, GameComponentGetter* getter,
+	static_float_slider_command(const char* category, const char* name, game_component_getter* getter,
 		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
 		: command(category, name)
 		, m_getter(getter)
@@ -292,8 +292,8 @@ public:
 
 	void on_tick() override
 	{
-		void* obj = Comp(m_getter);
-		if (obj) WriteStaticFloat(obj, m_offset, m_value);
+		void* obj = comp(m_getter);
+		if (obj) write_static_float(obj, m_offset, m_value);
 	}
 
 	void on_menu() override
@@ -302,7 +302,7 @@ public:
 	}
 
 private:
-	GameComponentGetter* m_getter;
+	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
 	float m_min;

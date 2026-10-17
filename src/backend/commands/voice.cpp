@@ -10,8 +10,8 @@ namespace
 
 		void on_tick() override
 		{
-			void* voice = Comp(&GM_GetPlayerVoice);
-			if (voice) WriteFloat(reinterpret_cast<uintptr_t>(voice), 0x4C, 1.0e9f); // m_BlockNonCriticalLineTime
+			void* voice = comp(&gm_get_player_voice);
+			if (voice) write_float(reinterpret_cast<uintptr_t>(voice), 0x4C, 1.0e9f); // m_BlockNonCriticalLineTime
 		}
 	};
 
@@ -22,8 +22,8 @@ namespace
 
 		void on_tick() override
 		{
-			void* voice = Comp(&GM_GetPlayerVoice);
-			if (voice) WriteFloat(reinterpret_cast<uintptr_t>(voice), 0x30, m_interval);
+			void* voice = comp(&gm_get_player_voice);
+			if (voice) write_float(reinterpret_cast<uintptr_t>(voice), 0x30, m_interval);
 		}
 
 		void on_menu() override { ImGui::SliderFloat("Seconds", &m_interval, 0.0f, 300.0f, "%.0f"); }

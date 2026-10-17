@@ -16,7 +16,7 @@ namespace
 
 		void on_action() override
 		{
-			void* wt = Comp(&GM_GetWeatherTransition);
+			void* wt = comp(&gm_get_weather_transition);
 			if (wt && WeatherTransition_SetStage) WeatherTransition_SetStage(wt, m_stage, nullptr);
 		}
 
@@ -36,29 +36,29 @@ namespace
 	REGISTER_COMMAND_AS(weather_toxic_fog, set_weather_stage, "Set Toxic Fog", 9)
 	REGISTER_COMMAND_AS(weather_electrostatic_fog, set_weather_stage, "Set Electrostatic Fog", 10)
 
-	REGISTER_COMMAND_AS(set_temperature, float_slider_command, "Weather", "Set Temperature", &GM_GetWeather,
-		Offsets::WeatherCurrentTemperature, 5.0f, -60.0f, 30.0f, "%.1f C")
-	REGISTER_COMMAND_AS(set_base_temperature, float_slider_command, "Weather", "Set Base Temperature", &GM_GetWeather,
-		Offsets::WeatherBaseTemperature, 5.0f, -60.0f, 30.0f, "%.1f C")
-	REGISTER_COMMAND_AS(set_indoor_temperature, float_slider_command, "Weather", "Set Indoor Temperature", &GM_GetWeather,
-		Offsets::WeatherIndoorTemperature, 15.0f, -60.0f, 30.0f, "%.1f C")
-	REGISTER_COMMAND_AS(lock_temperature, float_slider_command, "Weather", "Lock Temperature", &GM_GetWeather,
-		Offsets::WeatherLockedAirTemperature, 5.0f, -60.0f, 30.0f, "%.1f C")
-	REGISTER_COMMAND_AS(weather_artificial_temp, float_slider_command, "Weather", "Artificial Temp Increase", &GM_GetWeather,
-		Offsets::WeatherArtificialTempIncrease, 0.0f, 0.0f, 60.0f, "%.1f C")
+	REGISTER_COMMAND_AS(set_temperature, float_slider_command, "Weather", "Set Temperature", &gm_get_weather,
+		offsets::weather_current_temperature, 5.0f, -60.0f, 30.0f, "%.1f C")
+	REGISTER_COMMAND_AS(set_base_temperature, float_slider_command, "Weather", "Set Base Temperature", &gm_get_weather,
+		offsets::weather_base_temperature, 5.0f, -60.0f, 30.0f, "%.1f C")
+	REGISTER_COMMAND_AS(set_indoor_temperature, float_slider_command, "Weather", "Set Indoor Temperature", &gm_get_weather,
+		offsets::weather_indoor_temperature, 15.0f, -60.0f, 30.0f, "%.1f C")
+	REGISTER_COMMAND_AS(lock_temperature, float_slider_command, "Weather", "Lock Temperature", &gm_get_weather,
+		offsets::weather_locked_air_temperature, 5.0f, -60.0f, 30.0f, "%.1f C")
+	REGISTER_COMMAND_AS(weather_artificial_temp, float_slider_command, "Weather", "Artificial Temp Increase", &gm_get_weather,
+		offsets::weather_artificial_temp_increase, 0.0f, 0.0f, 60.0f, "%.1f C")
 
-	REGISTER_COMMAND_AS(no_wind, float_field_command, "Weather", "No Wind", &GM_GetWind, Offsets::WindCurrentMPH, 0.0f)
-	REGISTER_COMMAND_AS(set_wind_speed, float_slider_command, "Weather", "Set Wind Speed", &GM_GetWind,
-		Offsets::WindCurrentMPH, 0.0f, 0.0f, 80.0f, "%.1f")
-	REGISTER_COMMAND_AS(no_wind_chill, float_field_command, "Weather", "No Wind Chill", &GM_GetWind, Offsets::WindChill, 0.0f)
-	REGISTER_COMMAND_AS(wind_never_calm, bool_field_command, "Weather", "Wind Never Calm", &GM_GetWind, Offsets::WindNeverCalm, true)
-	REGISTER_COMMAND_AS(wind_artificial_increase, float_slider_command, "Weather", "Artificial Wind Increase", &GM_GetWind,
-		Offsets::WindArtificialSpeedIncrease, 0.0f, 0.0f, 60.0f, "%.1f")
+	REGISTER_COMMAND_AS(no_wind, float_field_command, "Weather", "No Wind", &gm_get_wind, offsets::wind_current_mph, 0.0f)
+	REGISTER_COMMAND_AS(set_wind_speed, float_slider_command, "Weather", "Set Wind Speed", &gm_get_wind,
+		offsets::wind_current_mph, 0.0f, 0.0f, 80.0f, "%.1f")
+	REGISTER_COMMAND_AS(no_wind_chill, float_field_command, "Weather", "No Wind Chill", &gm_get_wind, offsets::wind_chill, 0.0f)
+	REGISTER_COMMAND_AS(wind_never_calm, bool_field_command, "Weather", "Wind Never Calm", &gm_get_wind, offsets::wind_never_calm, true)
+	REGISTER_COMMAND_AS(wind_artificial_increase, float_slider_command, "Weather", "Artificial Wind Increase", &gm_get_wind,
+		offsets::wind_artificial_speed_increase, 0.0f, 0.0f, 60.0f, "%.1f")
 
 	REGISTER_COMMAND_AS(suppress_blizzards, static_bool_field_command, "Weather", "Suppress Blizzards",
-		&GM_GetWeatherTransition, Offsets::WeatherSuppressBlizzards, true)
+		&gm_get_weather_transition, offsets::weather_suppress_blizzards, true)
 	REGISTER_COMMAND_AS(weather_time_scalar, static_float_slider_command, "Weather", "Weather Transition Scalar",
-		&GM_GetWeatherTransition, Offsets::WeatherTransitionTimeScalar, 1.0f, 0.0f, 20.0f, "%.2f")
+		&gm_get_weather_transition, offsets::weather_transition_time_scalar, 1.0f, 0.0f, 20.0f, "%.2f")
 	REGISTER_COMMAND_AS(aurora_force_disable, static_bool_field_command, "Weather", "Disable Aurora",
-		&GM_GetAuroraManager, Offsets::AuroraForceDisable, true)
+		&gm_get_aurora_manager, offsets::aurora_force_disable, true)
 }

@@ -2,7 +2,7 @@
 #include "core/game.h"
 #include "core/hooks.h"
 
-bool InstallHook(uintptr_t rva, void* detour, void** original, const char* label)
+bool install_hook(uintptr_t rva, void* detour, void** original, const char* label)
 {
 	if (!g_game_assembly_base)
 	{

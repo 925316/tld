@@ -11,9 +11,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearForageItem, [](void* forage)
+			for_each_gear_subcomponent(offsets::gear_forage_item, [](void* forage)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(forage), 0x34, 0.0f); // m_HPDecreasePerHourForaging
+					write_float(reinterpret_cast<uintptr_t>(forage), 0x34, 0.0f); // m_HPDecreasePerHourForaging
 				});
 		}
 	};
@@ -25,14 +25,14 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearForageItem, [&](void* forage)
+			for_each_gear_subcomponent(offsets::gear_forage_item, [&](void* forage)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(forage);
-					WriteFloat(a, 0x20, m_rate); // Tinder outdoor
-					WriteFloat(a, 0x24, m_rate); // Tinder indoor
-					WriteFloat(a, 0x28, m_rate); // Softwood
-					WriteFloat(a, 0x2C, m_rate); // Hardwood
-					WriteFloat(a, 0x30, m_rate); // Reclaimed wood
+					write_float(a, 0x20, m_rate); // Tinder outdoor
+					write_float(a, 0x24, m_rate); // Tinder indoor
+					write_float(a, 0x28, m_rate); // Softwood
+					write_float(a, 0x2C, m_rate); // Hardwood
+					write_float(a, 0x30, m_rate); // Reclaimed wood
 				});
 		}
 
@@ -49,9 +49,9 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearBreakDownItem, [](void* bd)
+			for_each_gear_subcomponent(offsets::gear_break_down_item, [](void* bd)
 				{
-					WriteFloat(reinterpret_cast<uintptr_t>(bd), 0x20, 0.0f); // m_BreakDownTimeModifier
+					write_float(reinterpret_cast<uintptr_t>(bd), 0x20, 0.0f); // m_BreakDownTimeModifier
 				});
 		}
 	};
@@ -63,11 +63,11 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearMillable, [](void* mill)
+			for_each_gear_subcomponent(offsets::gear_millable, [](void* mill)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(mill);
-					WriteInt(a, 0x44, 0); // m_RepairDurationMinutes
-					WriteInt(a, 0x48, 0); // m_RecoveryDurationMinutes
+					write_int(a, 0x44, 0); // m_RepairDurationMinutes
+					write_int(a, 0x48, 0); // m_RecoveryDurationMinutes
 				});
 		}
 	};
@@ -79,12 +79,12 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGearSubcomponent(Offsets::GearSmashableItem, [](void* smash)
+			for_each_gear_subcomponent(offsets::gear_smashable_item, [](void* smash)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(smash);
-					WriteInt(a, 0x20, 0); // m_MinPercentLoss
-					WriteInt(a, 0x24, 0); // m_MaxPercentLoss
-					WriteInt(a, 0x28, 0); // m_TimeToSmash
+					write_int(a, 0x20, 0); // m_MinPercentLoss
+					write_int(a, 0x24, 0); // m_MaxPercentLoss
+					write_int(a, 0x28, 0); // m_TimeToSmash
 				});
 		}
 	};

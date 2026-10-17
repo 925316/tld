@@ -2,7 +2,7 @@
 #include "core/game.h"
 #include "core/il2cpp_api.h"
 
-namespace Il2Cpp
+namespace il2cpp
 {
 	using DomainGetFn = void* (*)();
 	using DomainGetAssembliesFn = void** (*)(void*, size_t*);
@@ -56,9 +56,9 @@ namespace Il2Cpp
 		return initialized;
 	}
 
-	void* GetImage(const char* assemblyName)
+	void* GetImage(const char* assembly_name)
 	{
-		if (!Init() || !assemblyName) return nullptr;
+		if (!Init() || !assembly_name) return nullptr;
 
 		void* domain = domain_get();
 		if (!domain) return nullptr;
@@ -72,24 +72,24 @@ namespace Il2Cpp
 			void* image = assembly_get_image(assemblies[i]);
 			if (!image) continue;
 			const char* name = image_get_name(image);
-			if (name && std::strcmp(name, assemblyName) == 0) return image;
+			if (name && std::strcmp(name, assembly_name) == 0) return image;
 		}
 		return nullptr;
 	}
 
-	void* FindClass(const char* namespaze, const char* className)
+	void* find_class(const char* namespaze, const char* class_name)
 	{
 		if (!Init()) return nullptr;
 		void* image = GetImage("Assembly-CSharp");
 		if (!image) return nullptr;
-		return class_from_name(image, namespaze ? namespaze : "", className);
+		return class_from_name(image, namespaze ? namespaze : "", class_name);
 	}
 
-	void* GetStaticFieldValue(void* klass, const char* fieldName)
+	void* get_static_field_value(void* klass, const char* field_name)
 	{
-		if (!klass || !fieldName || !class_get_field_from_name || !field_static_get_value) return nullptr;
+		if (!klass || !field_name || !class_get_field_from_name || !field_static_get_value) return nullptr;
 
-		void* field = class_get_field_from_name(klass, fieldName);
+		void* field = class_get_field_from_name(klass, field_name);
 		if (!field) return nullptr;
 
 		void* value = nullptr;
@@ -97,11 +97,11 @@ namespace Il2Cpp
 		return value;
 	}
 
-	uintptr_t GetFieldOffset(void* klass, const char* fieldName)
+	uintptr_t GetFieldOffset(void* klass, const char* field_name)
 	{
-		if (!klass || !fieldName || !class_get_field_from_name || !field_get_offset) return 0;
+		if (!klass || !field_name || !class_get_field_from_name || !field_get_offset) return 0;
 
-		void* field = class_get_field_from_name(klass, fieldName);
+		void* field = class_get_field_from_name(klass, field_name);
 		if (!field) return 0;
 		return field_get_offset(field);
 	}

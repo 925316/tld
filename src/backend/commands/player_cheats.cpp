@@ -19,15 +19,15 @@ namespace
 			void* pm = PlayerManager();
 			if (!pm) return;
 			uintptr_t addr = reinterpret_cast<uintptr_t>(pm);
-			WriteBool(addr, Offsets::GodMode, true);
-			WriteBool(addr, Offsets::SuspendCondition, true);
+			write_bool(addr, offsets::god_mode, true);
+			write_bool(addr, offsets::suspend_condition, true);
 
 			void* cond = GetCondition(nullptr);
 			if (cond)
 			{
-				uintptr_t condAddr = reinterpret_cast<uintptr_t>(cond);
-				WriteBool(condAddr, Offsets::NeverDie, true);
-				WriteFloat(condAddr, Offsets::ConditionHP, ReadFloat(condAddr, Offsets::ConditionMaxHP));
+				uintptr_t cond_addr = reinterpret_cast<uintptr_t>(cond);
+				write_bool(cond_addr, offsets::never_die, true);
+				write_float(cond_addr, offsets::condition_hp, read_float(cond_addr, offsets::condition_max_hp));
 			}
 		}
 	};
@@ -42,7 +42,7 @@ namespace
 			void* fatigue = GetFatigue(nullptr);
 			if (fatigue)
 			{
-				WriteFloat(reinterpret_cast<uintptr_t>(fatigue), Offsets::CurrentFatigue, 0.0f);
+				write_float(reinterpret_cast<uintptr_t>(fatigue), offsets::current_fatigue, 0.0f);
 			}
 		}
 	};
@@ -57,7 +57,7 @@ namespace
 			void* freezing = GetFreezing(nullptr);
 			if (freezing)
 			{
-				WriteFloat(reinterpret_cast<uintptr_t>(freezing), Offsets::CurrentFreezing, 0.0f);
+				write_float(reinterpret_cast<uintptr_t>(freezing), offsets::current_freezing, 0.0f);
 			}
 		}
 	};
@@ -73,7 +73,7 @@ namespace
 			if (hunger)
 			{
 				uintptr_t addr = reinterpret_cast<uintptr_t>(hunger);
-				WriteFloat(addr, Offsets::CurrentCalories, ReadFloat(addr, Offsets::MaxCalories));
+				write_float(addr, offsets::current_calories, read_float(addr, offsets::max_calories));
 			}
 		}
 	};
@@ -88,7 +88,7 @@ namespace
 			void* thirst = GetThirst(nullptr);
 			if (thirst)
 			{
-				WriteFloat(reinterpret_cast<uintptr_t>(thirst), Offsets::CurrentThirst, 0.0f);
+				write_float(reinterpret_cast<uintptr_t>(thirst), offsets::current_thirst, 0.0f);
 			}
 		}
 	};

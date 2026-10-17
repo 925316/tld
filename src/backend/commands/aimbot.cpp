@@ -15,28 +15,28 @@ namespace
 		{
 			if (!g_camera.valid || !GetAiEyePos || !SetCameraAngle) return;
 
-			void* fpsCam = GetVpFPSCamera(nullptr);
-			if (!fpsCam) return;
+			void* fps_cam = get_vp_fps_camera(nullptr);
+			if (!fps_cam) return;
 
-			const Vector3 camPos = g_camera.position;
-			const Vector3 camFwd = g_camera.Forward();
-			const float minDot = std::cosf(m_fov * 3.14159265f / 180.0f);
+			const Vector3 cam_pos = g_camera.position;
+			const Vector3 cam_fwd = g_camera.Forward();
+			const float min_dot = std::cosf(m_fov * 3.14159265f / 180.0f);
 
 			void* best = nullptr;
-			float bestDot = minDot;
-			Tracking::AiList().for_each([&](void* ai)
+			float best_dot = min_dot;
+			tracking::ai_list().for_each([&](void* ai)
 				{
-					if (AiHP(ai) <= 0.0f) return;
+					if (ai_hp(ai) <= 0.0f) return;
 
 					Vector3 eye = GetAiEyePos(ai, nullptr);
-					Vector3 dir = { eye.x - camPos.x, eye.y - camPos.y, eye.z - camPos.z };
+					Vector3 dir = { eye.x - cam_pos.x, eye.y - cam_pos.y, eye.z - cam_pos.z };
 					float len = std::sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 					if (len < 1.0f || len > m_range) return;
 
-					float dot = (dir.x * camFwd.x + dir.y * camFwd.y + dir.z * camFwd.z) / len;
-					if (dot > bestDot)
+					float dot = (dir.x * cam_fwd.x + dir.y * cam_fwd.y + dir.z * cam_fwd.z) / len;
+					if (dot > best_dot)
 					{
-						bestDot = dot;
+						best_dot = dot;
 						best = ai;
 					}
 				});
@@ -44,22 +44,22 @@ namespace
 			if (!best) return;
 
 			Vector3 eye = GetAiEyePos(best, nullptr);
-			Vector3 dir = { eye.x - camPos.x, eye.y - camPos.y, eye.z - camPos.z };
+			Vector3 dir = { eye.x - cam_pos.x, eye.y - cam_pos.y, eye.z - cam_pos.z };
 			float len = std::sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 			if (len < 0.01f) return;
 
 			// vp_FPSCamera pitch: positive = down
-			float targetYaw = std::atan2f(dir.x, dir.z) * 57.2957795f;
-			float targetPitch = -std::asinf(dir.y / len) * 57.2957795f;
+			float target_yaw = std::atan2f(dir.x, dir.z) * 57.2957795f;
+			float target_pitch = -std::asinf(dir.y / len) * 57.2957795f;
 
-			float curYaw = std::atan2f(camFwd.x, camFwd.z) * 57.2957795f;
-			float curPitch = -std::asinf(camFwd.y) * 57.2957795f;
+			float cur_yaw = std::atan2f(cam_fwd.x, cam_fwd.z) * 57.2957795f;
+			float cur_pitch = -std::asinf(cam_fwd.y) * 57.2957795f;
 
-			float dyaw = targetYaw - curYaw;
+			float dyaw = target_yaw - cur_yaw;
 			while (dyaw > 180.0f) dyaw -= 360.0f;
 			while (dyaw < -180.0f) dyaw += 360.0f;
 
-			SetCameraAngle(fpsCam, curYaw + dyaw * m_smoothing, curPitch + (targetPitch - curPitch) * m_smoothing, nullptr);
+			SetCameraAngle(fps_cam, cur_yaw + dyaw * m_smoothing, cur_pitch + (target_pitch - cur_pitch) * m_smoothing, nullptr);
 		}
 
 		void on_menu() override
