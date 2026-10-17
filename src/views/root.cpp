@@ -5,6 +5,7 @@
 #include "game/camera.hpp"
 #include "game/tracking.hpp"
 #include "gui/components.hpp"
+#include "version.hpp"
 
 namespace
 {
@@ -78,6 +79,7 @@ namespace views::root
 
 		ImGui::Separator();
 		ImGui::Text("Animals: %zu  Items: %zu", tracking::ai_list().size(), tracking::gear_list().size());
+		ImGui::TextDisabled("tld %s%s (%s)", build_info::commit, build_info::dirty ? " dirty" : "", build_info::date);
 		ImGui::End();
 
 		ImDrawList* bg = ImGui::GetBackgroundDrawList();

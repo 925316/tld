@@ -32,8 +32,19 @@ message(STATUS "tld sources: ${SRC_COUNT}")
 
 add_library(tld MODULE ${SRC_MAIN})
 
+# The build identity (commit/branch/date/dirty) is generated into the binary dir
+# on every build; version.cmake only rewrites the header when it changed.
+set(VERSION_HEADER "${CMAKE_BINARY_DIR}/generated/version.hpp")
+add_custom_target(tld_version ALL
+    COMMAND "${CMAKE_COMMAND}" -D "SRC=${PROJECT_SOURCE_DIR}" -D "OUT=${VERSION_HEADER}"
+            -P "${PROJECT_SOURCE_DIR}/cmake/version.cmake"
+    COMMENT "Embedding the build identity"
+    VERBATIM)
+add_dependencies(tld tld_version)
+
 target_include_directories(tld PRIVATE
     "${SRC_DIR}"
+    "${CMAKE_BINARY_DIR}/generated"
     "${imgui_SOURCE_DIR}"
 )
 

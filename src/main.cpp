@@ -4,6 +4,7 @@
 #include "hooking/hook.hpp"
 #include "game/tracking.hpp"
 #include "gui/gui.hpp"
+#include "version.hpp"
 
 namespace
 {
@@ -43,6 +44,9 @@ namespace
 
 		MH_Initialize();
 		MH_CreateHook(present, hk_present, &g_original_present);
+
+		std::cout << "[INFO] tld " << build_info::commit << (build_info::dirty ? " (dirty)" : "")
+			<< " on " << build_info::branch << ", committed " << build_info::date << '\n';
 
 		resolve_game_functions();
 		tracking::install();
