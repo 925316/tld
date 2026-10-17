@@ -68,7 +68,7 @@ namespace offsets
 	// vp_FPSCamera
 	constexpr uintptr_t camera_in_fps = 0x1F0;
 	// PlayerManager
-	constexpr uintptr_t god_mode = 0x1C3;
+	constexpr uintptr_t player_invincible = 0x1C3;
 	constexpr uintptr_t suspend_condition = 0x1F2;
 	constexpr uintptr_t ghost_mode = 0x1C2;
 	constexpr uintptr_t force_ai_flee = 0x1F1;

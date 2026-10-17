@@ -9,17 +9,17 @@ namespace
 		return g_game_ready ? get_player_manager(nullptr) : nullptr;
 	}
 
-	class god_mode : public command
+	class invincible : public command
 	{
 	public:
-		god_mode() : command("Player", "God Mode") {}
+		invincible() : command("Player", "Invincible") {}
 
 		void on_tick() override
 		{
 			void* pm = player_manager();
 			if (!pm) return;
 			uintptr_t addr = reinterpret_cast<uintptr_t>(pm);
-			write_bool(addr, offsets::god_mode, true);
+			write_bool(addr, offsets::player_invincible, true);
 			write_bool(addr, offsets::suspend_condition, true);
 
 			void* cond = get_condition(nullptr);
@@ -93,7 +93,7 @@ namespace
 		}
 	};
 
-	REGISTER_COMMAND(god_mode)
+	REGISTER_COMMAND(invincible)
 	REGISTER_COMMAND(no_fatigue)
 	REGISTER_COMMAND(no_freezing)
 	REGISTER_COMMAND(no_hunger)
