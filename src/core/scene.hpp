@@ -55,6 +55,15 @@ inline std::vector<world_marker>& world_markers()
 	return markers;
 }
 
+inline void publish_marker(const Vector3& world_pos, const std::string& text, unsigned color)
+{
+	world_marker marker;
+	marker.m_world = world_pos;
+	marker.m_color = color;
+	marker.m_text = text;
+	world_markers().push_back(marker);
+}
+
 inline std::vector<overlay_window>& overlay_windows()
 {
 	static std::vector<overlay_window> windows;

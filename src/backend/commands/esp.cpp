@@ -2,21 +2,11 @@
 #include "backend/command.hpp"
 #include "core/camera.h"
 #include "core/game.h"
+#include "core/scene.hpp"
 #include "core/tracking.h"
 
 namespace
 {
-	void draw_esp_text(ImDrawList* draw, const Vector3& world_pos, const std::string& text, ImU32 color, float max_distance)
-	{
-		Vector3 screen_pos = world_to_screen(get_main_camera(), world_pos, 0);
-		if (screen_pos.z < 0.1f) return;
-
-		if (Vector3_Distance(g_camera.position, world_pos) > max_distance) return;
-
-		ImGuiIO& io = ImGui::GetIO();
-		draw->AddText(ImVec2(screen_pos.x, io.DisplaySize.y - screen_pos.y), color, text.c_str());
-	}
-
 	class animal_esp : public command
 	{
 	public:
@@ -24,10 +14,6 @@ namespace
 
 		void on_tick() override
 		{
-			void* camera = get_main_camera();
-			if (!camera) return;
-
-			ImDrawList* draw = ImGui::GetForegroundDrawList();
 			const Vector3 cam_pos = g_camera.position;
 
 			tracking::ai_list().for_each([&](void* ai)
@@ -43,9 +29,7 @@ namespace
 						text += std::to_string(static_cast<int>(ai_hp(ai))) + '/' +
 							std::to_string(static_cast<int>(ai_max_hp(ai))) + '\n';
 					}
-					char dist_buf[32];
-					sprintf_s(dist_buf, "%.1fm", Vector3_Distance(cam_pos, world_pos));
-					text += dist_buf;
+					text += format_text("%.1fm", Vector3_Distance(cam_pos, world_pos));
 					if (m_show_name)
 					{
 						System_String* name = ai_display_name(ai);
@@ -55,18 +39,15 @@ namespace
 						}
 					}
 
+					// Hostile animals ignore the distance limit.
 					if (ai_mode_is_hostile(ai_mode(ai)))
 					{
-						Vector3 screen_pos = world_to_screen(camera, world_pos, 0);
-						if (screen_pos.z >= 0.1f)
-						{
-							ImGuiIO& io = ImGui::GetIO();
-							draw->AddText(ImVec2(screen_pos.x, io.DisplaySize.y - screen_pos.y),
-								IM_COL32(255, 40, 40, 255), text.c_str());
-						}
+						publish_marker(world_pos, text, marker_color(255, 40, 40));
 						return;
 					}
-					draw_esp_text(draw, world_pos, text, IM_COL32(255, 100, 100, 255), m_distance);
+
+					if (Vector3_Distance(cam_pos, world_pos) > m_distance) return;
+					publish_marker(world_pos, text, marker_color(255, 100, 100));
 				});
 		}
 
@@ -94,7 +75,6 @@ namespace
 		{
 			if (!get_main_camera()) return;
 
-			ImDrawList* draw = ImGui::GetForegroundDrawList();
 			const Vector3 cam_pos = g_camera.position;
 
 			tracking::gear_list().for_each([&](void* item)
@@ -102,10 +82,10 @@ namespace
 					Vector3 world_pos = get_gear_item_world_position(item);
 					if (world_pos.x == -9999.0f) return;
 
-					std::string text = "*\n";
-					char dist_buf[32];
-					sprintf_s(dist_buf, "%.1fm", Vector3_Distance(cam_pos, world_pos));
-					text += dist_buf;
+					float distance = Vector3_Distance(cam_pos, world_pos);
+					if (distance > m_distance) return;
+
+					std::string text = "*\n" + format_text("%.1fm", distance);
 
 					System_String* name_str = GearItem_GetName(item);
 					if (name_str)
@@ -116,7 +96,7 @@ namespace
 							text += '\n' + name;
 						}
 					}
-					draw_esp_text(draw, world_pos, text, IM_COL32(255, 255, 100, 255), m_distance);
+					publish_marker(world_pos, text, marker_color(255, 255, 100));
 				});
 		}
 
