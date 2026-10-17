@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "backend/commands.hpp"
+#include "core/scene.hpp"
 
 namespace
 {
@@ -18,10 +19,6 @@ namespace
 		{
 			if (!m_visible) return;
 
-			ImGui::SetNextWindowPos(ImVec2(400, 20), ImGuiCond_FirstUseEver);
-			ImGui::SetNextWindowSize(ImVec2(300, 0), ImGuiCond_FirstUseEver);
-			ImGui::Begin("Player Stats", &m_visible, ImGuiWindowFlags_AlwaysAutoResize);
-
 			float hp = read_component_float(&get_condition, offsets::condition_hp);
 			float max_hp = read_component_float(&get_condition, offsets::condition_max_hp);
 			float fatigue = read_component_float(&get_fatigue, offsets::current_fatigue);
@@ -33,15 +30,20 @@ namespace
 			float wind = read_component_float(&gm_get_wind, offsets::wind_current_mph);
 			float wind_chill = read_component_float(&gm_get_wind, offsets::wind_chill);
 
-			ImGui::Text("HP:        %.1f / %.1f", hp, max_hp);
-			ImGui::Text("Fatigue:   %.1f", fatigue);
-			ImGui::Text("Freezing:  %.1f", freezing);
-			ImGui::Text("Calories:  %.0f / %.0f", calories, max_calories);
-			ImGui::Text("Thirst:    %.1f", thirst);
-			ImGui::Text("Temp:      %.1f C", temperature);
-			ImGui::Text("Wind:      %.1f mph (chill %.1f)", wind, wind_chill);
-
-			ImGui::End();
+			overlay_window window;
+			window.m_title = "Player Stats";
+			window.m_open = &m_visible;
+			window.m_x = 400.0f;
+			window.m_y = 20.0f;
+			window.m_width = 300.0f;
+			window.m_rows.push_back(format_text("HP:        %.1f / %.1f", hp, max_hp));
+			window.m_rows.push_back(format_text("Fatigue:   %.1f", fatigue));
+			window.m_rows.push_back(format_text("Freezing:  %.1f", freezing));
+			window.m_rows.push_back(format_text("Calories:  %.0f / %.0f", calories, max_calories));
+			window.m_rows.push_back(format_text("Thirst:    %.1f", thirst));
+			window.m_rows.push_back(format_text("Temp:      %.1f C", temperature));
+			window.m_rows.push_back(format_text("Wind:      %.1f mph (chill %.1f)", wind, wind_chill));
+			overlay_windows().push_back(std::move(window));
 		}
 
 	private:
