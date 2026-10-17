@@ -90,8 +90,6 @@ namespace components
 			draw_option(option);
 		}
 
-		cmd->on_menu();
-
 		ImGui::PopID();
 	}
 }

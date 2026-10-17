@@ -133,25 +133,6 @@ private:
 	uintptr_t m_rva;
 };
 
-// Read-only feature (only renders on_menu widgets / info).
-class info_command : public command
-{
-public:
-	info_command(const char* category, const char* name, std::function<void()> menu)
-		: command(category, name)
-		, m_menu(std::move(menu))
-	{
-	}
-
-	void on_menu() override
-	{
-		if (m_menu) m_menu();
-	}
-
-private:
-	std::function<void()> m_menu;
-};
-
 // Empties one or more managed List<T> fields every frame while enabled.
 class clear_lists_command : public command
 {
@@ -201,9 +182,9 @@ public:
 		if (obj) write_float(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
-	void on_menu() override
+	void collect_options(std::vector<command_option>& options) override
 	{
-		ImGui::SliderFloat("Value", &m_value, m_min, m_max, m_format);
+		options.push_back(float_slider_option("Value", &m_value, m_min, m_max, m_format));
 	}
 
 private:
@@ -236,9 +217,9 @@ public:
 		if (obj) write_int(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
 	}
 
-	void on_menu() override
+	void collect_options(std::vector<command_option>& options) override
 	{
-		ImGui::SliderInt("Value", &m_value, m_min, m_max);
+		options.push_back(int_slider_option("Value", &m_value, m_min, m_max));
 	}
 
 private:
@@ -296,9 +277,9 @@ public:
 		if (obj) write_static_float(obj, m_offset, m_value);
 	}
 
-	void on_menu() override
+	void collect_options(std::vector<command_option>& options) override
 	{
-		ImGui::SliderFloat("Value", &m_value, m_min, m_max, m_format);
+		options.push_back(float_slider_option("Value", &m_value, m_min, m_max, m_format));
 	}
 
 private:

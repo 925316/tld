@@ -70,8 +70,6 @@ public:
 	virtual void on_startup(uintptr_t game_assembly_base) {}
 	// Called every frame while enabled.
 	virtual void on_tick() {}
-	// Extra widgets rendered under the command's checkbox.
-	virtual void on_menu() {}
 	// Edge callbacks for toggle transitions.
 	virtual void on_enable() {}
 	virtual void on_disable() {}
