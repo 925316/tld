@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 // Base class for every cheat/feature. Registration is automatic via
 // REGISTER_FEATURE; the registry dispatches ticks and builds the menu.
 class Feature
@@ -55,5 +57,5 @@ namespace FeatureRegistry
 {
 	void Startup(uintptr_t gameAssemblyBase);
 	void Tick();
-	void DrawMenu();
+	const std::vector<Feature*>& Commands();
 }

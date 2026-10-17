@@ -1,6 +1,6 @@
 #pragma once
 
-namespace Menu
+namespace views::root
 {
-	void Draw();
+	void draw();
 }
