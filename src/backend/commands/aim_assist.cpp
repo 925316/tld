@@ -6,10 +6,10 @@
 
 namespace
 {
-	class aimbot : public command
+	class aim_assist : public command
 	{
 	public:
-		aimbot() : command("Combat", "Aimbot", VK_F6) {}
+		aim_assist() : command("Combat", "Aim Assist", VK_F6) {}
 
 		void on_tick() override
 		{
@@ -75,5 +75,5 @@ namespace
 		float m_smoothing = 0.35f;
 	};
 
-	REGISTER_COMMAND(aimbot)
+	REGISTER_COMMAND(aim_assist)
 }
