@@ -7,10 +7,10 @@
 
 namespace
 {
-	class animal_esp : public command
+	class animal_markers : public command
 	{
 	public:
-		animal_esp() : command("ESP", "Animals") {}
+		animal_markers() : command("Markers", "Animals") {}
 
 		void on_tick() override
 		{
@@ -66,10 +66,10 @@ namespace
 		float m_distance = 250.0f;
 	};
 
-	class item_esp : public command
+	class item_markers : public command
 	{
 	public:
-		item_esp() : command("ESP", "Items") {}
+		item_markers() : command("Markers", "Items") {}
 
 		void on_tick() override
 		{
@@ -109,6 +109,6 @@ namespace
 		float m_distance = 250.0f;
 	};
 
-	REGISTER_COMMAND(animal_esp)
-	REGISTER_COMMAND(item_esp)
+	REGISTER_COMMAND(animal_markers)
+	REGISTER_COMMAND(item_markers)
 }
