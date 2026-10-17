@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "backend/command.hpp"
 
+#include "core/scene.hpp"
+
 namespace
 {
 	std::vector<command*>& command_list()
@@ -46,6 +48,8 @@ namespace registry
 
 	void tick()
 	{
+		clear_scene();
+
 		for (command* feature : command_list())
 		{
 			bool was_enabled = feature->is_enabled();

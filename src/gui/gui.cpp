@@ -4,6 +4,7 @@
 #include "backend/command.hpp"
 #include "core/camera.h"
 #include "gui/renderer.hpp"
+#include "views/overlays.hpp"
 #include "views/root.hpp"
 
 // imgui keeps this declaration inside '#if 0' on purpose, so the host has to
@@ -41,6 +42,7 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 	renderer::new_frame();
 	if (m_open)
 		views::root::draw();
+	views::overlays::draw();
 	renderer::render();
 }
 
