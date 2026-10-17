@@ -5,7 +5,7 @@
 namespace
 {
 	template<typename F>
-	void ForEachGun(F&& func)
+	void for_each_gun(F&& func)
 	{
 		tracking::gear_list().for_each([&](void* gi)
 			{
@@ -22,7 +22,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([](void* gun)
+			for_each_gun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
 					write_float(a, offsets::gun_pitch_recoil_min, 0.0f);
@@ -40,7 +40,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([](void* gun)
+			for_each_gun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
 					write_float(a, offsets::gun_sway_zero_fatigue, 0.0f);
@@ -56,7 +56,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([](void* gun)
+			for_each_gun([](void* gun)
 				{
 					write_static_bool(gun, offsets::gun_force_no_jam_static, true);
 				});
@@ -70,7 +70,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([](void* gun)
+			for_each_gun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
 					write_int(a, offsets::gun_rounds_in_clip, read_int(a, offsets::gun_clip_size));
@@ -85,7 +85,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([](void* gun)
+			for_each_gun([](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
 					write_float(a, offsets::gun_firing_rate, 0.0f);
@@ -101,7 +101,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([&](void* gun)
+			for_each_gun([&](void* gun)
 				{
 					write_float(reinterpret_cast<uintptr_t>(gun), offsets::gun_damage_hp, m_damage);
 				});
@@ -123,7 +123,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachGun([&](void* gun)
+			for_each_gun([&](void* gun)
 				{
 					write_float(reinterpret_cast<uintptr_t>(gun), offsets::gun_accuracy_range, m_range);
 				});

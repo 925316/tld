@@ -5,7 +5,7 @@
 namespace
 {
 	// IceFishingHole keeps a static List<IceFishingHole> s_IceFishingHoles.
-	void* IceHoleClass()
+	void* ice_hole_class()
 	{
 		static void* klass = nullptr;
 		if (!klass) klass = il2cpp::find_class("", "IceFishingHole");
@@ -13,9 +13,9 @@ namespace
 	}
 
 	template<typename F>
-	void ForEachIceHole(F&& func)
+	void for_each_ice_hole(F&& func)
 	{
-		void* klass = IceHoleClass();
+		void* klass = ice_hole_class();
 		if (!klass) return;
 
 		void* list = il2cpp::get_static_field_value(klass, "s_IceFishingHoles");
@@ -37,7 +37,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachIceHole([](void* hole)
+			for_each_ice_hole([](void* hole)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(hole);
 					write_float(a, offsets::ice_freeze_percent_per_hour, 0.0f);
@@ -53,7 +53,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachIceHole([](void* hole)
+			for_each_ice_hole([](void* hole)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(hole);
 					write_float(a, offsets::ice_min_minutes_catch, 0.0f);
@@ -69,7 +69,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachIceHole([](void* hole)
+			for_each_ice_hole([](void* hole)
 				{
 					write_float(reinterpret_cast<uintptr_t>(hole), offsets::ice_line_snap_decay, 0.0f);
 				});
@@ -83,7 +83,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachIceHole([](void* hole)
+			for_each_ice_hole([](void* hole)
 				{
 					write_int(reinterpret_cast<uintptr_t>(hole), offsets::ice_overfishing_limit, 9999);
 				});

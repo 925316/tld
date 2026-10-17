@@ -10,7 +10,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = comp(&GetPlayerManager);
+			void* pm = comp(&get_player_manager);
 			if (!pm) return;
 			uintptr_t a = reinterpret_cast<uintptr_t>(pm);
 			write_float(a, offsets::player_wetness_light_snow, 0.0f);
@@ -22,9 +22,9 @@ namespace
 	REGISTER_COMMAND(no_wetness)
 
 	REGISTER_COMMAND_AS(wetness_light_snow, float_slider_command, "Needs", "Wetness Rate Light Snow",
-		&GetPlayerManager, offsets::player_wetness_light_snow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
+		&get_player_manager, offsets::player_wetness_light_snow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
 	REGISTER_COMMAND_AS(wetness_heavy_snow, float_slider_command, "Needs", "Wetness Rate Heavy Snow",
-		&GetPlayerManager, offsets::player_wetness_heavy_snow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
+		&get_player_manager, offsets::player_wetness_heavy_snow, 0.0f, 0.0f, 20.0f, "%.1f/hr")
 	REGISTER_COMMAND_AS(wetness_blizzard, float_slider_command, "Needs", "Wetness Rate Blizzard",
-		&GetPlayerManager, offsets::player_wetness_blizzard, 0.0f, 0.0f, 20.0f, "%.1f/hr")
+		&get_player_manager, offsets::player_wetness_blizzard, 0.0f, 0.0f, 20.0f, "%.1f/hr")
 }

@@ -5,7 +5,7 @@
 namespace
 {
 	template<typename F>
-	void ForEachClothing(F&& func)
+	void for_each_clothing(F&& func)
 	{
 		tracking::gear_list().for_each([&](void* gi)
 			{
@@ -22,7 +22,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachClothing([](void* c)
+			for_each_clothing([](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::clothing_decay_worn_outside, 0.0f);

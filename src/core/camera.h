@@ -2,7 +2,7 @@
 
 #include "core/game.h"
 
-struct CameraState
+struct camera_state
 {
 	Vector3 position{};
 	Quaternion rotation{};
@@ -12,4 +12,4 @@ struct CameraState
 	Vector3 Forward() const { return quaternion_forward(rotation); }
 };
 
-extern CameraState g_camera;
+extern camera_state g_camera;

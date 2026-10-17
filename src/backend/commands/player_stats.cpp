@@ -11,7 +11,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* cond = comp(&GetCondition);
+			void* cond = comp(&get_condition);
 			if (!cond) return;
 			uintptr_t c = reinterpret_cast<uintptr_t>(cond);
 			write_float(c, offsets::condition_hp, read_float(c, offsets::condition_max_hp));
@@ -25,7 +25,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* cond = comp(&GetCondition);
+			void* cond = comp(&get_condition);
 			if (!cond) return;
 			uintptr_t c = reinterpret_cast<uintptr_t>(cond);
 			write_float(c, offsets::condition_max_hp, m_maxHp);
@@ -49,7 +49,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = comp(&GetPlayerManager);
+			void* pm = comp(&get_player_manager);
 			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_percent_bonus, m_percent);
 		}
 
@@ -69,7 +69,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = comp(&GetPlayerManager);
+			void* pm = comp(&get_player_manager);
 			if (pm) write_float(reinterpret_cast<uintptr_t>(pm), offsets::player_condition_per_hour_bonus, m_perHour);
 		}
 
@@ -89,7 +89,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = comp(&GetPlayerManager);
+			void* pm = comp(&get_player_manager);
 			if (!pm) return;
 			uintptr_t p = reinterpret_cast<uintptr_t>(pm);
 			write_float(p, offsets::player_warmth_bonus_from_clothing, m_warmth);
@@ -116,19 +116,19 @@ namespace
 
 		void on_action() override
 		{
-			if (void* cond = comp(&GetCondition))
+			if (void* cond = comp(&get_condition))
 			{
 				uintptr_t c = reinterpret_cast<uintptr_t>(cond);
 				write_float(c, offsets::condition_hp, read_float(c, offsets::condition_max_hp));
 			}
-			if (void* f = comp(&GetFatigue)) write_float(reinterpret_cast<uintptr_t>(f), offsets::current_fatigue, 0.0f);
-			if (void* fr = comp(&GetFreezing)) write_float(reinterpret_cast<uintptr_t>(fr), offsets::current_freezing, 0.0f);
-			if (void* h = comp(&GetHunger))
+			if (void* f = comp(&get_fatigue)) write_float(reinterpret_cast<uintptr_t>(f), offsets::current_fatigue, 0.0f);
+			if (void* fr = comp(&get_freezing)) write_float(reinterpret_cast<uintptr_t>(fr), offsets::current_freezing, 0.0f);
+			if (void* h = comp(&get_hunger))
 			{
 				uintptr_t a = reinterpret_cast<uintptr_t>(h);
 				write_float(a, offsets::current_calories, read_float(a, offsets::max_calories));
 			}
-			if (void* t = comp(&GetThirst)) write_float(reinterpret_cast<uintptr_t>(t), offsets::current_thirst, 0.0f);
+			if (void* t = comp(&get_thirst)) write_float(reinterpret_cast<uintptr_t>(t), offsets::current_thirst, 0.0f);
 		}
 	};
 
@@ -139,13 +139,13 @@ namespace
 	REGISTER_COMMAND(warmth_bonus)
 	REGISTER_COMMAND(restore_all)
 
-	REGISTER_COMMAND_AS(player_invulnerable, bool_field_command, "Player", "Invulnerable", &GetCondition, offsets::invulnerable, true)
-	REGISTER_COMMAND_AS(player_never_die, bool_field_command, "Player", "Never Die", &GetCondition, offsets::never_die, true)
-	REGISTER_COMMAND_AS(player_hide_damage, bool_field_command, "Player", "Hide Damage Events", &GetCondition, offsets::hide_damage_events, true)
-	REGISTER_COMMAND_AS(player_force_uncrouched, bool_field_command, "Player", "Force Uncrouched", &GetCondition, offsets::condition_force_uncrouched, true)
-	REGISTER_COMMAND_AS(player_ghost, bool_field_command, "Player", "Ghost Mode", &GetPlayerManager, offsets::ghost_mode, true)
-	REGISTER_COMMAND_AS(player_force_ai_flee, bool_field_command, "Player", "Force AI Flee", &GetPlayerManager, offsets::force_ai_flee, true)
-	REGISTER_COMMAND_AS(player_disable_speech, bool_field_command, "Player", "Disable All Speech", &GetPlayerManager, offsets::player_disable_all_speech, true)
-	REGISTER_COMMAND_AS(player_freeze_movement, bool_field_command, "Player", "Freeze Movement", &GetPlayerManager, offsets::player_freeze_movement, true)
-	REGISTER_COMMAND_AS(player_allow_panel, bool_field_command, "Player", "Allow Panel Interaction", &GetPlayerManager, offsets::player_allow_panel_interaction, true)
+	REGISTER_COMMAND_AS(player_invulnerable, bool_field_command, "Player", "Invulnerable", &get_condition, offsets::invulnerable, true)
+	REGISTER_COMMAND_AS(player_never_die, bool_field_command, "Player", "Never Die", &get_condition, offsets::never_die, true)
+	REGISTER_COMMAND_AS(player_hide_damage, bool_field_command, "Player", "Hide Damage Events", &get_condition, offsets::hide_damage_events, true)
+	REGISTER_COMMAND_AS(player_force_uncrouched, bool_field_command, "Player", "Force Uncrouched", &get_condition, offsets::condition_force_uncrouched, true)
+	REGISTER_COMMAND_AS(player_ghost, bool_field_command, "Player", "Ghost Mode", &get_player_manager, offsets::ghost_mode, true)
+	REGISTER_COMMAND_AS(player_force_ai_flee, bool_field_command, "Player", "Force AI Flee", &get_player_manager, offsets::force_ai_flee, true)
+	REGISTER_COMMAND_AS(player_disable_speech, bool_field_command, "Player", "Disable All Speech", &get_player_manager, offsets::player_disable_all_speech, true)
+	REGISTER_COMMAND_AS(player_freeze_movement, bool_field_command, "Player", "Freeze Movement", &get_player_manager, offsets::player_freeze_movement, true)
+	REGISTER_COMMAND_AS(player_allow_panel, bool_field_command, "Player", "Allow Panel Interaction", &get_player_manager, offsets::player_allow_panel_interaction, true)
 }

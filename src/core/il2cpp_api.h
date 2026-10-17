@@ -9,7 +9,7 @@ namespace il2cpp
 	bool Init();
 
 	// Returns the Il2CppImage* of the named assembly (e.g. "Assembly-CSharp").
-	void* GetImage(const char* assembly_name);
+	void* get_image(const char* assembly_name);
 
 	// Returns the Il2CppClass* for a type, or nullptr.
 	void* find_class(const char* namespaze, const char* class_name);
@@ -19,5 +19,5 @@ namespace il2cpp
 	void* get_static_field_value(void* klass, const char* field_name);
 
 	// Offset of an instance field within its object, or 0 when not found.
-	uintptr_t GetFieldOffset(void* klass, const char* field_name);
+	uintptr_t get_field_offset(void* klass, const char* field_name);
 }

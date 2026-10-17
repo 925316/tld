@@ -5,8 +5,8 @@
 
 namespace
 {
-	ObjectList<void*> g_aiList;
-	ObjectList<void*> g_gearList;
+	object_list<void*> g_ai_list;
+	object_list<void*> g_gear_list;
 
 	base_ai_manager_add o_ai_add = nullptr;
 	base_ai_manager_remove o_ai_remove = nullptr;
@@ -18,32 +18,32 @@ namespace
 	void hk_ai_add(void* bai, void* method)
 	{
 		o_ai_add(bai, method);
-		g_aiList.add(bai);
+		g_ai_list.add(bai);
 	}
 
 	void hk_ai_remove(void* bai, void* method)
 	{
-		g_aiList.remove(bai);
+		g_ai_list.remove(bai);
 		o_ai_remove(bai, method);
 	}
 
 	void hk_gear_add(void* gi, void* method)
 	{
 		o_gear_add(gi, method);
-		g_gearList.add(gi);
+		g_gear_list.add(gi);
 	}
 
 	void hk_gear_remove(void* gi, void* method)
 	{
-		g_gearList.remove(gi);
+		g_gear_list.remove(gi);
 		o_gear_remove(gi, method);
 	}
 }
 
 namespace tracking
 {
-	const ObjectList<void*>& ai_list() { return g_aiList; }
-	const ObjectList<void*>& gear_list() { return g_gearList; }
+	const object_list<void*>& ai_list() { return g_ai_list; }
+	const object_list<void*>& gear_list() { return g_gear_list; }
 
 	void install()
 	{

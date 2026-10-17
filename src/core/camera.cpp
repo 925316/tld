@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "core/camera.h"
 
-CameraState g_camera;
+camera_state g_camera;
 
-void CameraState::update()
+void camera_state::update()
 {
-	if (!g_gameReady)
+	if (!g_game_ready)
 	{
 		valid = false;
 		return;
@@ -17,10 +17,10 @@ void CameraState::update()
 	void* camera_obj = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(fps_camera) + offsets::camera_in_fps);
 	if (!camera_obj) { valid = false; return; }
 
-	void* transform = GetTransform(camera_obj);
+	void* transform = get_transform(camera_obj);
 	if (!transform) { valid = false; return; }
 
-	position = GetPosition(transform);
-	rotation = GetRotation(transform);
+	position = get_position(transform);
+	rotation = get_rotation(transform);
 	valid = true;
 }

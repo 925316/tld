@@ -6,7 +6,7 @@ namespace
 {
 	void Give(const char* name, int count)
 	{
-		void* pm = comp(&GetPlayerManager);
+		void* pm = comp(&get_player_manager);
 		if (!pm || !player_manager_add_item_console) return;
 		System_String* str = make_string(name);
 		if (!str) return;

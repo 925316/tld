@@ -4,9 +4,9 @@
 
 namespace
 {
-	void* PlayerManager()
+	void* player_manager()
 	{
-		return g_gameReady ? GetPlayerManager(nullptr) : nullptr;
+		return g_game_ready ? get_player_manager(nullptr) : nullptr;
 	}
 
 	class god_mode : public command
@@ -16,13 +16,13 @@ namespace
 
 		void on_tick() override
 		{
-			void* pm = PlayerManager();
+			void* pm = player_manager();
 			if (!pm) return;
 			uintptr_t addr = reinterpret_cast<uintptr_t>(pm);
 			write_bool(addr, offsets::god_mode, true);
 			write_bool(addr, offsets::suspend_condition, true);
 
-			void* cond = GetCondition(nullptr);
+			void* cond = get_condition(nullptr);
 			if (cond)
 			{
 				uintptr_t cond_addr = reinterpret_cast<uintptr_t>(cond);
@@ -39,7 +39,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* fatigue = GetFatigue(nullptr);
+			void* fatigue = get_fatigue(nullptr);
 			if (fatigue)
 			{
 				write_float(reinterpret_cast<uintptr_t>(fatigue), offsets::current_fatigue, 0.0f);
@@ -54,7 +54,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* freezing = GetFreezing(nullptr);
+			void* freezing = get_freezing(nullptr);
 			if (freezing)
 			{
 				write_float(reinterpret_cast<uintptr_t>(freezing), offsets::current_freezing, 0.0f);
@@ -69,7 +69,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* hunger = GetHunger(nullptr);
+			void* hunger = get_hunger(nullptr);
 			if (hunger)
 			{
 				uintptr_t addr = reinterpret_cast<uintptr_t>(hunger);
@@ -85,7 +85,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* thirst = GetThirst(nullptr);
+			void* thirst = get_thirst(nullptr);
 			if (thirst)
 			{
 				write_float(reinterpret_cast<uintptr_t>(thirst), offsets::current_thirst, 0.0f);

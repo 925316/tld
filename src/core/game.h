@@ -479,7 +479,7 @@ namespace offsets
 // ---- resolved pointers ----
 
 extern uintptr_t g_game_assembly_base;
-extern bool g_gameReady;
+extern bool g_game_ready;
 
 // RVAs relative to GameAssembly.dll base (sdk/dump.cs, 2026-04 build).
 namespace rva
@@ -634,23 +634,23 @@ namespace rva
 
 extern GameManager_GetVpFPSCamera get_vp_fps_camera;
 extern vp_FPSCamera_GetCameraComponent get_camera_component;
-extern component_get_transform GetTransform;
-extern transform_get_position GetPosition;
-extern transform_get_rotation GetRotation;
-extern component_get_game_object GetGameObject;
-extern game_object_get_active_in_hierarchy IsActive;
-extern game_object_get_transform GetGameObjectTransform;
+extern component_get_transform get_transform;
+extern transform_get_position get_position;
+extern transform_get_rotation get_rotation;
+extern component_get_game_object get_game_object;
+extern game_object_get_active_in_hierarchy is_active;
+extern game_object_get_transform get_game_object_transform;
 extern camera_get_main get_main_camera;
 extern camera_world_to_screen_point world_to_screen;
 extern gear_item_get_display_name GearItem_GetName;
-extern GameManager_GetPlayerManager GetPlayerManager;
-extern GameManager_GetCondition GetCondition;
-extern GameManager_GetFatigue GetFatigue;
-extern GameManager_GetFreezing GetFreezing;
-extern GameManager_GetHunger GetHunger;
-extern GameManager_GetThirst GetThirst;
-extern vp_FPSCamera_SetAngle SetCameraAngle;
-extern base_ai_get_eye_pos GetAiEyePos;
+extern GameManager_GetPlayerManager get_player_manager;
+extern GameManager_GetCondition get_condition;
+extern GameManager_GetFatigue get_fatigue;
+extern GameManager_GetFreezing get_freezing;
+extern GameManager_GetHunger get_hunger;
+extern GameManager_GetThirst get_thirst;
+extern vp_FPSCamera_SetAngle set_camera_angle;
+extern base_ai_get_eye_pos get_ai_eye_pos;
 
 // ---- GameManager component getter pointers (signature: X* Get(void* method)) ----
 using game_component_getter = void* (*)(void*);
@@ -892,7 +892,7 @@ Vector3 get_gear_item_world_position(void* gear_item);
 // Convenience wrappers that null-check the getter pointer itself.
 inline void* component(game_component_getter getter)
 {
-	return (g_gameReady && getter) ? getter(nullptr) : nullptr;
+	return (g_game_ready && getter) ? getter(nullptr) : nullptr;
 }
 
 // ---- static field helpers ----

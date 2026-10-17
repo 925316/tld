@@ -3,16 +3,16 @@
 
 namespace
 {
-	void RestoreNeeds()
+	void restore_needs()
 	{
-		if (void* f = comp(&GetFatigue)) write_float(reinterpret_cast<uintptr_t>(f), offsets::current_fatigue, 0.0f);
-		if (void* fr = comp(&GetFreezing)) write_float(reinterpret_cast<uintptr_t>(fr), offsets::current_freezing, 0.0f);
-		if (void* h = comp(&GetHunger))
+		if (void* f = comp(&get_fatigue)) write_float(reinterpret_cast<uintptr_t>(f), offsets::current_fatigue, 0.0f);
+		if (void* fr = comp(&get_freezing)) write_float(reinterpret_cast<uintptr_t>(fr), offsets::current_freezing, 0.0f);
+		if (void* h = comp(&get_hunger))
 		{
 			uintptr_t a = reinterpret_cast<uintptr_t>(h);
 			write_float(a, offsets::current_calories, read_float(a, offsets::max_calories));
 		}
-		if (void* t = comp(&GetThirst)) write_float(reinterpret_cast<uintptr_t>(t), offsets::current_thirst, 0.0f);
+		if (void* t = comp(&get_thirst)) write_float(reinterpret_cast<uintptr_t>(t), offsets::current_thirst, 0.0f);
 	}
 
 	// Suppresses the scent indicator through the game's own setter.
@@ -29,27 +29,27 @@ namespace
 	};
 
 	REGISTER_COMMAND(no_scent)
-	REGISTER_COMMAND_AS(restore_needs_action, action_command, "Needs", "Restore Needs", RestoreNeeds)
+	REGISTER_COMMAND_AS(restore_needs_action, action_command, "Needs", "Restore Needs", restore_needs)
 
-	REGISTER_COMMAND_AS(fatigue_rate_scale, float_slider_command, "Needs", "Fatigue Rate Scale", &GetPlayerManager,
+	REGISTER_COMMAND_AS(fatigue_rate_scale, float_slider_command, "Needs", "Fatigue Rate Scale", &get_player_manager,
 		offsets::player_fatigue_rate_scale, 0.0f, 0.0f, 5.0f, "%.2f")
-	REGISTER_COMMAND_AS(freezing_rate_scale, float_slider_command, "Needs", "Freezing Rate Scale", &GetPlayerManager,
+	REGISTER_COMMAND_AS(freezing_rate_scale, float_slider_command, "Needs", "Freezing Rate Scale", &get_player_manager,
 		offsets::player_freezing_rate_scale, 0.0f, 0.0f, 5.0f, "%.2f")
 
-	REGISTER_COMMAND_AS(set_fatigue, float_slider_command, "Needs", "Set Fatigue", &GetFatigue,
+	REGISTER_COMMAND_AS(set_fatigue, float_slider_command, "Needs", "Set Fatigue", &get_fatigue,
 		offsets::current_fatigue, 0.0f, 0.0f, 100.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_max_fatigue, float_slider_command, "Needs", "Set Max Fatigue", &GetFatigue,
+	REGISTER_COMMAND_AS(set_max_fatigue, float_slider_command, "Needs", "Set Max Fatigue", &get_fatigue,
 		offsets::max_fatigue, 100.0f, 10.0f, 500.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_freezing, float_slider_command, "Needs", "Set Freezing", &GetFreezing,
+	REGISTER_COMMAND_AS(set_freezing, float_slider_command, "Needs", "Set Freezing", &get_freezing,
 		offsets::current_freezing, 0.0f, 0.0f, 100.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_max_freezing, float_slider_command, "Needs", "Set Max Freezing", &GetFreezing,
+	REGISTER_COMMAND_AS(set_max_freezing, float_slider_command, "Needs", "Set Max Freezing", &get_freezing,
 		offsets::max_freezing, 100.0f, 10.0f, 500.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_calories, float_slider_command, "Needs", "Set Calories", &GetHunger,
+	REGISTER_COMMAND_AS(set_calories, float_slider_command, "Needs", "Set Calories", &get_hunger,
 		offsets::current_calories, 2500.0f, 0.0f, 10000.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_max_calories, float_slider_command, "Needs", "Set Max Calories", &GetHunger,
+	REGISTER_COMMAND_AS(set_max_calories, float_slider_command, "Needs", "Set Max Calories", &get_hunger,
 		offsets::max_calories, 2500.0f, 100.0f, 20000.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_thirst, float_slider_command, "Needs", "Set Thirst", &GetThirst,
+	REGISTER_COMMAND_AS(set_thirst, float_slider_command, "Needs", "Set Thirst", &get_thirst,
 		offsets::current_thirst, 0.0f, 0.0f, 100.0f, "%.0f")
-	REGISTER_COMMAND_AS(set_max_thirst, float_slider_command, "Needs", "Set Max Thirst", &GetThirst,
+	REGISTER_COMMAND_AS(set_max_thirst, float_slider_command, "Needs", "Set Max Thirst", &get_thirst,
 		offsets::max_thirst, 100.0f, 10.0f, 500.0f, "%.0f")
 }

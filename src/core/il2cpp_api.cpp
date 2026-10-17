@@ -4,23 +4,23 @@
 
 namespace il2cpp
 {
-	using DomainGetFn = void* (*)();
-	using DomainGetAssembliesFn = void** (*)(void*, size_t*);
-	using AssemblyGetImageFn = void* (*)(void*);
-	using ImageGetNameFn = const char* (*)(void*);
-	using ClassFromNameFn = void* (*)(void*, const char*, const char*);
-	using ClassGetFieldFromNameFn = void* (*)(void*, const char*);
-	using FieldGetOffsetFn = uintptr_t(*)(void*);
-	using FieldStaticGetValueFn = void (*)(void*, void*);
+	using domain_get_fn = void* (*)();
+	using domain_get_assemblies_fn = void** (*)(void*, size_t*);
+	using assembly_get_image_fn = void* (*)(void*);
+	using image_get_name_fn = const char* (*)(void*);
+	using class_from_name_fn = void* (*)(void*, const char*, const char*);
+	using class_get_field_from_name_fn = void* (*)(void*, const char*);
+	using field_get_offset_fn = uintptr_t(*)(void*);
+	using field_static_get_value_fn = void (*)(void*, void*);
 
-	DomainGetFn domain_get = nullptr;
-	DomainGetAssembliesFn domain_get_assemblies = nullptr;
-	AssemblyGetImageFn assembly_get_image = nullptr;
-	ImageGetNameFn image_get_name = nullptr;
-	ClassFromNameFn class_from_name = nullptr;
-	ClassGetFieldFromNameFn class_get_field_from_name = nullptr;
-	FieldGetOffsetFn field_get_offset = nullptr;
-	FieldStaticGetValueFn field_static_get_value = nullptr;
+	domain_get_fn domain_get = nullptr;
+	domain_get_assemblies_fn domain_get_assemblies = nullptr;
+	assembly_get_image_fn assembly_get_image = nullptr;
+	image_get_name_fn image_get_name = nullptr;
+	class_from_name_fn class_from_name = nullptr;
+	class_get_field_from_name_fn class_get_field_from_name = nullptr;
+	field_get_offset_fn field_get_offset = nullptr;
+	field_static_get_value_fn field_static_get_value = nullptr;
 
 	bool initialized = false;
 
@@ -37,14 +37,14 @@ namespace il2cpp
 		HMODULE module = GetModuleHandleA("GameAssembly.dll");
 		if (!module) return false;
 
-		domain_get = Export<DomainGetFn>(module, "il2cpp_domain_get");
-		domain_get_assemblies = Export<DomainGetAssembliesFn>(module, "il2cpp_domain_get_assemblies");
-		assembly_get_image = Export<AssemblyGetImageFn>(module, "il2cpp_assembly_get_image");
-		image_get_name = Export<ImageGetNameFn>(module, "il2cpp_image_get_name");
-		class_from_name = Export<ClassFromNameFn>(module, "il2cpp_class_from_name");
-		class_get_field_from_name = Export<ClassGetFieldFromNameFn>(module, "il2cpp_class_get_field_from_name");
-		field_get_offset = Export<FieldGetOffsetFn>(module, "il2cpp_field_get_offset");
-		field_static_get_value = Export<FieldStaticGetValueFn>(module, "il2cpp_field_static_get_value");
+		domain_get = Export<domain_get_fn>(module, "il2cpp_domain_get");
+		domain_get_assemblies = Export<domain_get_assemblies_fn>(module, "il2cpp_domain_get_assemblies");
+		assembly_get_image = Export<assembly_get_image_fn>(module, "il2cpp_assembly_get_image");
+		image_get_name = Export<image_get_name_fn>(module, "il2cpp_image_get_name");
+		class_from_name = Export<class_from_name_fn>(module, "il2cpp_class_from_name");
+		class_get_field_from_name = Export<class_get_field_from_name_fn>(module, "il2cpp_class_get_field_from_name");
+		field_get_offset = Export<field_get_offset_fn>(module, "il2cpp_field_get_offset");
+		field_static_get_value = Export<field_static_get_value_fn>(module, "il2cpp_field_static_get_value");
 
 		initialized = domain_get && domain_get_assemblies && assembly_get_image && image_get_name &&
 			class_from_name && class_get_field_from_name;
@@ -56,7 +56,7 @@ namespace il2cpp
 		return initialized;
 	}
 
-	void* GetImage(const char* assembly_name)
+	void* get_image(const char* assembly_name)
 	{
 		if (!Init() || !assembly_name) return nullptr;
 
@@ -80,7 +80,7 @@ namespace il2cpp
 	void* find_class(const char* namespaze, const char* class_name)
 	{
 		if (!Init()) return nullptr;
-		void* image = GetImage("Assembly-CSharp");
+		void* image = get_image("Assembly-CSharp");
 		if (!image) return nullptr;
 		return class_from_name(image, namespaze ? namespaze : "", class_name);
 	}
@@ -97,7 +97,7 @@ namespace il2cpp
 		return value;
 	}
 
-	uintptr_t GetFieldOffset(void* klass, const char* field_name)
+	uintptr_t get_field_offset(void* klass, const char* field_name)
 	{
 		if (!klass || !field_name || !class_get_field_from_name || !field_get_offset) return 0;
 

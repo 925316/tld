@@ -6,7 +6,7 @@
 namespace
 {
 	template<typename F>
-	void ForEachCorpse(F&& func)
+	void for_each_corpse(F&& func)
 	{
 		tracking::gear_list().for_each([&](void* gi)
 			{
@@ -16,9 +16,9 @@ namespace
 			});
 	}
 
-	void TeleportTo(const Vector3& position)
+	void teleport_to(const Vector3& position)
 	{
-		void* pm = comp(&GetPlayerManager);
+		void* pm = comp(&get_player_manager);
 		if (!pm || !player_manager_teleport_player) return;
 		player_manager_teleport_player(pm, position, g_camera.rotation, nullptr);
 	}
@@ -52,7 +52,7 @@ namespace
 
 			if (!best) return;
 			best_position.y += 1.5f;
-			TeleportTo(best_position);
+			teleport_to(best_position);
 		}
 	};
 
@@ -71,7 +71,7 @@ namespace
 				g_camera.position.y + forward.y * m_distance + 1.0f,
 				g_camera.position.z + forward.z * m_distance,
 			};
-			TeleportTo(position);
+			teleport_to(position);
 		}
 
 		void on_menu() override
@@ -94,7 +94,7 @@ namespace
 		{
 			Vector3 position = g_camera.position;
 			position.y += 25.0f;
-			TeleportTo(position);
+			teleport_to(position);
 		}
 	};
 
@@ -105,7 +105,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachCorpse([](void* corpse)
+			for_each_corpse([](void* corpse)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(corpse);
 					write_bool(a, offsets::corpse_frozen, false);
@@ -122,7 +122,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachCorpse([](void* corpse)
+			for_each_corpse([](void* corpse)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(corpse);
 					write_bool(a, offsets::corpse_allow_decay, false);
@@ -138,7 +138,7 @@ namespace
 
 		void on_tick() override
 		{
-			ForEachCorpse([](void* corpse)
+			for_each_corpse([](void* corpse)
 				{
 					write_float(reinterpret_cast<uintptr_t>(corpse), offsets::corpse_condition, 1.0f);
 				});

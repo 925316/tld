@@ -5,7 +5,7 @@
 namespace
 {
 	template<typename F>
-	void ForEachGearItem(F&& func)
+	void for_each_gear_item(F&& func)
 	{
 		tracking::gear_list().for_each([&](void* gi)
 			{
@@ -18,7 +18,7 @@ namespace
 	template<typename F>
 	void for_each_subcomponent(uintptr_t field_offset, F&& func)
 	{
-		ForEachGearItem([&](void* gi)
+		for_each_gear_item([&](void* gi)
 			{
 				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
 				if (component) func(component);

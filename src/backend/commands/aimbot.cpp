@@ -13,7 +13,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (!g_camera.valid || !GetAiEyePos || !SetCameraAngle) return;
+			if (!g_camera.valid || !get_ai_eye_pos || !set_camera_angle) return;
 
 			void* fps_cam = get_vp_fps_camera(nullptr);
 			if (!fps_cam) return;
@@ -28,7 +28,7 @@ namespace
 				{
 					if (ai_hp(ai) <= 0.0f) return;
 
-					Vector3 eye = GetAiEyePos(ai, nullptr);
+					Vector3 eye = get_ai_eye_pos(ai, nullptr);
 					Vector3 dir = { eye.x - cam_pos.x, eye.y - cam_pos.y, eye.z - cam_pos.z };
 					float len = std::sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 					if (len < 1.0f || len > m_range) return;
@@ -43,7 +43,7 @@ namespace
 
 			if (!best) return;
 
-			Vector3 eye = GetAiEyePos(best, nullptr);
+			Vector3 eye = get_ai_eye_pos(best, nullptr);
 			Vector3 dir = { eye.x - cam_pos.x, eye.y - cam_pos.y, eye.z - cam_pos.z };
 			float len = std::sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 			if (len < 0.01f) return;
@@ -59,7 +59,7 @@ namespace
 			while (dyaw > 180.0f) dyaw -= 360.0f;
 			while (dyaw < -180.0f) dyaw += 360.0f;
 
-			SetCameraAngle(fps_cam, cur_yaw + dyaw * m_smoothing, cur_pitch + (target_pitch - cur_pitch) * m_smoothing, nullptr);
+			set_camera_angle(fps_cam, cur_yaw + dyaw * m_smoothing, cur_pitch + (target_pitch - cur_pitch) * m_smoothing, nullptr);
 		}
 
 		void on_menu() override

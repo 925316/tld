@@ -3,7 +3,7 @@
 // Mutex-guarded list; written by game threads through the manager hooks,
 // read on the render thread.
 template<typename T>
-class ObjectList
+class object_list
 {
 	std::vector<T> items;
 	mutable std::mutex mtx;

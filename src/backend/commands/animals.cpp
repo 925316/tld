@@ -4,7 +4,7 @@
 
 namespace
 {
-	void KillAllAnimals()
+	void kill_all_animals()
 	{
 		tracking::ai_list().for_each([](void* ai)
 			{
@@ -65,7 +65,7 @@ namespace
 	REGISTER_COMMAND(one_hit_kill)
 	REGISTER_COMMAND(freeze_animals)
 	REGISTER_COMMAND(max_ai_hp)
-	REGISTER_COMMAND_AS(kill_all_animals_action, action_command, "Animals", "Kill All Animals", KillAllAnimals)
+	REGISTER_COMMAND_AS(kill_all_animals_action, action_command, "Animals", "Kill All Animals", kill_all_animals)
 
 	REGISTER_COMMAND_AS(spawn_wolf, action_command, "Animals", "Spawn Wolf", [] { if (Console_SpawnWolf) Console_SpawnWolf(nullptr); })
 	REGISTER_COMMAND_AS(spawn_wolf_starving, action_command, "Animals", "Spawn Starving Wolf", [] { if (Console_SpawnWolfStarving) Console_SpawnWolfStarving(nullptr); })

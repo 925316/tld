@@ -3,18 +3,18 @@
 
 namespace
 {
-	void SaveGameAction()
+	void save_game_action()
 	{
 		if (game_manager_save_game) game_manager_save_game(nullptr);
 	}
 
-	void ForceSaveGameAction()
+	void force_save_game_action()
 	{
 		if (game_manager_force_save_game) game_manager_force_save_game(nullptr);
 	}
 
-	REGISTER_COMMAND_AS(save_game, action_command, "Time", "Save Game", SaveGameAction)
-	REGISTER_COMMAND_AS(force_save_game, action_command, "Time", "Force Save Game", ForceSaveGameAction)
+	REGISTER_COMMAND_AS(save_game, action_command, "Time", "Save Game", save_game_action)
+	REGISTER_COMMAND_AS(force_save_game, action_command, "Time", "Force Save Game", force_save_game_action)
 
 	REGISTER_COMMAND_AS(time_speed, float_slider_command, "Time", "Time Speed", &gm_get_time_of_day,
 		offsets::tod_day_length_scale, 1.0f, 0.0f, 20.0f, "%.2f")

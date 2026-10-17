@@ -3,7 +3,7 @@
 
 namespace
 {
-	void CureAllAfflictions()
+	void cure_all_afflictions()
 	{
 		if (void* o = comp(&gm_get_frostbite)) write_bool(reinterpret_cast<uintptr_t>(o), offsets::frostbite_suppress, true);
 		if (void* o = comp(&gm_get_hypothermia))
@@ -90,5 +90,5 @@ namespace
 	REGISTER_COMMAND_AS(no_broken_rib, clear_lists_command, "Medical", "No Broken Ribs", &gm_get_broken_rib,
 		{ offsets::broken_rib_locations })
 
-	REGISTER_COMMAND_AS(cure_all_action, action_command, "Medical", "Cure All Afflictions", CureAllAfflictions)
+	REGISTER_COMMAND_AS(cure_all_action, action_command, "Medical", "Cure All Afflictions", cure_all_afflictions)
 }

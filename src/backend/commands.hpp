@@ -9,7 +9,7 @@
 
 inline void* comp(game_component_getter* getter)
 {
-	if (!g_gameReady || !getter || !*getter) return nullptr;
+	if (!g_game_ready || !getter || !*getter) return nullptr;
 	return (*getter)(nullptr);
 }
 
@@ -125,8 +125,8 @@ public:
 	void on_action() override
 	{
 		if (!g_game_assembly_base || m_rva == 0) return;
-		using ConsoleFn = void (*)(void*);
-		reinterpret_cast<ConsoleFn>(g_game_assembly_base + m_rva)(nullptr);
+		using console_fn = void (*)(void*);
+		reinterpret_cast<console_fn>(g_game_assembly_base + m_rva)(nullptr);
 	}
 
 private:

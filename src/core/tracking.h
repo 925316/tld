@@ -4,8 +4,8 @@
 
 namespace tracking
 {
-	const ObjectList<void*>& ai_list();
-	const ObjectList<void*>& gear_list();
+	const object_list<void*>& ai_list();
+	const object_list<void*>& gear_list();
 
 	void install();
 }

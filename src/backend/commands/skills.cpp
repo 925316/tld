@@ -29,7 +29,7 @@ namespace
 		int m_points = 100000;
 	};
 
-	void MaxAllSkills()
+	void max_all_skills()
 	{
 		game_component_getter* getters[] = {
 			&gm_get_skill_fire_starting, &gm_get_skill_carcass_harvesting, &gm_get_skill_cooking,
@@ -54,5 +54,5 @@ namespace
 	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &gm_get_skill_clothing_repair)
 	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &gm_get_skill_revolver)
 	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &gm_get_skill_gunsmithing)
-	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", MaxAllSkills)
+	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", max_all_skills)
 }
