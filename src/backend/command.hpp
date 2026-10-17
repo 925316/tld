@@ -1,6 +1,62 @@
 #pragma once
 
+#include <cstddef>
 #include <vector>
+
+// One extra widget a command owns: a checkbox, a slider or a text box. A
+// command only describes it - gui/components.cpp renders it - so no ImGui type
+// ever leaks into backend/.
+struct command_option
+{
+	const char* m_label = nullptr;
+	bool* m_bool_value = nullptr;
+	float* m_float_value = nullptr;
+	int* m_int_value = nullptr;
+	char* m_text_buffer = nullptr;
+	size_t m_text_size = 0;
+	float m_min_value = 0.0f;
+	float m_max_value = 0.0f;
+	const char* m_format = "%.2f";
+};
+
+inline command_option checkbox_option(const char* label, bool* value)
+{
+	command_option option;
+	option.m_label = label;
+	option.m_bool_value = value;
+	return option;
+}
+
+inline command_option float_slider_option(const char* label, float* value,
+	float min_value, float max_value, const char* format = "%.2f")
+{
+	command_option option;
+	option.m_label = label;
+	option.m_float_value = value;
+	option.m_min_value = min_value;
+	option.m_max_value = max_value;
+	option.m_format = format;
+	return option;
+}
+
+inline command_option int_slider_option(const char* label, int* value, int min_value, int max_value)
+{
+	command_option option;
+	option.m_label = label;
+	option.m_int_value = value;
+	option.m_min_value = static_cast<float>(min_value);
+	option.m_max_value = static_cast<float>(max_value);
+	return option;
+}
+
+inline command_option text_input_option(const char* label, char* buffer, size_t size)
+{
+	command_option option;
+	option.m_label = label;
+	option.m_text_buffer = buffer;
+	option.m_text_size = size;
+	return option;
+}
 
 // Base class for every command. Registration is automatic via REGISTER_COMMAND;
 // the registry dispatches ticks and drives the menu.
@@ -22,6 +78,13 @@ public:
 	// Commands that render a button and run once when pressed.
 	virtual bool is_action() const { return false; }
 	virtual void on_action() {}
+
+	// The extra widgets this command owns. The view layer renders them under
+	// the command's row (see gui/components.cpp). Non-const so a command can
+	// hand out pointers to its own members.
+	virtual void collect_options(std::vector<command_option>& options) {}
+	// One-line grey hint drawn next to the row.
+	virtual const char* hint() const { return nullptr; }
 
 	void poll_toggle_key();
 
