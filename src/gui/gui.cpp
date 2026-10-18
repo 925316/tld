@@ -5,6 +5,7 @@
 #include "game/camera.hpp"
 #include "gui/renderer.hpp"
 #include "views/overlays.hpp"
+#include "services/services.hpp"
 #include "views/root.hpp"
 
 // imgui keeps this declaration inside '#if 0' on purpose, so the host has to
@@ -38,6 +39,7 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 
 	g_camera.update();
 	registry::tick();
+	services::tick();
 
 	renderer::new_frame();
 	if (m_open)

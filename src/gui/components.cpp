@@ -2,6 +2,7 @@
 #include "gui/components.hpp"
 
 #include "backend/command.hpp"
+#include "services/hotkeys.hpp"
 
 namespace
 {
@@ -68,10 +69,30 @@ namespace components
 		else
 		{
 			ImGui::Checkbox(cmd->name(), &cmd->is_enabled());
-			if (cmd->toggle_key() != 0)
+
+			if (services::hotkeys::is_binding(cmd))
 			{
 				ImGui::SameLine();
-				ImGui::TextDisabled("[F%d]", cmd->toggle_key() - VK_F1 + 1);
+				ImGui::TextDisabled("[press a key, Esc cancels]");
+			}
+			else if (cmd->toggle_key() != 0)
+			{
+				ImGui::SameLine();
+				ImGui::PushID("key");
+				if (ImGui::SmallButton(services::hotkeys::key_name(cmd->toggle_key())))
+				{
+					services::hotkeys::begin_bind(cmd);
+				}
+				ImGui::PopID();
+
+				if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
+				{
+					cmd->set_toggle_key(0);
+				}
+				else if (ImGui::IsItemHovered())
+				{
+					ImGui::SetTooltip("Click to rebind, right-click to clear");
+				}
 			}
 		}
 
