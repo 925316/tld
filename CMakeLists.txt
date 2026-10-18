@@ -5,8 +5,17 @@ set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 project(tld CXX)
 
+# Merging sources into fewer translation units. Measured on this machine it is
+# not a win at the current size (the PCH already dominates), so it is off by
+# default; flip it on once the source count grows.
+option(TLD_UNITY_BUILD "Compile the target as a unity build" OFF)
+
 if (NOT MSVC)
-  message(FATAL_ERROR "tld targets The Long Dark (x64 Windows) and is built with MSVC.")
+  # A MinGW style cross build (the CI zig job) is allowed, anything else is not:
+  # the target is a 64 bit Windows DLL loaded into an MSVC built game.
+  if (NOT CMAKE_SYSTEM_NAME STREQUAL "Windows")
+    message(FATAL_ERROR "tld targets The Long Dark (x64 Windows).")
+  endif()
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -42,6 +51,10 @@ add_custom_target(tld_version ALL
     VERBATIM)
 add_dependencies(tld tld_version)
 
+if (TLD_UNITY_BUILD)
+  set_target_properties(tld PROPERTIES UNITY_BUILD ON)
+endif()
+
 target_include_directories(tld PRIVATE
     "${SRC_DIR}"
     "${CMAKE_BINARY_DIR}/generated"
@@ -60,6 +73,9 @@ target_compile_definitions(tld PRIVATE
 
 target_compile_options(tld PRIVATE
     $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/permissive-;/utf-8;/MP;/bigobj;/W3;/WX>
+    # The cross toolchain gets no -Werror yet: it surfaces warnings that have not
+    # been burned down, and they cannot be enumerated without a CI run.
+    $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang>:-Wall>
 )
 
 # winmm/psapi/d3d11/d3dcompiler/dxgi are already pulled in by
