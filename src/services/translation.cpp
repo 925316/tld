@@ -14,9 +14,8 @@
 
 namespace
 {
-	// Same shape as YimMenu's translation service: the repository is the source,
-	// jsDelivr mirrors it, and the GitHub Pages copy of docs/ is a third route
-	// that only answers once Pages is enabled for the branch.
+	// Same shape as YimMenu's translation service: the repository is the source
+	// and jsDelivr mirrors it. Tried in order until one answers.
 	struct route
 	{
 		const char* m_name;
@@ -26,7 +25,6 @@ namespace
 	constexpr route g_routes[] = {
 		{ "raw", "https://raw.githubusercontent.com/925316/tld/main/docs/languages/" },
 		{ "jsdelivr", "https://cdn.jsdelivr.net/gh/925316/tld@main/docs/languages/" },
-		{ "pages", "https://925316.github.io/tld/languages/" },
 	};
 
 	using string_table = std::unordered_map<std::string, std::string>;
