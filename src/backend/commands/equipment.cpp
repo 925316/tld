@@ -1,30 +1,10 @@
 #include "pch.h"
 #include "backend/commands.hpp"
+#include "game/gear_iter.hpp"
 #include "game/tracking.hpp"
 
 namespace
 {
-	template<typename F>
-	void for_each_gear_item(F&& func)
-	{
-		tracking::gear_list().for_each([&](void* gi)
-			{
-				if (gi) func(gi);
-			});
-	}
-
-	// Applies a subcomponent action to every gear item that exposes the
-	// given subcomponent field.
-	template<typename F>
-	void for_each_subcomponent(uintptr_t field_offset, F&& func)
-	{
-		for_each_gear_item([&](void* gi)
-			{
-				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
-				if (component) func(component);
-			});
-	}
-
 	class clothing_dry : public command
 	{
 	public:
@@ -32,7 +12,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_wet, 0.0f);
 				});
@@ -46,7 +26,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_frozen, 0.0f);
 				});
@@ -60,7 +40,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_clothing_item, [&](void* c)
+			for_each_gear_subcomponent(offsets::gear_clothing_item, [&](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::clothing_warmth, m_warmth);
@@ -86,7 +66,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_clothing_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_clothing_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_waterproofness, 1.0f);
 				});
@@ -100,7 +80,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_torch_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_torch_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_elapsed_burn, 0.0f);
 				});
@@ -114,7 +94,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_torch_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_torch_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_wind_extinguish, 9999.0f);
 				});
@@ -128,7 +108,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_kerosene_lamp_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_kerosene_lamp_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::lamp_current_fuel, read_float(a, offsets::lamp_max_fuel));
@@ -143,7 +123,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_flashlight_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_flashlight_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::flashlight_battery, 1.0f);
 				});
@@ -157,7 +137,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_flare_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_flare_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::flare_elapsed_burn, 0.0f);
 				});
@@ -171,7 +151,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_food_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_food_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::food_calories_remaining, read_float(a, offsets::food_calories_total));
@@ -187,7 +167,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_food_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_food_item, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::food_chance_poisoning, 0.0f);
 				});
@@ -201,7 +181,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_water_supply, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_water_supply, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::water_volume, 10.0f);
 				});
@@ -215,7 +195,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_degrade_on_use, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_degrade_on_use, [](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::degrade_hp, 0.0f);
 				});
@@ -244,7 +224,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_repairable, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_repairable, [](void* c)
 				{
 					write_bool(reinterpret_cast<uintptr_t>(c), offsets::repair_never_fail, true);
 				});
@@ -258,7 +238,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_sharpenable, [&](void* c)
+			for_each_gear_subcomponent(offsets::gear_sharpenable, [&](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::sharpen_condition_increase_min, m_amount);
 				});

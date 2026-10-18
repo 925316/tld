@@ -4,15 +4,6 @@
 
 namespace
 {
-	void give_item(const char* name, int count)
-	{
-		void* pm = comp(&get_player_manager);
-		if (!pm || !player_manager_add_item_console) return;
-		System_String* str = make_string(name);
-		if (!str) return;
-		player_manager_add_item_console(pm, str, count, 1.0f, nullptr);
-	}
-
 	REGISTER_COMMAND_AS(give_improvised_knife, action_command, "Inventory", "Give Improvised Knife", [] { give_item("GEAR_KnifeImprovised", 1); })
 	REGISTER_COMMAND_AS(give_improvised_hatchet, action_command, "Inventory", "Give Improvised Hatchet", [] { give_item("GEAR_HatchetImprovised", 1); })
 	REGISTER_COMMAND_AS(give_scrap_knife, action_command, "Inventory", "Give Scrap Metal Knife", [] { give_item("GEAR_KnifeScrapMetal", 1); })

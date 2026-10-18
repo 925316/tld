@@ -3,14 +3,9 @@
 
 namespace
 {
-	void* FPSPlayer()
-	{
-		return comp(&gm_get_vp_fps_player);
-	}
-
 	void* FPSCamera()
 	{
-		void* player = FPSPlayer();
+		void* player = fps_player();
 		return player ? read_ptr(reinterpret_cast<uintptr_t>(player), offsets::fps_player_camera) : nullptr;
 	}
 
@@ -96,7 +91,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* player = FPSPlayer();
+			void* player = fps_player();
 			if (player) write_bool(reinterpret_cast<uintptr_t>(player), offsets::fps_player_in_zoom, true);
 		}
 	};
@@ -108,7 +103,7 @@ namespace
 
 		void on_tick() override
 		{
-			void* player = FPSPlayer();
+			void* player = fps_player();
 			if (player) write_bool(reinterpret_cast<uintptr_t>(player), offsets::fps_player_auto_walking, true);
 		}
 	};

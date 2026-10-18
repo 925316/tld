@@ -3,14 +3,9 @@
 
 namespace
 {
-	void* FPSPlayer()
-	{
-		return comp(&gm_get_vp_fps_player);
-	}
-
 	void* fps_controller()
 	{
-		void* player = FPSPlayer();
+		void* player = fps_player();
 		return player ? read_ptr(reinterpret_cast<uintptr_t>(player), offsets::fps_player_controller) : nullptr;
 	}
 

@@ -1,20 +1,10 @@
 #include "pch.h"
 #include "backend/commands.hpp"
+#include "game/gear_iter.hpp"
 #include "game/tracking.hpp"
 
 namespace
 {
-	template<typename F>
-	void for_each_subcomponent(uintptr_t field_offset, F&& func)
-	{
-		tracking::gear_list().for_each([&](void* gi)
-			{
-				if (!gi) return;
-				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
-				if (component) func(component);
-			});
-	}
-
 	class instant_repair : public command
 	{
 	public:
@@ -22,7 +12,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_repairable, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_repairable, [](void* c)
 				{
 					write_int(reinterpret_cast<uintptr_t>(c), offsets::repairable_duration_minutes, 0);
 				});
@@ -36,7 +26,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_sharpenable, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_sharpenable, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_int(a, offsets::sharpen_duration_minutes_min, 0);
@@ -52,7 +42,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_repairable, [&](void* c)
+			for_each_gear_subcomponent(offsets::gear_repairable, [&](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::repair_condition_increase, m_amount);
 				});

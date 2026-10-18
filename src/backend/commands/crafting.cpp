@@ -1,20 +1,10 @@
 #include "pch.h"
 #include "backend/commands.hpp"
+#include "game/gear_iter.hpp"
 #include "game/tracking.hpp"
 
 namespace
 {
-	template<typename F>
-	void for_each_subcomponent(uintptr_t field_offset, F&& func)
-	{
-		tracking::gear_list().for_each([&](void* gi)
-			{
-				if (!gi) return;
-				void* component = read_ptr(reinterpret_cast<uintptr_t>(gi), field_offset);
-				if (component) func(component);
-			});
-	}
-
 	class instant_cook : public command
 	{
 	public:
@@ -22,7 +12,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_cookable, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_cookable, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::cook_time_minutes, 0.0f);
@@ -38,7 +28,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_cookable, [&](void* c)
+			for_each_gear_subcomponent(offsets::gear_cookable, [&](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::cook_time_minutes, m_minutes);
 				});
@@ -60,7 +50,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_fire_starter_item, [](void* c)
+			for_each_gear_subcomponent(offsets::gear_fire_starter_item, [](void* c)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(c);
 					write_float(a, offsets::fire_starter_ignite_tinder, 0.0f);
@@ -76,7 +66,7 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_subcomponent(offsets::gear_cooking_pot_item, [&](void* c)
+			for_each_gear_subcomponent(offsets::gear_cooking_pot_item, [&](void* c)
 				{
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::pot_cooking_time_multiplier, m_multiplier);
 				});

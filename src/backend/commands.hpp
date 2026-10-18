@@ -13,6 +13,24 @@ inline void* comp(game_component_getter* getter)
 	return (*getter)(nullptr);
 }
 
+// The vp_FPSPlayer component, or nullptr when the player is not loaded.
+inline void* fps_player()
+{
+	return comp(&gm_get_vp_fps_player);
+}
+
+// Spawns count copies of a gear asset by name through PlayerManager.
+inline void give_item(const char* name, int count)
+{
+	void* pm = comp(&get_player_manager);
+	if (!pm || !player_manager_add_item_console) return;
+
+	System_String* text = make_string(name);
+	if (!text) return;
+
+	player_manager_add_item_console(pm, text, count, 1.0f, nullptr);
+}
+
 // Writes a constant bool into an object field every frame while enabled.
 class bool_field_command : public command
 {

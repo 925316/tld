@@ -4,15 +4,6 @@
 
 namespace
 {
-	void give_item(const char* name, int count)
-	{
-		void* pm = comp(&get_player_manager);
-		if (!pm || !player_manager_add_item_console) return;
-		System_String* str = make_string(name);
-		if (!str) return;
-		player_manager_add_item_console(pm, str, count, 1.0f, nullptr);
-	}
-
 	void repair_all_items()
 	{
 		if (!gear_item_set_normalized_hp) return;
