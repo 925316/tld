@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "services/services.hpp"
 
 #include "services/hotkeys.hpp"

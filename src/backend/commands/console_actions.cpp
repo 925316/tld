@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "backend/commands.hpp"
 
 // Wrappers around the game's built-in developer console commands

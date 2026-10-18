@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "game/abi.hpp"
 #include "game/il2cpp_api.hpp"
 #include "memory/module.hpp"

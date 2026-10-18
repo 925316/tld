@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "services/translation.hpp"
 
 #include <nlohmann/json.hpp>
@@ -14,8 +14,7 @@
 
 namespace
 {
-	// Same shape as YimMenu's translation service: the repository is the source
-	// and jsDelivr mirrors it. Tried in order until one answers.
+	// Mirror routes for the language files, tried in order until one answers.
 	struct route
 	{
 		const char* m_name;
@@ -72,7 +71,6 @@ namespace
 		}
 	}
 
-	// Walks the routes in order; *used_route* names whichever answered first.
 	bool fetch_file(const std::string& path, std::string& body, std::string& used_route, std::string& error)
 	{
 		for (const route& current : g_routes)

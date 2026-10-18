@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "gui/components.hpp"
 
 #include "backend/command.hpp"

@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "views/root.hpp"
 
 #include "views/language.hpp"
@@ -8,7 +8,6 @@
 #include "game/tracking.hpp"
 #include "gui/components.hpp"
 #include "services/translation.hpp"
-#include "version.hpp"
 
 namespace
 {
@@ -86,7 +85,7 @@ namespace views::root
 		ImGui::Separator();
 		ImGui::Text(services::translation::tr("Animals: %zu  Items: %zu"),
 			tracking::ai_list().size(), tracking::gear_list().size());
-		ImGui::TextDisabled("tld %s%s (%s)", build_info::commit, build_info::dirty ? " dirty" : "", build_info::date);
+		ImGui::TextDisabled("tld %s%s (%s)", TLD_COMMIT, TLD_DIRTY ? " dirty" : "", TLD_COMMIT_DATE);
 		ImGui::End();
 
 		ImDrawList* bg = ImGui::GetBackgroundDrawList();

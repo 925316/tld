@@ -10,8 +10,6 @@ namespace memory
 {
 	class pattern;
 
-	// A contiguous block of memory to scan: usually a module, but any
-	// base + size pair works.
 	class range
 	{
 	public:

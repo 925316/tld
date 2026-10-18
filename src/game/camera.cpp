@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "game/camera.hpp"
 
 camera_state g_camera;

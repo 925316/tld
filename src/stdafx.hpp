@@ -1,7 +1,9 @@
 #pragma once
 
-#define WIN32_LEAN_AND_MEAN             // Exclude rarely-used stuff from Windows headers
-// Windows Header Files
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <windows.h>
 #include <Psapi.h>
 #include <thread>
@@ -20,6 +22,7 @@
 #include <mutex>
 #include <algorithm>
 
+#pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "winmm.lib")
 #pragma comment(lib, "psapi.lib")
 
@@ -33,11 +36,3 @@
 #pragma comment(lib, "dxgi.lib")
 
 #include <MinHook.h>
-
-#ifdef min
-#undef min
-#endif
-
-#ifdef max
-#undef max
-#endif

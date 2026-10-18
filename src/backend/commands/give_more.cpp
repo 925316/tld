@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "backend/commands.hpp"
 #include "game/abi.hpp"
 

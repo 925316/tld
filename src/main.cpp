@@ -1,10 +1,9 @@
-#include "pch.h"
+#include "stdafx.hpp"
 #include "backend/command.hpp"
 #include "game/abi.hpp"
 #include "hooking/hook.hpp"
 #include "game/tracking.hpp"
 #include "gui/gui.hpp"
-#include "version.hpp"
 
 namespace
 {
@@ -45,8 +44,8 @@ namespace
 		MH_Initialize();
 		MH_CreateHook(present, hk_present, &g_original_present);
 
-		std::cout << "[INFO] tld " << build_info::commit << (build_info::dirty ? " (dirty)" : "")
-			<< " on " << build_info::branch << ", committed " << build_info::date << '\n';
+		std::cout << "[INFO] tld " << TLD_COMMIT << (TLD_DIRTY ? " (dirty)" : "")
+			<< ", committed " << TLD_COMMIT_DATE << '\n';
 
 		resolve_game_functions();
 		tracking::install();

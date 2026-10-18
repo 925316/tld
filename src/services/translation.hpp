@@ -19,9 +19,7 @@ namespace services::translation
 	// menu never talks to the network.
 	const char* tr(const char* english);
 
-	// Fetches the list of languages available in the repository.
 	void request_index();
-	// Fetches and applies one of them.
 	void request_language(const std::string& code);
 	void reset_to_english();
 
