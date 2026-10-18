@@ -14,9 +14,20 @@
 
 namespace
 {
-	// Where the language files live. Fetched, never written: the DLL keeps no
-	// files of its own.
-	constexpr const char* g_base_url = "https://raw.githubusercontent.com/925316/tld/main/Languages/";
+	// Same shape as YimMenu's translation service: the repository is the source,
+	// jsDelivr mirrors it, and the GitHub Pages copy of docs/ is a third route
+	// that only answers once Pages is enabled for the branch.
+	struct route
+	{
+		const char* m_name;
+		const char* m_base;
+	};
+
+	constexpr route g_routes[] = {
+		{ "raw", "https://raw.githubusercontent.com/925316/tld/main/docs/languages/" },
+		{ "jsdelivr", "https://cdn.jsdelivr.net/gh/925316/tld@main/docs/languages/" },
+		{ "pages", "https://925316.github.io/tld/languages/" },
+	};
 
 	using string_table = std::unordered_map<std::string, std::string>;
 	using table_pointer = std::shared_ptr<const string_table>;
@@ -24,9 +35,8 @@ namespace
 	// Read on the render thread without a lock, replaced by the fetch thread.
 	table_pointer g_table;
 
-	// Once a language is applied, a label pointer handed to imgui must stay
-	// valid. Swapping the table while a frame still uses the previous strings
-	// would dangle, so old tables are retired instead of freed.
+	// A label pointer handed to imgui must stay valid, so replaced tables are
+	// retired instead of freed.
 	std::mutex g_retired_mutex;
 	std::vector<table_pointer> g_retired_tables;
 
@@ -64,19 +74,37 @@ namespace
 		}
 	}
 
+	// Walks the routes in order; *used_route* names whichever answered first.
+	bool fetch_file(const std::string& path, std::string& body, std::string& used_route, std::string& error)
+	{
+		for (const route& current : g_routes)
+		{
+			error.clear();
+			if (services::http_client::get(std::string(current.m_base) + path, body, error))
+			{
+				used_route = current.m_name;
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// Runs the blocking request on a worker thread so the game never stalls.
 	// Only one request is in flight at a time.
-	void run_request(std::string url, const std::string& what, std::function<void(const std::string&)> on_success)
+	void run_request(std::string path, const std::string& what,
+		std::function<void(const std::string& body, const std::string& route)> on_success)
 	{
 		if (g_request_running.exchange(true)) return;
 
 		set_status(services::translation::LoadStatus::LOADING, "fetching " + what + "...");
 
-		std::thread([url = std::move(url), what, on_success = std::move(on_success)]()
+		std::thread([path = std::move(path), what, on_success = std::move(on_success)]()
 			{
 				std::string body;
+				std::string used_route;
 				std::string error;
-				const bool ok = services::http_client::get(url, body, error);
+				const bool ok = fetch_file(path, body, used_route, error);
 
 				g_request_running.store(false);
 
@@ -86,7 +114,7 @@ namespace
 					return;
 				}
 
-				on_success(body);
+				on_success(body, used_route);
 			}).detach();
 	}
 }
@@ -104,12 +132,12 @@ const char* services::translation::tr(const char* english)
 
 void services::translation::request_index()
 {
-	run_request(std::string(g_base_url) + "index.json", "index.json", [](const std::string& body)
+	run_request("index.json", "index.json", [](const std::string& body, const std::string& route)
 		{
 			const nlohmann::json parsed = nlohmann::json::parse(body, nullptr, false);
 			if (parsed.is_discarded() || !parsed.is_object())
 			{
-				set_status(LoadStatus::FAILED, "index.json is not a json object");
+				set_status(LoadStatus::FAILED, "index.json is not a json object (via " + route + ")");
 				return;
 			}
 
@@ -124,18 +152,19 @@ void services::translation::request_index()
 			}
 
 			set_status(count ? LoadStatus::IDLE : LoadStatus::FAILED,
-				count ? std::to_string(count) + " languages available" : "index.json lists no language");
+				count ? std::to_string(count) + " languages available (via " + route + ")"
+					: "index.json lists no language");
 		});
 }
 
 void services::translation::request_language(const std::string& code)
 {
-	run_request(std::string(g_base_url) + code + ".json", code + ".json", [code](const std::string& body)
+	run_request(code + ".json", code + ".json", [code](const std::string& body, const std::string& route)
 		{
 			const nlohmann::json parsed = nlohmann::json::parse(body, nullptr, false);
 			if (parsed.is_discarded() || !parsed.contains("strings") || !parsed["strings"].is_object())
 			{
-				set_status(LoadStatus::FAILED, code + ": no \"strings\" object");
+				set_status(LoadStatus::FAILED, code + ": no \"strings\" object (via " + route + ")");
 				return;
 			}
 
@@ -152,7 +181,7 @@ void services::translation::request_language(const std::string& code)
 
 			const size_t count = table->size();
 			apply_table(std::move(table), code);
-			set_status(LoadStatus::LOADED, code + ": " + std::to_string(count) + " strings");
+			set_status(LoadStatus::LOADED, code + ": " + std::to_string(count) + " strings (via " + route + ")");
 		});
 }
 
