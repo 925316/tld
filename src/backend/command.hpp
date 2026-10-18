@@ -4,7 +4,7 @@
 #include <vector>
 
 // One extra widget a command owns: a checkbox, a slider or a text box. A
-// command only describes it - gui/components.cpp renders it - so no ImGui type
+// command only describes it - gui/widgets.cpp renders it - so no ImGui type
 // ever leaks into backend/.
 struct command_option
 {
@@ -78,7 +78,7 @@ public:
 	virtual void on_action() {}
 
 	// The extra widgets this command owns. The view layer renders them under
-	// the command's row (see gui/components.cpp). Non-const so a command can
+	// the command's row (see gui/widgets.cpp). Non-const so a command can
 	// hand out pointers to its own members.
 	virtual void collect_options(std::vector<command_option>& options) {}
 	// One-line grey hint drawn next to the row.

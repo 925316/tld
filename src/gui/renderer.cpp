@@ -1,6 +1,9 @@
 #include "stdafx.hpp"
 #include "gui/renderer.hpp"
 
+#include "gui/fonts.hpp"
+#include "gui/theme.hpp"
+
 namespace
 {
 	ID3D11Device* g_device = nullptr;
@@ -8,33 +11,6 @@ namespace
 	ID3D11RenderTargetView* g_render_target = nullptr;
 	HWND g_window = nullptr;
 	bool g_ready = false;
-
-	// imgui's built in font has no CJK glyphs, so a translated menu would render
-	// boxes. Merge a system font that has them into the default one, keeping the
-	// crisp built in font for latin text. This only reads a Windows font; the
-	// DLL still creates no files of its own.
-	void load_font()
-	{
-		static const char* candidates[] = {
-			"C:\\Windows\\Fonts\\msyh.ttc",    // Microsoft YaHei
-			"C:\\Windows\\Fonts\\msyh.ttf",
-			"C:\\Windows\\Fonts\\simhei.ttf",  // SimHei
-		};
-
-		ImGuiIO& io = ImGui::GetIO();
-		io.Fonts->AddFontDefault();
-
-		for (const char* path : candidates)
-		{
-			if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) continue;
-
-			ImFontConfig config;
-			config.MergeMode = true;
-			if (io.Fonts->AddFontFromFileTTF(path, 16.0f, &config,
-					io.Fonts->GetGlyphRangesChineseSimplifiedCommon()))
-				return;
-		}
-	}
 }
 
 namespace renderer
@@ -71,7 +47,13 @@ namespace renderer
 		create_render_target(swap_chain);
 
 		ImGui::CreateContext();
-		load_font();
+
+		// The menu must not touch the file system, so there is no imgui.ini.
+		ImGui::GetIO().IniFilename = nullptr;
+
+		fonts::load();
+		theme::apply();
+
 		ImGui_ImplWin32_Init(g_window);
 		ImGui_ImplDX11_Init(g_device, g_context);
 		g_ready = true;

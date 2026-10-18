@@ -2,7 +2,9 @@
 #include "views/overlays.hpp"
 
 #include "game/abi.hpp"
+#include "game/camera.hpp"
 #include "game/scene.hpp"
+#include "gui/widgets.hpp"
 #include "services/translation.hpp"
 
 namespace views::overlays
@@ -40,6 +42,49 @@ namespace views::overlays
 				ImGui::TextUnformatted(row.c_str());
 			}
 			ImGui::End();
+		}
+	}
+
+	void draw_page()
+	{
+		widgets::section(services::translation::tr("OVERLAY WINDOWS"));
+
+		if (overlay_windows().empty())
+		{
+			ImGui::TextDisabled("%s", services::translation::tr("No overlay window is published right now."));
+		}
+		else
+		{
+			for (const overlay_window& window : overlay_windows())
+			{
+				if (window.m_open == nullptr) continue;
+
+				widgets::checkbox(services::translation::tr(window.m_title), window.m_open);
+			}
+		}
+
+		widgets::section(services::translation::tr("WORLD MARKERS"));
+
+		char count[64];
+		snprintf(count, sizeof(count), "%zu", world_markers().size());
+		ImGui::TextUnformatted(count);
+
+		widgets::section(services::translation::tr("CAMERA"));
+
+		if (g_camera.valid)
+		{
+			char line[192];
+			snprintf(line, sizeof(line), "pos %.1f %.1f %.1f", g_camera.position.x,
+				g_camera.position.y, g_camera.position.z);
+			ImGui::TextUnformatted(line);
+
+			snprintf(line, sizeof(line), "rot %.2f %.2f %.2f %.2f", g_camera.rotation.x,
+				g_camera.rotation.y, g_camera.rotation.z, g_camera.rotation.w);
+			ImGui::TextUnformatted(line);
+		}
+		else
+		{
+			ImGui::TextDisabled("%s", services::translation::tr("Player not loaded yet."));
 		}
 	}
 }
