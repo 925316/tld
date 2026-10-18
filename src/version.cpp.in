@@ -1,0 +1,7 @@
+#include "stdafx.hpp"
+#include "version.hpp"
+
+const char* build_info::sha1 = "@GIT_SHA1@";
+const char* build_info::branch = "@GIT_BRANCH@";
+const char* build_info::date = "@GIT_DATE@";
+const char* build_info::subject = "@GIT_SUBJECT@";

@@ -7,6 +7,7 @@
 #include "game/camera.hpp"
 #include "game/tracking.hpp"
 #include "gui/components.hpp"
+#include "version.hpp"
 #include "services/translation.hpp"
 
 namespace
@@ -85,7 +86,7 @@ namespace views::root
 		ImGui::Separator();
 		ImGui::Text(services::translation::tr("Animals: %zu  Items: %zu"),
 			tracking::ai_list().size(), tracking::gear_list().size());
-		ImGui::TextDisabled("tld %s%s (%s)", TLD_COMMIT, TLD_DIRTY ? " dirty" : "", TLD_COMMIT_DATE);
+		ImGui::TextDisabled("tld %s (%s)", build_info::sha1, build_info::date);
 		ImGui::End();
 
 		ImDrawList* bg = ImGui::GetBackgroundDrawList();

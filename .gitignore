@@ -438,3 +438,5 @@ CMakeFiles/
 sdk/
 memory.md
 
+# Generated from src/version.cpp.in by cmake/git.cmake
+/src/version.cpp
