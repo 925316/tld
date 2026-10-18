@@ -1,0 +1,33 @@
+{
+	"name": "简体中文",
+	"strings": {
+		"Animals": "动物",
+		"Animals: %zu  Items: %zu": "动物: %zu  物品: %zu",
+		"Camera": "相机",
+		"Click to rebind, right-click to clear": "左键重新绑定,右键清除",
+		"Combat": "战斗",
+		"Console": "控制台",
+		"Crafting": "制作",
+		"Equipment": "装备",
+		"Fire": "火",
+		"Fishing": "冰钓",
+		"Inventory": "物品栏",
+		"Markers": "标记",
+		"Medical": "医疗",
+		"Movement": "移动",
+		"Needs": "生存需求",
+		"Overlay": "覆盖层",
+		"Player": "玩家",
+		"Search features...": "搜索功能...",
+		"Skills": "技能",
+		"Stealth": "潜行",
+		"TLD Mod": "TLD 修改器",
+		"Time": "时间",
+		"Visual": "画面",
+		"Weapons": "武器",
+		"Weather": "天气",
+		"World": "世界",
+		"[press a key, Esc cancels]": "[按下按键,Esc 取消]",
+		"e.g. GEAR_Knife": "例如 GEAR_Knife"
+	}
+}

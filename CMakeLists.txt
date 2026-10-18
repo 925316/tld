@@ -27,6 +27,7 @@ set(SRC_DIR "${PROJECT_SOURCE_DIR}/src")
 # intentionally not committed to the repository.
 include(cmake/imgui.cmake)
 include(cmake/minhook.cmake)
+include(cmake/json.cmake)
 
 # CONFIGURE_DEPENDS re-runs the glob at build time, so a newly added feature
 # file is picked up without touching any project file.
@@ -84,6 +85,8 @@ target_compile_options(tld PRIVATE
 target_link_libraries(tld PRIVATE
     imgui
     minhook
+    nlohmann_json::nlohmann_json
+    winhttp
     winmm
     psapi
     d3d11

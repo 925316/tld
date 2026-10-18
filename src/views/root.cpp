@@ -1,10 +1,13 @@
 #include "pch.h"
 #include "views/root.hpp"
 
+#include "views/language.hpp"
+
 #include "backend/command.hpp"
 #include "game/camera.hpp"
 #include "game/tracking.hpp"
 #include "gui/components.hpp"
+#include "services/translation.hpp"
 #include "version.hpp"
 
 namespace
@@ -41,9 +44,9 @@ namespace views::root
 {
 	void draw()
 	{
-		ImGui::Begin("TLD Mod", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
+		ImGui::Begin(services::translation::tr("TLD Mod"), nullptr, ImGuiWindowFlags_AlwaysAutoResize);
 
-		components::search_box(g_filter, sizeof(g_filter), "Search features...");
+		components::search_box(g_filter, sizeof(g_filter), services::translation::tr("Search features..."));
 		ImGui::Separator();
 
 		// Collect the distinct categories in registration order, then draw each
@@ -63,7 +66,7 @@ namespace views::root
 
 		for (const char* category : categories)
 		{
-			bool open = ImGui::TreeNodeEx(category, ImGuiTreeNodeFlags_DefaultOpen);
+			bool open = ImGui::TreeNodeEx(services::translation::tr(category), ImGuiTreeNodeFlags_DefaultOpen);
 			if (!open) continue;
 
 			for (command* feature : registry::commands())
@@ -78,7 +81,11 @@ namespace views::root
 		}
 
 		ImGui::Separator();
-		ImGui::Text("Animals: %zu  Items: %zu", tracking::ai_list().size(), tracking::gear_list().size());
+		views::language::draw();
+
+		ImGui::Separator();
+		ImGui::Text(services::translation::tr("Animals: %zu  Items: %zu"),
+			tracking::ai_list().size(), tracking::gear_list().size());
 		ImGui::TextDisabled("tld %s%s (%s)", build_info::commit, build_info::dirty ? " dirty" : "", build_info::date);
 		ImGui::End();
 

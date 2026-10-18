@@ -3,6 +3,7 @@
 
 #include "backend/command.hpp"
 #include "services/hotkeys.hpp"
+#include "services/translation.hpp"
 
 namespace
 {
@@ -10,21 +11,23 @@ namespace
 	// call so backend/ stays free of it.
 	void draw_option(const command_option& option)
 	{
+		const char* label = services::translation::tr(option.m_label);
+
 		if (option.m_bool_value)
 		{
-			ImGui::Checkbox(option.m_label, option.m_bool_value);
+			ImGui::Checkbox(label, option.m_bool_value);
 			return;
 		}
 
 		if (option.m_float_value)
 		{
-			ImGui::SliderFloat(option.m_label, option.m_float_value, option.m_min_value, option.m_max_value, option.m_format);
+			ImGui::SliderFloat(label, option.m_float_value, option.m_min_value, option.m_max_value, option.m_format);
 			return;
 		}
 
 		if (option.m_int_value)
 		{
-			ImGui::SliderInt(option.m_label, option.m_int_value,
+			ImGui::SliderInt(label, option.m_int_value,
 				static_cast<int>(option.m_min_value), static_cast<int>(option.m_max_value));
 			return;
 		}
@@ -32,7 +35,7 @@ namespace
 		if (option.m_text_buffer)
 		{
 			ImGui::SetNextItemWidth(200.0f);
-			ImGui::InputTextWithHint(option.m_label, option.m_label, option.m_text_buffer, option.m_text_size);
+			ImGui::InputTextWithHint(label, label, option.m_text_buffer, option.m_text_size);
 		}
 	}
 }
@@ -61,19 +64,19 @@ namespace components
 
 		if (cmd->is_action())
 		{
-			if (ImGui::Button(cmd->name()))
+			if (ImGui::Button(services::translation::tr(cmd->name())))
 			{
 				cmd->on_action();
 			}
 		}
 		else
 		{
-			ImGui::Checkbox(cmd->name(), &cmd->is_enabled());
+			ImGui::Checkbox(services::translation::tr(cmd->name()), &cmd->is_enabled());
 
 			if (services::hotkeys::is_binding(cmd))
 			{
 				ImGui::SameLine();
-				ImGui::TextDisabled("[press a key, Esc cancels]");
+				ImGui::TextDisabled("%s", services::translation::tr("[press a key, Esc cancels]"));
 			}
 			else if (cmd->toggle_key() != 0)
 			{
@@ -91,7 +94,7 @@ namespace components
 				}
 				else if (ImGui::IsItemHovered())
 				{
-					ImGui::SetTooltip("Click to rebind, right-click to clear");
+					ImGui::SetTooltip("%s", services::translation::tr("Click to rebind, right-click to clear"));
 				}
 			}
 		}
@@ -99,7 +102,7 @@ namespace components
 		if (const char* hint = cmd->hint())
 		{
 			ImGui::SameLine();
-			ImGui::TextDisabled("%s", hint);
+			ImGui::TextDisabled("%s", services::translation::tr(hint));
 		}
 
 		// Reused across rows so steady-state rendering does not allocate.

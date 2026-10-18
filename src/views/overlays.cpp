@@ -3,6 +3,7 @@
 
 #include "game/abi.hpp"
 #include "game/scene.hpp"
+#include "services/translation.hpp"
 
 namespace views::overlays
 {
@@ -33,7 +34,7 @@ namespace views::overlays
 				ImGui::SetNextWindowSize(ImVec2(window.m_width, 0.0f), ImGuiCond_FirstUseEver);
 			}
 
-			ImGui::Begin(window.m_title, window.m_open, ImGuiWindowFlags_AlwaysAutoResize);
+			ImGui::Begin(services::translation::tr(window.m_title), window.m_open, ImGuiWindowFlags_AlwaysAutoResize);
 			for (const std::string& row : window.m_rows)
 			{
 				ImGui::TextUnformatted(row.c_str());
