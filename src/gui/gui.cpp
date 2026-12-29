@@ -8,14 +8,17 @@
 #include "services/services.hpp"
 #include "views/overlays.hpp"
 
+#include <atomic>
+
 // imgui keeps this declaration inside '#if 0' on purpose, so the host has to
 // forward declare it (see backends/imgui_impl_win32.h).
 extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 
 namespace
 {
-	WNDPROC g_original_wnd_proc = nullptr;
-	gui* g_instance = nullptr;
+	std::atomic<WNDPROC> g_original_wnd_proc{ nullptr };
+	std::atomic<gui*> g_instance{ nullptr };
+	std::atomic<int> g_wndproc_depth{ 0 };
 	bool g_toggle_was_down = false;
 
 	// Messages the game must not also act on while the menu owns the input.
@@ -40,10 +43,23 @@ namespace
 
 	LRESULT __stdcall wnd_proc_thunk(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 	{
-		if (g_instance && g_instance->wnd_proc(hwnd, msg, wparam, lparam))
-			return true;
+		g_wndproc_depth.fetch_add(1, std::memory_order_acq_rel);
 
-		return CallWindowProc(g_original_wnd_proc, hwnd, msg, wparam, lparam);
+		LRESULT result = 0;
+		gui* instance = g_instance.load(std::memory_order_acquire);
+		if (instance && instance->wnd_proc(hwnd, msg, wparam, lparam))
+		{
+			result = 1;
+		}
+		else
+		{
+			const WNDPROC original = g_original_wnd_proc.load(std::memory_order_acquire);
+			result = original ? CallWindowProc(original, hwnd, msg, wparam, lparam)
+				: DefWindowProc(hwnd, msg, wparam, lparam);
+		}
+
+		g_wndproc_depth.fetch_sub(1, std::memory_order_acq_rel);
+		return result;
 	}
 }
 
@@ -53,9 +69,10 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 	{
 		renderer::init(swap_chain);
 
-		g_instance = this;
-		g_original_wnd_proc = reinterpret_cast<WNDPROC>(
-			SetWindowLongPtr(renderer::window(), GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(wnd_proc_thunk)));
+		g_instance.store(this, std::memory_order_release);
+		g_original_wnd_proc.store(reinterpret_cast<WNDPROC>(
+			SetWindowLongPtr(renderer::window(), GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(wnd_proc_thunk))),
+			std::memory_order_release);
 	}
 
 	// Polled instead of handled in the window procedure so the key also works
@@ -88,6 +105,43 @@ void gui::on_present(IDXGISwapChain* swap_chain)
 
 	views::overlays::draw();
 	renderer::render();
+}
+
+void gui::shutdown()
+{
+	const HWND window = renderer::window();
+	const WNDPROC original = g_original_wnd_proc.load(std::memory_order_acquire);
+	if (window && original && IsWindow(window))
+	{
+		SetWindowLongPtr(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(original));
+	}
+
+	g_instance.store(nullptr, std::memory_order_release);
+
+	const ULONGLONG started = GetTickCount64();
+	while (g_wndproc_depth.load(std::memory_order_acquire) > 0 && GetTickCount64() - started < 5000)
+	{
+		Sleep(1);
+	}
+
+	g_original_wnd_proc.store(nullptr, std::memory_order_release);
+	g_toggle_was_down = false;
+	reset();
+}
+
+void gui::reset()
+{
+	m_open = true;
+}
+
+void gui::before_resize()
+{
+	renderer::release_targets();
+}
+
+void gui::after_resize(IDXGISwapChain* swap_chain)
+{
+	renderer::recreate_targets(swap_chain);
 }
 
 bool gui::wnd_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)

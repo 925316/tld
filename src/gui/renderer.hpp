@@ -5,11 +5,15 @@
 namespace renderer
 {
 	void init(IDXGISwapChain* swap_chain);
+	void shutdown();
 	void new_frame();
 	void render();
 
-	void create_render_target(IDXGISwapChain* swap_chain);
-	void cleanup_render_target();
+	// Called around IDXGISwapChain::ResizeBuffers. Dxgi refuses to resize while a
+	// view onto the back buffer is still alive, so the render target has to be
+	// dropped before the game resizes and rebuilt afterwards.
+	void release_targets();
+	void recreate_targets(IDXGISwapChain* swap_chain);
 
 	bool ready();
 	HWND window();
