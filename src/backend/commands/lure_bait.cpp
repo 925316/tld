@@ -9,6 +9,8 @@ namespace
 	public:
 		lure_boost() : command("Fishing", "Lure Catch Boost") {}
 
+		const char* hint() const override { return "sets the lure catch and rare-fish multipliers with the sliders while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_lure_item, [&](void* lure)
@@ -21,8 +23,8 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Catch", &m_catch, 0.0f, 10.0f, "%.1f"));
-			options.push_back(float_slider_option("Rare", &m_rare, 0.0f, 10.0f, "%.1f"));
+			options.push_back(float_slider_option("Catch Multiplier", &m_catch, 0.0f, 10.0f, "%.1f"));
+			options.push_back(float_slider_option("Rare Fish Multiplier", &m_rare, 0.0f, 10.0f, "%.1f"));
 		}
 
 	private:
@@ -35,6 +37,8 @@ namespace
 	public:
 		bait_boost() : command("Fishing", "Bait Weight Boost") {}
 
+		const char* hint() const override { return "sets the minimum fish weight modifier on all baits with the slider"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_bait_item, [&](void* bait)
@@ -45,7 +49,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Weight", &m_weight, 0.0f, 10.0f, "%.1f"));
+			options.push_back(float_slider_option("Weight Multiplier", &m_weight, 0.0f, 10.0f, "%.1f"));
 		}
 
 	private:

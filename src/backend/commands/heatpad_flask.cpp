@@ -9,6 +9,8 @@ namespace
 	public:
 		heat_pad() : command("Equipment", "Heat Pad Boost") {}
 
+		const char* hint() const override { return "overrides the heat pad's heat bonus and keeps it active for 999 hours"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_heat_pad_item, [&](void* pad)
@@ -33,7 +35,9 @@ namespace
 	class flask_no_heat_loss : public command
 	{
 	public:
-		flask_no_heat_loss() : command("Equipment", "Flask No Heat Loss") {}
+		flask_no_heat_loss() : command("Equipment", "Flask Never Loses Heat") {}
+
+		const char* hint() const override { return "stops the insulated flask from losing heat indoors and outdoors"; }
 
 		void on_tick() override
 		{

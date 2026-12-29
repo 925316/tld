@@ -28,6 +28,8 @@ namespace
 	public:
 		teleport_to_animal() : command("World", "Teleport To Nearest Animal") {}
 
+		const char* hint() const override { return "on click, teleports to the nearest tracked animal, 1.5 m above it"; }
+
 		bool is_action() const override { return true; }
 
 		void on_action() override
@@ -61,6 +63,8 @@ namespace
 	public:
 		teleport_forward() : command("World", "Teleport Forward") {}
 
+		const char* hint() const override { return "on click, teleports forward along the camera view by the selected distance"; }
+
 		bool is_action() const override { return true; }
 
 		void on_action() override
@@ -88,6 +92,8 @@ namespace
 	public:
 		teleport_up() : command("World", "Teleport Up") {}
 
+		const char* hint() const override { return "on click, teleports 25 m straight up from the current position"; }
+
 		bool is_action() const override { return true; }
 
 		void on_action() override
@@ -102,6 +108,8 @@ namespace
 	{
 	public:
 		corpses_never_freeze() : command("World", "Corpses Never Freeze") {}
+
+		const char* hint() const override { return "keeps tracked corpses unfrozen and resets frozen progress to 0% while enabled"; }
 
 		void on_tick() override
 		{
@@ -120,6 +128,8 @@ namespace
 	public:
 		corpses_never_decay() : command("World", "Corpses Never Decay") {}
 
+		const char* hint() const override { return "stops tracked corpses from decaying and keeps them at 100% condition while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_corpse([](void* corpse)
@@ -135,6 +145,8 @@ namespace
 	{
 	public:
 		corpses_fresh() : command("World", "Corpses 100% Fresh") {}
+
+		const char* hint() const override { return "holds tracked corpse condition at 100% while enabled"; }
 
 		void on_tick() override
 		{

@@ -12,7 +12,9 @@ namespace
 	class field_of_view : public command
 	{
 	public:
-		field_of_view() : command("Camera", "Field Of View") {}
+		field_of_view() : command("Camera", "Field of View") {}
+
+		const char* hint() const override { return "sets camera field of view in degrees while enabled"; }
 
 		void on_tick() override
 		{
@@ -37,6 +39,8 @@ namespace
 	public:
 		mouse_sensitivity() : command("Camera", "Mouse Sensitivity") {}
 
+		const char* hint() const override { return "sets camera mouse sensitivity while enabled"; }
+
 		void on_tick() override
 		{
 			void* cam = FPSCamera();
@@ -56,6 +60,8 @@ namespace
 	{
 	public:
 		near_clip() : command("Camera", "Near Clip Plane") {}
+
+		const char* hint() const override { return "sets camera near clip distance while enabled"; }
 
 		void on_tick() override
 		{
@@ -77,6 +83,8 @@ namespace
 	public:
 		no_ambient_sway() : command("Camera", "No Ambient Sway") {}
 
+		const char* hint() const override { return "disables ambient camera sway while enabled"; }
+
 		void on_tick() override
 		{
 			void* cam = FPSCamera();
@@ -89,6 +97,8 @@ namespace
 	public:
 		force_zoom() : command("Camera", "Force Zoom") {}
 
+		const char* hint() const override { return "holds the player in zoom mode while enabled"; }
+
 		void on_tick() override
 		{
 			void* player = fps_player();
@@ -100,6 +110,8 @@ namespace
 	{
 	public:
 		auto_walk() : command("Camera", "Auto Walk") {}
+
+		const char* hint() const override { return "holds auto-walk on while enabled"; }
 
 		void on_tick() override
 		{

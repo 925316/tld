@@ -20,6 +20,8 @@ namespace
 	public:
 		clothing_no_damage() : command("Equipment", "Clothing No Damage") {}
 
+		const char* hint() const override { return "stops worn clothing from losing condition indoors and outdoors"; }
+
 		void on_tick() override
 		{
 			for_each_clothing([](void* c)

@@ -17,6 +17,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_wet, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes wetness on every piece of clothing each frame"; }
 	};
 
 	class clothing_thaw : public command
@@ -31,12 +33,14 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_percent_frozen, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes frozen percentage on every piece of clothing each frame"; }
 	};
 
 	class clothing_warmth : public command
 	{
 	public:
-		clothing_warmth() : command("Equipment", "Clothing Warmth Boost") {}
+		clothing_warmth() : command("Equipment", "Clothing Warmth & Windproof") {}
 
 		void on_tick() override
 		{
@@ -53,6 +57,8 @@ namespace
 			options.push_back(float_slider_option("Warmth", &m_warmth, 0.0f, 50.0f, "%.0f"));
 			options.push_back(float_slider_option("Windproof", &m_windproof, 0.0f, 50.0f, "%.0f"));
 		}
+
+		const char* hint() const override { return "overrides clothing warmth and windproof bonus on every item with the sliders"; }
 
 	private:
 		float m_warmth = 20.0f;
@@ -71,6 +77,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::clothing_waterproofness, 1.0f);
 				});
 		}
+
+		const char* hint() const override { return "sets every clothing item's waterproofness to 100%"; }
 	};
 
 	class torch_infinite : public command
@@ -85,12 +93,14 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_elapsed_burn, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "resets elapsed burn time on every torch so it never burns out"; }
 	};
 
 	class torch_no_wind : public command
 	{
 	public:
-		torch_no_wind() : command("Equipment", "Torch No Wind Blowout") {}
+		torch_no_wind() : command("Equipment", "Torch Never Blown Out") {}
 
 		void on_tick() override
 		{
@@ -99,6 +109,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::torch_wind_extinguish, 9999.0f);
 				});
 		}
+
+		const char* hint() const override { return "sets the torch wind-extinguish value to 9999 so torches resist wind"; }
 	};
 
 	class lamp_infinite_fuel : public command
@@ -114,6 +126,8 @@ namespace
 					write_float(a, offsets::lamp_current_fuel, read_float(a, offsets::lamp_max_fuel));
 				});
 		}
+
+		const char* hint() const override { return "refills every kerosene lamp to its maximum fuel each frame"; }
 	};
 
 	class flashlight_battery : public command
@@ -128,6 +142,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::flashlight_battery, 1.0f);
 				});
 		}
+
+		const char* hint() const override { return "keeps every flashlight battery at 100%"; }
 	};
 
 	class flare_infinite : public command
@@ -142,6 +158,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::flare_elapsed_burn, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "resets elapsed burn time on every flare so it never burns out"; }
 	};
 
 	class food_fresh : public command
@@ -158,12 +176,14 @@ namespace
 					write_float(a, offsets::food_heat_percent, 1.0f);
 				});
 		}
+
+		const char* hint() const override { return "keeps every food item fresh with full calories and full heat"; }
 	};
 
 	class food_no_poison : public command
 	{
 	public:
-		food_no_poison() : command("Equipment", "Food No Poisoning") {}
+		food_no_poison() : command("Equipment", "Food Never Poisons") {}
 
 		void on_tick() override
 		{
@@ -172,6 +192,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::food_chance_poisoning, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes the food poisoning chance on every food item"; }
 	};
 
 	class water_infinite : public command
@@ -186,12 +208,14 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::water_volume, 10.0f);
 				});
 		}
+
+		const char* hint() const override { return "sets every water container's water volume to 10 each frame"; }
 	};
 
 	class tool_no_degrade : public command
 	{
 	public:
-		tool_no_degrade() : command("Equipment", "Tools No Degrade") {}
+		tool_no_degrade() : command("Equipment", "Tools Never Degrade") {}
 
 		void on_tick() override
 		{
@@ -200,6 +224,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(c), offsets::degrade_hp, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes per-use condition loss on every item that degrades with use"; }
 	};
 
 	REGISTER_COMMAND(clothing_dry)
@@ -229,6 +255,8 @@ namespace
 					write_bool(reinterpret_cast<uintptr_t>(c), offsets::repair_never_fail, true);
 				});
 		}
+
+		const char* hint() const override { return "forces every item repair to succeed"; }
 	};
 
 	class sharpen_boost : public command
@@ -246,8 +274,10 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Increase", &m_amount, 0.0f, 50.0f, "%.0f"));
+			options.push_back(float_slider_option("Condition Gain", &m_amount, 0.0f, 50.0f, "%.0f"));
 		}
+
+		const char* hint() const override { return "sets the minimum condition gain from sharpening to the slider value"; }
 
 	private:
 		float m_amount = 10.0f;

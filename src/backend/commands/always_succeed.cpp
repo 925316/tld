@@ -55,7 +55,7 @@ namespace
 			install_hook(rva::ice_fishing_hole_on_active_fishing_complete, hk_fishing, reinterpret_cast<void**>(&o_fishing), "IceFishingHole.OnActiveFishingComplete");
 		}
 
-		const char* hint() const override { return "fire/repair/examine/fishing rolls"; }
+		const char* hint() const override { return "forces fire starting, repairs, examining, and fishing to succeed"; }
 	};
 
 	REGISTER_COMMAND(always_succeed)

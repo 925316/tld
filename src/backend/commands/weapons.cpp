@@ -31,6 +31,8 @@ namespace
 					write_float(a, offsets::gun_yaw_recoil_max, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes all pitch and yaw recoil on every loaded firearm"; }
 	};
 
 	class no_sway : public command
@@ -47,6 +49,8 @@ namespace
 					write_float(a, offsets::gun_sway_max_fatigue, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes firearm sway at zero and maximum fatigue"; }
 	};
 
 	class no_jam : public command
@@ -61,6 +65,8 @@ namespace
 					write_static_bool(gun, offsets::gun_force_no_jam_static, true);
 				});
 		}
+
+		const char* hint() const override { return "forces every loaded firearm to never jam"; }
 	};
 
 	class infinite_clip : public command
@@ -76,6 +82,8 @@ namespace
 					write_int(a, offsets::gun_rounds_in_clip, read_int(a, offsets::gun_clip_size));
 				});
 		}
+
+		const char* hint() const override { return "keeps every loaded firearm's clip topped up to its full size"; }
 	};
 
 	class rapid_fire : public command
@@ -92,6 +100,8 @@ namespace
 					write_float(a, offsets::gun_reload_cooldown, 0.0f);
 				});
 		}
+
+		const char* hint() const override { return "zeroes the firing rate and reload cooldown on every loaded firearm"; }
 	};
 
 	class gun_damage : public command
@@ -112,6 +122,8 @@ namespace
 			options.push_back(float_slider_option("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"));
 		}
 
+		const char* hint() const override { return "overrides every loaded firearm's damage with the slider value"; }
+
 	private:
 		float m_damage = 100.0f;
 	};
@@ -131,8 +143,10 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Range", &m_range, 1.0f, 1000.0f, "%.0f m"));
+			options.push_back(float_slider_option("Effective Range", &m_range, 1.0f, 1000.0f, "%.0f m"));
 		}
+
+		const char* hint() const override { return "overrides the effective range of every loaded firearm with the slider value"; }
 
 	private:
 		float m_range = 200.0f;

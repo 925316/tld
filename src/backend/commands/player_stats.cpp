@@ -9,6 +9,8 @@ namespace
 	public:
 		infinite_hp() : command("Player", "Infinite HP") {}
 
+		const char* hint() const override { return "keeps condition HP pinned to max every frame while enabled"; }
+
 		void on_tick() override
 		{
 			void* cond = comp(&get_condition);
@@ -22,6 +24,8 @@ namespace
 	{
 	public:
 		max_hp_slider() : command("Player", "Set Max HP") {}
+
+		const char* hint() const override { return "sets max condition HP to the slider amount every frame and clamps current HP"; }
 
 		void on_tick() override
 		{
@@ -45,7 +49,9 @@ namespace
 	class condition_percent : public command
 	{
 	public:
-		condition_percent() : command("Player", "Condition % Bonus") {}
+		condition_percent() : command("Player", "Condition Bonus %") {}
+
+		const char* hint() const override { return "sets the condition bonus percentage to the slider amount every frame"; }
 
 		void on_tick() override
 		{
@@ -67,6 +73,8 @@ namespace
 	public:
 		condition_per_hour() : command("Player", "Condition Regen") {}
 
+		const char* hint() const override { return "sets condition regeneration bonus per hour to the slider amount every frame"; }
+
 		void on_tick() override
 		{
 			void* pm = comp(&get_player_manager);
@@ -85,7 +93,9 @@ namespace
 	class warmth_bonus : public command
 	{
 	public:
-		warmth_bonus() : command("Player", "Warmth Bonus") {}
+		warmth_bonus() : command("Player", "Warmth & Windproof Bonus") {}
+
+		const char* hint() const override { return "overrides clothing warmth and windproof bonuses with the slider values every frame"; }
 
 		void on_tick() override
 		{
@@ -110,7 +120,9 @@ namespace
 	class restore_all : public command
 	{
 	public:
-		restore_all() : command("Player", "Restore All Condition") {}
+		restore_all() : command("Player", "Restore Condition & Needs") {}
+
+		const char* hint() const override { return "one click: restores condition to max, clears fatigue, freezing and thirst, and fills calories"; }
 
 		bool is_action() const override { return true; }
 
@@ -139,13 +151,22 @@ namespace
 	REGISTER_COMMAND(warmth_bonus)
 	REGISTER_COMMAND(restore_all)
 
-	REGISTER_COMMAND_AS(player_invulnerable, bool_field_command, "Player", "Invulnerable", &get_condition, offsets::invulnerable, true)
-	REGISTER_COMMAND_AS(player_never_die, bool_field_command, "Player", "Never Die", &get_condition, offsets::never_die, true)
-	REGISTER_COMMAND_AS(player_hide_damage, bool_field_command, "Player", "Hide Damage Events", &get_condition, offsets::hide_damage_events, true)
-	REGISTER_COMMAND_AS(player_force_uncrouched, bool_field_command, "Player", "Force Uncrouched", &get_condition, offsets::condition_force_uncrouched, true)
-	REGISTER_COMMAND_AS(player_ghost, bool_field_command, "Player", "Ghost Mode", &get_player_manager, offsets::ghost_mode, true)
-	REGISTER_COMMAND_AS(player_force_ai_flee, bool_field_command, "Player", "Force AI Flee", &get_player_manager, offsets::force_ai_flee, true)
-	REGISTER_COMMAND_AS(player_disable_speech, bool_field_command, "Player", "Disable All Speech", &get_player_manager, offsets::player_disable_all_speech, true)
-	REGISTER_COMMAND_AS(player_freeze_movement, bool_field_command, "Player", "Freeze Movement", &get_player_manager, offsets::player_freeze_movement, true)
-	REGISTER_COMMAND_AS(player_allow_panel, bool_field_command, "Player", "Allow Panel Interaction", &get_player_manager, offsets::player_allow_panel_interaction, true)
+	REGISTER_COMMAND_AS(player_invulnerable, bool_field_command, "Player", "Invulnerable", &get_condition, offsets::invulnerable, true,
+		"marks the player invulnerable so damage is ignored while enabled")
+	REGISTER_COMMAND_AS(player_never_die, bool_field_command, "Player", "Never Die", &get_condition, offsets::never_die, true,
+		"prevents the player from dying while enabled")
+	REGISTER_COMMAND_AS(player_hide_damage, bool_field_command, "Player", "Hide Damage Events", &get_condition, offsets::hide_damage_events, true,
+		"turns on the hide damage events flag every frame while enabled")
+	REGISTER_COMMAND_AS(player_force_uncrouched, bool_field_command, "Player", "Force Uncrouch", &get_condition, offsets::condition_force_uncrouched, true,
+		"forces the player to stand uncrouched every frame while enabled")
+	REGISTER_COMMAND_AS(player_ghost, bool_field_command, "Player", "Ghost Mode", &get_player_manager, offsets::ghost_mode, true,
+		"turns on the player manager ghost mode flag every frame while enabled")
+	REGISTER_COMMAND_AS(player_force_ai_flee, bool_field_command, "Player", "Force AI to Flee", &get_player_manager, offsets::force_ai_flee, true,
+		"sets the force AI to flee flag every frame while enabled")
+	REGISTER_COMMAND_AS(player_disable_speech, bool_field_command, "Player", "Disable All Speech", &get_player_manager, offsets::player_disable_all_speech, true,
+		"disables all player speech while enabled")
+	REGISTER_COMMAND_AS(player_freeze_movement, bool_field_command, "Player", "Freeze Movement", &get_player_manager, offsets::player_freeze_movement, true,
+		"stops player movement by setting the freeze movement flag while enabled")
+	REGISTER_COMMAND_AS(player_allow_panel, bool_field_command, "Player", "Allow Panel Interaction", &get_player_manager, offsets::player_allow_panel_interaction, true,
+		"allows interacting with panels while enabled")
 }

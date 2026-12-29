@@ -7,11 +7,14 @@ namespace
 	class skill_max : public command
 	{
 	public:
-		skill_max(const char* name, game_component_getter* getter)
+		skill_max(const char* name, game_component_getter* getter, const char* hint)
 			: command("Skills", name)
 			, m_getter(getter)
+			, m_hint(hint)
 		{
 		}
+
+		const char* hint() const override { return m_hint; }
 
 		void on_tick() override
 		{
@@ -26,6 +29,7 @@ namespace
 
 	private:
 		game_component_getter* m_getter;
+		const char* m_hint = nullptr;
 		int m_points = 100000;
 	};
 
@@ -45,14 +49,14 @@ namespace
 		}
 	}
 
-	REGISTER_COMMAND_AS(skill_firestarting, skill_max, "Firestarting", &gm_get_skill_fire_starting)
-	REGISTER_COMMAND_AS(skill_carcass_harvesting, skill_max, "Carcass Harvesting", &gm_get_skill_carcass_harvesting)
-	REGISTER_COMMAND_AS(skill_cooking, skill_max, "Cooking", &gm_get_skill_cooking)
-	REGISTER_COMMAND_AS(skill_ice_fishing, skill_max, "Ice Fishing", &gm_get_skill_ice_fishing)
-	REGISTER_COMMAND_AS(skill_rifle, skill_max, "Rifle", &gm_get_skill_rifle)
-	REGISTER_COMMAND_AS(skill_archery, skill_max, "Archery", &gm_get_skill_archery)
-	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &gm_get_skill_clothing_repair)
-	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &gm_get_skill_revolver)
-	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &gm_get_skill_gunsmithing)
-	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", max_all_skills)
+	REGISTER_COMMAND_AS(skill_firestarting, skill_max, "Firestarting", &gm_get_skill_fire_starting, "while enabled, holds Firestarting at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_carcass_harvesting, skill_max, "Carcass Harvesting", &gm_get_skill_carcass_harvesting, "while enabled, holds Carcass Harvesting at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_cooking, skill_max, "Cooking", &gm_get_skill_cooking, "while enabled, holds Cooking at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_ice_fishing, skill_max, "Ice Fishing", &gm_get_skill_ice_fishing, "while enabled, holds Ice Fishing at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_rifle, skill_max, "Rifle", &gm_get_skill_rifle, "while enabled, holds Rifle at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_archery, skill_max, "Archery", &gm_get_skill_archery, "while enabled, holds Archery at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_clothing_repair, skill_max, "Clothing Repair", &gm_get_skill_clothing_repair, "while enabled, holds Clothing Repair at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_revolver, skill_max, "Revolver", &gm_get_skill_revolver, "while enabled, holds Revolver at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(skill_gunsmithing, skill_max, "Gunsmithing", &gm_get_skill_gunsmithing, "while enabled, holds Gunsmithing at the slider points (default 100000 maxes it)")
+	REGISTER_COMMAND_AS(max_all_skills_action, action_command, "Skills", "Max All Skills", max_all_skills, "sets 100000 points in all nine skills, pushing each to its maximum level")
 }

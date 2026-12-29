@@ -7,7 +7,9 @@ namespace
 	class set_all_items_condition : public command
 	{
 	public:
-		set_all_items_condition() : command("Inventory", "Set All Items Condition") {}
+		set_all_items_condition() : command("Inventory", "Set All Items' Condition") {}
+
+		const char* hint() const override { return "sets every tracked gear item to the chosen condition fraction while enabled"; }
 
 		void on_tick() override
 		{
@@ -31,6 +33,8 @@ namespace
 	{
 	public:
 		degrade_all_items() : command("Inventory", "All Items Ruined") {}
+
+		const char* hint() const override { return "sets every tracked gear item's condition to 0% while enabled"; }
 
 		void on_tick() override
 		{

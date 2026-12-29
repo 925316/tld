@@ -4,6 +4,7 @@
 #include "game/abi.hpp"
 #include "game/scene.hpp"
 #include "game/tracking.hpp"
+#include "services/translation.hpp"
 
 namespace
 {
@@ -11,6 +12,8 @@ namespace
 	{
 	public:
 		animal_markers() : command("Markers", "Animals") {}
+
+		const char* hint() const override { return "marks tracked animals with type, distance, optional HP and name; hostile animals ignore range"; }
 
 		void on_tick() override
 		{
@@ -22,7 +25,7 @@ namespace
 					bool dead = ai_hp(ai) <= 0.0f;
 					if (dead && !m_show_dead) return;
 
-					std::string text = ai_sub_type_name(ai_sub_type(ai));
+					std::string text = services::translation::tr(ai_sub_type_name(ai_sub_type(ai)));
 					text += '\n';
 					if (m_show_hp)
 					{
@@ -70,6 +73,8 @@ namespace
 	{
 	public:
 		item_markers() : command("Markers", "Items") {}
+
+		const char* hint() const override { return "marks nearby tracked items with distance and name; names containing [ are omitted"; }
 
 		void on_tick() override
 		{

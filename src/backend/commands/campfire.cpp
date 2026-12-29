@@ -10,6 +10,8 @@ namespace
 	public:
 		campfires_never_burn_out() : command("Fire", "Campfires Never Burn Out") {}
 
+		const char* hint() const override { return "keeps all campfires and wood stoves from burning out while enabled"; }
+
 		void on_tick() override
 		{
 			void* manager = comp(&gm_get_fire_manager);
@@ -45,6 +47,8 @@ namespace
 	{
 	public:
 		fires_keep_burning() : command("Fire", "Keep Fires Burning") {}
+
+		const char* hint() const override { return "marks every fire perpetual and resets its elapsed burn time"; }
 
 		void on_tick() override
 		{

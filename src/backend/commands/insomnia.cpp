@@ -8,6 +8,8 @@ namespace
 	public:
 		resist_insomnia() : command("Medical", "Resist Insomnia") {}
 
+		const char* hint() const override { return "while enabled, sets insomnia resistance to 1e9 hours at 1.0x, preventing insomnia"; }
+
 		void on_tick() override
 		{
 			void* insomnia = comp(&gm_get_insomnia);

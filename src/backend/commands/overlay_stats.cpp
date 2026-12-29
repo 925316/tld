@@ -1,6 +1,7 @@
 #include "stdafx.hpp"
 #include "backend/commands.hpp"
 #include "game/scene.hpp"
+#include "services/translation.hpp"
 
 namespace
 {
@@ -15,10 +16,10 @@ namespace
 	public:
 		player_stats_hud() : command("Overlay", "Player Stats HUD") {}
 
+		const char* hint() const override { return "shows a HUD window with HP, fatigue, freezing, calories, thirst, temperature, and wind"; }
+
 		void on_tick() override
 		{
-			if (!m_visible) return;
-
 			float hp = read_component_float(&get_condition, offsets::condition_hp);
 			float max_hp = read_component_float(&get_condition, offsets::condition_max_hp);
 			float fatigue = read_component_float(&get_fatigue, offsets::current_fatigue);
@@ -32,22 +33,19 @@ namespace
 
 			overlay_window window;
 			window.m_title = "Player Stats";
-			window.m_open = &m_visible;
 			window.m_x = 400.0f;
 			window.m_y = 20.0f;
 			window.m_width = 300.0f;
-			window.m_rows.push_back(format_text("HP:        %.1f / %.1f", hp, max_hp));
-			window.m_rows.push_back(format_text("Fatigue:   %.1f", fatigue));
-			window.m_rows.push_back(format_text("Freezing:  %.1f", freezing));
-			window.m_rows.push_back(format_text("Calories:  %.0f / %.0f", calories, max_calories));
-			window.m_rows.push_back(format_text("Thirst:    %.1f", thirst));
-			window.m_rows.push_back(format_text("Temp:      %.1f C", temperature));
-			window.m_rows.push_back(format_text("Wind:      %.1f mph (chill %.1f)", wind, wind_chill));
+			auto tr = [](const char* english) { return services::translation::tr(english); };
+			window.m_rows.push_back(format_text(tr("HP:        %.1f / %.1f"), hp, max_hp));
+			window.m_rows.push_back(format_text(tr("Fatigue:   %.1f"), fatigue));
+			window.m_rows.push_back(format_text(tr("Freezing:  %.1f"), freezing));
+			window.m_rows.push_back(format_text(tr("Calories:  %.0f / %.0f"), calories, max_calories));
+			window.m_rows.push_back(format_text(tr("Thirst:    %.1f"), thirst));
+			window.m_rows.push_back(format_text(tr("Temp:      %.1f C"), temperature));
+			window.m_rows.push_back(format_text(tr("Wind:      %.1f mph (wind chill %.1f)"), wind, wind_chill));
 			overlay_windows().push_back(std::move(window));
 		}
-
-	private:
-		bool m_visible = true;
 	};
 
 	REGISTER_COMMAND(player_stats_hud)

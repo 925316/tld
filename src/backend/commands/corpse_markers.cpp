@@ -3,6 +3,7 @@
 #include "game/camera.hpp"
 #include "game/scene.hpp"
 #include "game/tracking.hpp"
+#include "services/translation.hpp"
 
 namespace
 {
@@ -10,6 +11,8 @@ namespace
 	{
 	public:
 		corpse_markers() : command("Markers", "Corpses") {}
+
+		const char* hint() const override { return "marks tracked corpses within range with distance and frozen percentage"; }
 
 		void on_tick() override
 		{
@@ -28,7 +31,7 @@ namespace
 					if (distance > m_distance) return;
 
 					publish_marker(world_pos,
-						format_text("Corpse\n%.1fm\nfrozen %d%%", distance,
+						format_text(services::translation::tr("Corpse\n%.1fm\nFrozen %d%%"), distance,
 							static_cast<int>(read_float(reinterpret_cast<uintptr_t>(corpse), offsets::corpse_percent_frozen) * 100.0f)),
 						marker_color(200, 140, 255));
 				});

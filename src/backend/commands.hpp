@@ -36,8 +36,8 @@ class bool_field_command : public command
 {
 public:
 	bool_field_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, bool value, int toggle_key = 0)
-		: command(category, name, toggle_key)
+		uintptr_t offset, bool value, const char* hint = nullptr, int toggle_key = 0)
+		: command(category, name, toggle_key, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -61,8 +61,8 @@ class float_field_command : public command
 {
 public:
 	float_field_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, float value)
-		: command(category, name)
+		uintptr_t offset, float value, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -86,8 +86,8 @@ class int_field_command : public command
 {
 public:
 	int_field_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, int value)
-		: command(category, name)
+		uintptr_t offset, int value, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -110,8 +110,9 @@ private:
 class action_command : public command
 {
 public:
-	action_command(const char* category, const char* name, std::function<void()> action)
-		: command(category, name)
+	action_command(const char* category, const char* name, std::function<void()> action,
+		const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_action(std::move(action))
 	{
 	}
@@ -132,8 +133,8 @@ private:
 class console_action_command : public command
 {
 public:
-	console_action_command(const char* category, const char* name, uintptr_t rva)
-		: command(category, name)
+	console_action_command(const char* category, const char* name, uintptr_t rva, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_rva(rva)
 	{
 	}
@@ -156,8 +157,8 @@ class clear_lists_command : public command
 {
 public:
 	clear_lists_command(const char* category, const char* name, game_component_getter* getter,
-		std::initializer_list<uintptr_t> offsets)
-		: command(category, name)
+		std::initializer_list<uintptr_t> offsets, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offsets(offsets)
 	{
@@ -183,8 +184,9 @@ class float_slider_command : public command
 {
 public:
 	float_slider_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
-		: command(category, name)
+		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f",
+		const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -219,8 +221,8 @@ class int_slider_command : public command
 {
 public:
 	int_slider_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, int value, int min_value, int max_value)
-		: command(category, name)
+		uintptr_t offset, int value, int min_value, int max_value, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -253,8 +255,8 @@ class static_bool_field_command : public command
 {
 public:
 	static_bool_field_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, bool value)
-		: command(category, name)
+		uintptr_t offset, bool value, const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)
@@ -278,8 +280,9 @@ class static_float_slider_command : public command
 {
 public:
 	static_float_slider_command(const char* category, const char* name, game_component_getter* getter,
-		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f")
-		: command(category, name)
+		uintptr_t offset, float value, float min_value, float max_value, const char* format = "%.2f",
+		const char* hint = nullptr)
+		: command(category, name, 0, hint)
 		, m_getter(getter)
 		, m_offset(offset)
 		, m_value(value)

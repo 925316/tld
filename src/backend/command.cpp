@@ -12,10 +12,11 @@ namespace
 	}
 }
 
-command::command(const char* category, const char* name, int toggle_key)
+command::command(const char* category, const char* name, int toggle_key, const char* hint)
 	: m_category(category)
 	, m_name(name)
 	, m_toggle_key(toggle_key)
+	, m_hint(hint)
 {
 }
 

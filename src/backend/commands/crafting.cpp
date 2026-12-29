@@ -10,6 +10,8 @@ namespace
 	public:
 		instant_cook() : command("Crafting", "Instant Cook") {}
 
+		const char* hint() const override { return "sets cooking and ready time to zero on all cookables while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_cookable, [](void* c)
@@ -25,6 +27,8 @@ namespace
 	{
 	public:
 		cook_time() : command("Crafting", "Cook Time") {}
+
+		const char* hint() const override { return "sets the cooking time of all cookables to the chosen minutes"; }
 
 		void on_tick() override
 		{
@@ -48,6 +52,8 @@ namespace
 	public:
 		instant_ignite() : command("Crafting", "Instant Ignite") {}
 
+		const char* hint() const override { return "reduces tinder and torch ignite time to zero for all fire starters"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_fire_starter_item, [](void* c)
@@ -62,7 +68,9 @@ namespace
 	class cooking_speed : public command
 	{
 	public:
-		cooking_speed() : command("Crafting", "Cooking Time Multiplier") {}
+		cooking_speed() : command("Crafting", "Cooking Pot Time Multiplier") {}
+
+		const char* hint() const override { return "sets the cooking pot's cooking time multiplier with the slider"; }
 
 		void on_tick() override
 		{

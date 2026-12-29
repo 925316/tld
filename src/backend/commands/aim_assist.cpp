@@ -65,9 +65,11 @@ namespace
 		void collect_options(std::vector<command_option>& options) override
 		{
 			options.push_back(float_slider_option("FOV", &m_fov, 1.0f, 45.0f, "%.0f deg"));
-			options.push_back(float_slider_option("Range", &m_range, 20.0f, 500.0f, "%.0f m"));
-			options.push_back(float_slider_option("Smoothing", &m_smoothing, 0.05f, 1.0f, "%.2f"));
+			options.push_back(float_slider_option("Max Distance", &m_range, 20.0f, 500.0f, "%.0f m"));
+			options.push_back(float_slider_option("Tracking Speed", &m_smoothing, 0.05f, 1.0f, "%.2f"));
 		}
+
+		const char* hint() const override { return "steers the camera toward the living animal closest to your crosshair within the FOV and range"; }
 
 	private:
 		float m_fov = 10.0f;

@@ -9,6 +9,8 @@ namespace
 	public:
 		instant_survey() : command("World", "Instant Charcoal Survey") {}
 
+		const char* hint() const override { return "sets the charcoal survey wait to zero game minutes and real seconds"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_charcoal_item, [](void* charcoal)

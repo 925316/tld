@@ -8,6 +8,8 @@ namespace
 	public:
 		mute_voice() : command("Audio", "Mute Non-Critical Voice") {}
 
+		const char* hint() const override { return "blocks non-critical voice lines while enabled"; }
+
 		void on_tick() override
 		{
 			void* voice = comp(&gm_get_player_voice);
@@ -18,7 +20,9 @@ namespace
 	class voice_interval : public command
 	{
 	public:
-		voice_interval() : command("Audio", "Voice Line Interval") {}
+		voice_interval() : command("Audio", "Non-Critical Voice Interval") {}
+
+		const char* hint() const override { return "sets the interval between non-critical voice lines in seconds"; }
 
 		void on_tick() override
 		{

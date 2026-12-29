@@ -10,6 +10,8 @@ namespace
 	public:
 		instant_repair() : command("Equipment", "Instant Repair") {}
 
+		const char* hint() const override { return "sets the time needed to repair any gear to zero minutes"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_repairable, [](void* c)
@@ -23,6 +25,8 @@ namespace
 	{
 	public:
 		instant_sharpen() : command("Equipment", "Instant Sharpening") {}
+
+		const char* hint() const override { return "sets the time needed to sharpen tools to zero minutes"; }
 
 		void on_tick() override
 		{
@@ -38,7 +42,9 @@ namespace
 	class repair_amount : public command
 	{
 	public:
-		repair_amount() : command("Equipment", "Repair Condition Amount") {}
+		repair_amount() : command("Equipment", "Repair Condition Gain") {}
+
+		const char* hint() const override { return "sets how much condition each repair restores"; }
 
 		void on_tick() override
 		{
@@ -50,7 +56,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Amount", &m_amount, 0.0f, 100.0f, "%.0f"));
+			options.push_back(float_slider_option("Condition Gain", &m_amount, 0.0f, 100.0f, "%.0f"));
 		}
 
 	private:

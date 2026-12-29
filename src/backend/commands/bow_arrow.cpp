@@ -7,7 +7,7 @@ namespace
 	class bow_no_sway : public command
 	{
 	public:
-		bow_no_sway() : command("Weapons", "Bow No Sway") {}
+		bow_no_sway() : command("Weapons", "No Bow Sway") {}
 
 		void on_tick() override
 		{
@@ -19,6 +19,8 @@ namespace
 					write_float(a, 0x50, 0.0f); // m_SwayIncreasePerSecond
 				});
 		}
+
+		const char* hint() const override { return "zeroes every bow's sway on zero and max fatigue so bows stay steady"; }
 	};
 
 	class bow_damage : public command
@@ -38,6 +40,8 @@ namespace
 		{
 			options.push_back(float_slider_option("Multiplier", &m_multiplier, 1.0f, 50.0f, "%.1f"));
 		}
+
+		const char* hint() const override { return "sets the damage multiplier on every bow to the slider value"; }
 
 	private:
 		float m_multiplier = 10.0f;
@@ -61,6 +65,8 @@ namespace
 			options.push_back(float_slider_option("Damage", &m_damage, 1.0f, 1000.0f, "%.0f"));
 		}
 
+		const char* hint() const override { return "sets the damage of every arrow to the slider value"; }
+
 	private:
 		float m_damage = 100.0f;
 	};
@@ -83,6 +89,8 @@ namespace
 			options.push_back(float_slider_option("Velocity", &m_velocity, 10.0f, 500.0f, "%.0f"));
 		}
 
+		const char* hint() const override { return "sets the release velocity of every arrow to the slider value"; }
+
 	private:
 		float m_velocity = 100.0f;
 	};
@@ -99,6 +107,8 @@ namespace
 					write_float(reinterpret_cast<uintptr_t>(arrow), 0x84, 0.0f); // m_BowDegradeModifier
 				});
 		}
+
+		const char* hint() const override { return "zeroes each arrow's bow-degrade modifier so arrows never wear bows"; }
 	};
 
 	REGISTER_COMMAND(bow_no_sway)

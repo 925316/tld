@@ -9,6 +9,8 @@ namespace
 	public:
 		forage_no_hp_loss() : command("Crafting", "Forage No HP Loss") {}
 
+		const char* hint() const override { return "prevents HP loss from foraging while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_forage_item, [](void* forage)
@@ -22,6 +24,8 @@ namespace
 	{
 	public:
 		forage_rate() : command("Crafting", "Forage Rate") {}
+
+		const char* hint() const override { return "sets tinder and wood forage yield per hour with the slider"; }
 
 		void on_tick() override
 		{
@@ -38,7 +42,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Units/hour", &m_rate, 0.0f, 20.0f, "%.1f"));
+			options.push_back(float_slider_option("Units per Hour", &m_rate, 0.0f, 20.0f, "%.1f"));
 		}
 
 	private:
@@ -49,6 +53,8 @@ namespace
 	{
 	public:
 		instant_break_down() : command("Crafting", "Instant Break Down") {}
+
+		const char* hint() const override { return "makes breaking down tracked gear instantaneous while enabled"; }
 
 		void on_tick() override
 		{
@@ -63,6 +69,8 @@ namespace
 	{
 	public:
 		instant_mill() : command("Crafting", "Instant Mill Repair") {}
+
+		const char* hint() const override { return "sets milling machine repair and recovery times to zero while enabled"; }
 
 		void on_tick() override
 		{
@@ -79,6 +87,8 @@ namespace
 	{
 	public:
 		smash_no_loss() : command("Crafting", "Smash No Condition Loss") {}
+
+		const char* hint() const override { return "makes smashing instant with no smash condition loss while enabled"; }
 
 		void on_tick() override
 		{

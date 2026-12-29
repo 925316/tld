@@ -9,6 +9,8 @@ namespace
 	public:
 		shortwave_range() : command("World", "Shortwave Max Range") {}
 
+		const char* hint() const override { return "sets handheld shortwave intensity to 1 and both signal ranges to 99999"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_handheld_shortwave, [](void* shortwave)

@@ -9,6 +9,8 @@ namespace
 	public:
 		first_aid_boost() : command("Medical", "First Aid HP Boost") {}
 
+		const char* hint() const override { return "sets how much health every first aid item restores"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_first_aid_item, [&](void* aid)
@@ -31,6 +33,8 @@ namespace
 	public:
 		instant_first_aid() : command("Medical", "Instant First Aid") {}
 
+		const char* hint() const override { return "sets the use time of every first aid item to zero seconds"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_first_aid_item, [](void* aid)
@@ -43,7 +47,9 @@ namespace
 	class free_first_aid : public command
 	{
 	public:
-		free_first_aid() : command("Medical", "Free First Aid Use") {}
+		free_first_aid() : command("Medical", "Unlimited First Aid Uses") {}
+
+		const char* hint() const override { return "makes first aid items consume no units when used"; }
 
 		void on_tick() override
 		{
@@ -57,7 +63,9 @@ namespace
 	class purify_water : public command
 	{
 	public:
-		purify_water() : command("Medical", "Instant Purify Water") {}
+		purify_water() : command("Medical", "Instant Purify Water (5 L)") {}
+
+		const char* hint() const override { return "makes water purification instant and sets the purified amount to 5 liters"; }
 
 		void on_tick() override
 		{

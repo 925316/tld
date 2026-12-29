@@ -12,7 +12,9 @@ namespace
 	class invincible : public command
 	{
 	public:
-		invincible() : command("Player", "Invincible") {}
+		invincible() : command("Player", "Full Invincibility") {}
+
+		const char* hint() const override { return "sets invincible, never-die and condition-suspend flags, keeping HP at max every frame"; }
 
 		void on_tick() override
 		{
@@ -37,6 +39,8 @@ namespace
 	public:
 		no_fatigue() : command("Player", "No Fatigue") {}
 
+		const char* hint() const override { return "resets current fatigue to 0 every frame while enabled"; }
+
 		void on_tick() override
 		{
 			void* fatigue = get_fatigue(nullptr);
@@ -51,6 +55,8 @@ namespace
 	{
 	public:
 		no_freezing() : command("Player", "No Freezing") {}
+
+		const char* hint() const override { return "resets current freezing to 0 every frame while enabled"; }
 
 		void on_tick() override
 		{
@@ -67,6 +73,8 @@ namespace
 	public:
 		no_hunger() : command("Player", "No Hunger") {}
 
+		const char* hint() const override { return "keeps calories at max every frame while enabled"; }
+
 		void on_tick() override
 		{
 			void* hunger = get_hunger(nullptr);
@@ -82,6 +90,8 @@ namespace
 	{
 	public:
 		no_thirst() : command("Player", "No Thirst") {}
+
+		const char* hint() const override { return "resets current thirst to 0 every frame while enabled"; }
 
 		void on_tick() override
 		{

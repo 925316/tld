@@ -63,7 +63,7 @@ inline command_option text_input_option(const char* label, char* buffer, size_t 
 class command
 {
 public:
-	command(const char* category, const char* name, int toggle_key = 0);
+	command(const char* category, const char* name, int toggle_key = 0, const char* hint = nullptr);
 	virtual ~command() = default;
 
 	// Called once after the game function pointers are resolved.
@@ -81,8 +81,8 @@ public:
 	// the command's row (see gui/widgets.cpp). Non-const so a command can
 	// hand out pointers to its own members.
 	virtual void collect_options(std::vector<command_option>& options) {}
-	// One-line grey hint drawn next to the row.
-	virtual const char* hint() const { return nullptr; }
+	// One-line detail shown in the hover tooltip of the command row.
+	virtual const char* hint() const { return m_hint; }
 
 	void poll_toggle_key();
 
@@ -97,6 +97,7 @@ private:
 	const char* m_category;
 	const char* m_name;
 	int m_toggle_key;
+	const char* m_hint;
 	bool m_key_was_down = false;
 	bool m_enabled = false;
 };

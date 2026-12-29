@@ -35,6 +35,8 @@ namespace
 	public:
 		ice_never_freezes() : command("Fishing", "Ice Never Freezes") {}
 
+		const char* hint() const override { return "stops fishing holes from freezing over while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_ice_hole([](void* hole)
@@ -50,6 +52,8 @@ namespace
 	{
 	public:
 		instant_catch() : command("Fishing", "Instant Catch Fish") {}
+
+		const char* hint() const override { return "reduces the wait between catches at fishing holes to zero"; }
 
 		void on_tick() override
 		{
@@ -67,6 +71,8 @@ namespace
 	public:
 		no_line_snap() : command("Fishing", "No Line Snap") {}
 
+		const char* hint() const override { return "stops the fishing line from snapping while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_ice_hole([](void* hole)
@@ -80,6 +86,8 @@ namespace
 	{
 	public:
 		no_overfishing() : command("Fishing", "No Overfishing") {}
+
+		const char* hint() const override { return "raises each fishing hole's catch limit to 9999 fish"; }
 
 		void on_tick() override
 		{

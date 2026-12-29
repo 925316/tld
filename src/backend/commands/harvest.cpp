@@ -10,6 +10,8 @@ namespace
 	public:
 		harvest_always_ready() : command("World", "Harvestables Always Ready") {}
 
+		const char* hint() const override { return "resets every harvestable so it can be gathered again while enabled"; }
+
 		void on_tick() override
 		{
 			for_each_static_list("HarvestableManager", "m_Harvestables", [](void* harvestable)
@@ -26,6 +28,8 @@ namespace
 	{
 	public:
 		harvest_extra_units() : command("World", "Harvestable Extra Units") {}
+
+		const char* hint() const override { return "sets the primary and secondary yield of every harvestable with the slider"; }
 
 		void on_tick() override
 		{

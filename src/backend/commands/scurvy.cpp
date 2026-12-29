@@ -6,7 +6,9 @@ namespace
 	class no_scurvy_impact : public command
 	{
 	public:
-		no_scurvy_impact() : command("Medical", "No Scurvy Impact") {}
+		no_scurvy_impact() : command("Medical", "No Scurvy Effects") {}
+
+		const char* hint() const override { return "while enabled, blocks scurvy and resets its stamina-drain and fatigue multipliers to 1.0"; }
 
 		void on_tick() override
 		{
@@ -23,5 +25,5 @@ namespace
 	REGISTER_COMMAND(no_scurvy_impact)
 
 	REGISTER_COMMAND_AS(scurvy_risk_threshold, float_slider_command, "Medical", "Scurvy Risk Threshold",
-		&gm_get_scurvy, offsets::scurvy_risk_threshold, 1.0e9f, 0.0f, 1.0e9f, "%.0f")
+		&gm_get_scurvy, offsets::scurvy_risk_threshold, 1.0e9f, 0.0f, 1.0e9f, "%.0f", "sets the risk threshold at which scurvy triggers; the default 1000000000 prevents it")
 }

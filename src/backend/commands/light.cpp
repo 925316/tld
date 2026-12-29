@@ -8,6 +8,8 @@ namespace
 	public:
 		ambient_light() : command("Visual", "Fullbright") {}
 
+		const char* hint() const override { return "sets scene ambient light intensity while enabled"; }
+
 		void on_tick() override
 		{
 			if (render_settings_set_ambient_intensity) render_settings_set_ambient_intensity(m_intensity, nullptr);
@@ -15,7 +17,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Ambient", &m_intensity, 0.0f, 8.0f, "%.2f"));
+			options.push_back(float_slider_option("Ambient Intensity", &m_intensity, 0.0f, 8.0f, "%.2f"));
 		}
 
 	private:
@@ -27,6 +29,8 @@ namespace
 	public:
 		no_fog() : command("Visual", "No Fog") {}
 
+		const char* hint() const override { return "turns scene fog off while enabled"; }
+
 		void on_tick() override
 		{
 			if (render_settings_set_fog) render_settings_set_fog(false, nullptr);
@@ -37,6 +41,8 @@ namespace
 	{
 	public:
 		fog_density() : command("Visual", "Fog Density") {}
+
+		const char* hint() const override { return "sets scene fog density with the slider while enabled"; }
 
 		void on_tick() override
 		{
@@ -57,6 +63,8 @@ namespace
 	public:
 		fog_start() : command("Visual", "Fog Start Distance") {}
 
+		const char* hint() const override { return "sets the distance where fog begins while enabled"; }
+
 		void on_tick() override
 		{
 			if (render_settings_set_fog_start_distance) render_settings_set_fog_start_distance(m_distance, nullptr);
@@ -75,6 +83,8 @@ namespace
 	{
 	public:
 		fog_end() : command("Visual", "Fog End Distance") {}
+
+		const char* hint() const override { return "sets the distance where fog reaches full density while enabled"; }
 
 		void on_tick() override
 		{

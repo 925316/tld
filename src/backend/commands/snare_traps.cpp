@@ -9,6 +9,8 @@ namespace
 	public:
 		snare_chance() : command("Crafting", "Snare Always Catches") {}
 
+		const char* hint() const override { return "makes every snare catch on every roll, with no wait and no chance of breaking"; }
+
 		void on_tick() override
 		{
 			for_each_gear_subcomponent(offsets::gear_snare_item, [](void* snare)
@@ -25,6 +27,8 @@ namespace
 	{
 	public:
 		snare_never_breaks() : command("Crafting", "Snare Never Breaks") {}
+
+		const char* hint() const override { return "sets the chance of a snare breaking on a roll to zero"; }
 
 		void on_tick() override
 		{
