@@ -94,3 +94,7 @@ endif()
 # explorer instead of one flat list.
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 source_group(TREE "${PROJECT_SOURCE_DIR}/src" PREFIX "src" FILES ${SRC_MAIN})
+
+if (MSVC AND WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
+  add_subdirectory(loader)
+endif()
