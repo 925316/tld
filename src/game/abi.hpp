@@ -54,7 +54,7 @@ using panel_repair_get_chance_success = float (*)(void*, void*);
 using examine_roll_for_action_success = bool (*)(void*, float, void*);
 using ice_fishing_hole_on_active_fishing_complete = void (*)(void*, bool, bool, float, void*);
 
-// ---- field offsets (sdk/dump.cs, 2026-04 build) ----
+// ---- field offsets (sdk/dump.cs, The Long Dark 2.61, Metadata v31) ----
 
 namespace offsets
 {
@@ -62,7 +62,7 @@ namespace offsets
 	constexpr uintptr_t ai_current_hp = 0x328;
 	constexpr uintptr_t ai_max_hp = 0x32C;
 	constexpr uintptr_t ai_display_name = 0x2F8;
-	constexpr uintptr_t ai_mode = 0x470;
+	constexpr uintptr_t ai_mode = 0x478;
 	constexpr uintptr_t ai_sub_type = 0x31C;
 	constexpr uintptr_t ai_override_speed = 0xA4;
 	// vp_FPSCamera
@@ -124,7 +124,7 @@ namespace offsets
 	constexpr uintptr_t burns_active = 0x90;
 	constexpr uintptr_t burns_electric_active = 0x98;
 	// FoodPoisoning
-	constexpr uintptr_t food_poisoning_active = 0x70;
+	constexpr uintptr_t food_poisoning_active = 0x60;
 	// Dysentery
 	constexpr uintptr_t dysentery_active = 0x78;
 	// IntestinalParasites
@@ -195,8 +195,8 @@ namespace offsets
 	constexpr uintptr_t fire_wind_starting_impossible = 0x20;
 	constexpr uintptr_t fire_max_heat_increase = 0x44;
 	// Fire
-	constexpr uintptr_t fire_is_perpetual = 0x29;
-	constexpr uintptr_t fire_start_lit = 0x28;
+	constexpr uintptr_t fire_is_perpetual = 0x2A;
+	constexpr uintptr_t fire_start_lit = 0x29;
 	constexpr uintptr_t fire_elapsed_on_tod = 0xCC;
 	constexpr uintptr_t fire_max_on_tod = 0xD4;
 	// Inventory
@@ -206,9 +206,9 @@ namespace offsets
 	constexpr uintptr_t inv_items = 0x30;
 	constexpr uintptr_t inv_total_weight = 0xA8;
 	// GearItem
-	constexpr uintptr_t gear_current_hp = 0x340;
-	constexpr uintptr_t gear_halt_decay = 0x37A;
-	constexpr uintptr_t gear_decay_scalar = 0x38C;
+	constexpr uintptr_t gear_current_hp = 0x348;
+	constexpr uintptr_t gear_halt_decay = 0x382;
+	constexpr uintptr_t gear_decay_scalar = 0x394;
 	constexpr uintptr_t gear_in_player_inventory = 0x28;
 	// GearItem subcomponents
 	constexpr uintptr_t gear_body_harvest = 0x78;
@@ -353,10 +353,10 @@ namespace offsets
 	constexpr uintptr_t harvestable_num_secondary = 0x8C;
 	constexpr uintptr_t harvestable_refresh_min = 0x74;
 	constexpr uintptr_t harvestable_refresh_max = 0x78;
-	// Insomnia
+	// InsomniaManager
 	constexpr uintptr_t insomnia_resist_hours = 0x40;
 	constexpr uintptr_t insomnia_resist_multiplier = 0x44;
-	// Scurvy
+	// ScurvyManager
 	constexpr uintptr_t scurvy_risk_threshold = 0x30;
 	constexpr uintptr_t scurvy_cure_threshold = 0x34;
 	constexpr uintptr_t scurvy_stamina_drain_multiplier = 0x48;
@@ -435,15 +435,15 @@ namespace offsets
 	// Skill
 	constexpr uintptr_t skill_current_points = 0x60;
 	// SkillsManager skill instance fields
-	constexpr uintptr_t skills_mgr_firestarting = 0x70;
-	constexpr uintptr_t skills_mgr_carcass_harvesting = 0x78;
-	constexpr uintptr_t skills_mgr_cooking = 0x80;
-	constexpr uintptr_t skills_mgr_ice_fishing = 0x88;
-	constexpr uintptr_t skills_mgr_rifle = 0x90;
-	constexpr uintptr_t skills_mgr_archery = 0x98;
-	constexpr uintptr_t skills_mgr_clothing_repair = 0xA0;
-	constexpr uintptr_t skills_mgr_revolver = 0xA8;
-	constexpr uintptr_t skills_mgr_gunsmithing = 0xB0;
+	constexpr uintptr_t skills_mgr_firestarting = 0x78;
+	constexpr uintptr_t skills_mgr_carcass_harvesting = 0x80;
+	constexpr uintptr_t skills_mgr_cooking = 0x88;
+	constexpr uintptr_t skills_mgr_ice_fishing = 0x90;
+	constexpr uintptr_t skills_mgr_rifle = 0x98;
+	constexpr uintptr_t skills_mgr_archery = 0xA0;
+	constexpr uintptr_t skills_mgr_clothing_repair = 0xA8;
+	constexpr uintptr_t skills_mgr_revolver = 0xB0;
+	constexpr uintptr_t skills_mgr_gunsmithing = 0xB8;
 	// vp_FPSPlayer
 	constexpr uintptr_t fps_player_camera = 0x28;
 	constexpr uintptr_t fps_player_controller = 0x30;
@@ -455,7 +455,7 @@ namespace offsets
 	constexpr uintptr_t camera_zoomed_sensitivity = 0xC0;
 	constexpr uintptr_t camera_rendering_fov = 0xE8;
 	constexpr uintptr_t camera_unzoomed_fov = 0xEC;
-	constexpr uintptr_t camera_near_clip = 0x278;
+	constexpr uintptr_t camera_near_clip = 0x290;
 	constexpr uintptr_t camera_ambient_sway_angle = 0x98;
 	constexpr uintptr_t camera_ambient_sway_speed = 0x9C;
 	constexpr uintptr_t camera_disable_ambient_sway_static = 0x2;
@@ -481,155 +481,155 @@ namespace offsets
 extern uintptr_t g_game_assembly_base;
 extern bool g_game_ready;
 
-// RVAs relative to GameAssembly.dll base (sdk/dump.cs, 2026-04 build).
+// RVAs relative to GameAssembly.dll base (sdk/dump.cs, The Long Dark 2.61, Metadata v31).
 namespace rva
 {
 	// GameManager
-	constexpr uintptr_t get_vp_fps_camera = 0xC409E0;
-	constexpr uintptr_t get_main_camera = 0xC40800;
-	constexpr uintptr_t get_player_manager_component = 0xC42E00;
-	constexpr uintptr_t get_condition_component = 0xC41510;
-	constexpr uintptr_t get_fatigue_component = 0xC41A60;
-	constexpr uintptr_t get_freezing_component = 0xC41BE0;
-	constexpr uintptr_t get_hunger_component = 0xC41DC0;
-	constexpr uintptr_t get_thirst_component = 0xC43E50;
+	constexpr uintptr_t get_vp_fps_camera = 0xC6FAC0;
+	constexpr uintptr_t get_main_camera = 0xC6F8E0;
+	constexpr uintptr_t get_player_manager_component = 0xC71EE0;
+	constexpr uintptr_t get_condition_component = 0xC705F0;
+	constexpr uintptr_t get_fatigue_component = 0xC70B40;
+	constexpr uintptr_t get_freezing_component = 0xC70CC0;
+	constexpr uintptr_t get_hunger_component = 0xC70EA0;
+	constexpr uintptr_t get_thirst_component = 0xC72FA0;
 	// vp_FPSCamera
-	constexpr uintptr_t get_camera_component = 0x54A2C0;
-	constexpr uintptr_t set_angle = 0x551D40;
+	constexpr uintptr_t get_camera_component = 0x5644B0;
+	constexpr uintptr_t set_angle = 0x56BE80;
 	// UnityEngine
-	constexpr uintptr_t component_get_transform = 0x3ADEDB0;
-	constexpr uintptr_t transform_get_position = 0x3AFFE30;
-	constexpr uintptr_t transform_get_rotation = 0x3B00FB0;
-	constexpr uintptr_t component_get_game_object = 0x3ADEE70;
-	constexpr uintptr_t game_object_get_active_in_hierarchy = 0x3AE4F10;
-	constexpr uintptr_t game_object_get_transform = 0x3AE4A60;
-	constexpr uintptr_t camera_get_main = 0x3A45BB0;
-	constexpr uintptr_t camera_world_to_screen_point = 0x3A44650;
-	constexpr uintptr_t render_settings_set_fog = 0x3A72890;
-	constexpr uintptr_t render_settings_set_ambient_intensity = 0x3A72790;
-	constexpr uintptr_t render_settings_set_fog_density = 0x3A72BE0;
-	constexpr uintptr_t render_settings_set_fog_start_distance = 0x3A72930;
-	constexpr uintptr_t render_settings_set_fog_end_distance = 0x3A729E0;
+	constexpr uintptr_t component_get_transform = 0x3D25AF0;
+	constexpr uintptr_t transform_get_position = 0x3D46A00;
+	constexpr uintptr_t transform_get_rotation = 0x3D47B80;
+	constexpr uintptr_t component_get_game_object = 0x3D25BB0;
+	constexpr uintptr_t game_object_get_active_in_hierarchy = 0x3D2BB80;
+	constexpr uintptr_t game_object_get_transform = 0x3D2B6D0;
+	constexpr uintptr_t camera_get_main = 0x3C8CC80;
+	constexpr uintptr_t camera_world_to_screen_point = 0x3C8B720;
+	constexpr uintptr_t render_settings_set_fog = 0x3CB9890;
+	constexpr uintptr_t render_settings_set_ambient_intensity = 0x3CB9790;
+	constexpr uintptr_t render_settings_set_fog_density = 0x3CB9BE0;
+	constexpr uintptr_t render_settings_set_fog_start_distance = 0x3CB9930;
+	constexpr uintptr_t render_settings_set_fog_end_distance = 0x3CB99E0;
 	// game
-	constexpr uintptr_t gear_item_get_display_name = 0x8369A0;
-	constexpr uintptr_t base_ai_get_eye_pos = 0x59C3F0;
+	constexpr uintptr_t gear_item_get_display_name = 0x858660;
+	constexpr uintptr_t base_ai_get_eye_pos = 0x5B6B90;
 	// manager hooks (tracking.cpp)
-	constexpr uintptr_t base_ai_manager_add = 0xC04050;
-	constexpr uintptr_t base_ai_manager_remove = 0xC04470;
-	constexpr uintptr_t gear_manager_add = 0xC54500;
-	constexpr uintptr_t gear_manager_remove = 0xC556D0;
+	constexpr uintptr_t base_ai_manager_add = 0xC330F0;
+	constexpr uintptr_t base_ai_manager_remove = 0xC33510;
+	constexpr uintptr_t gear_manager_add = 0xC83FE0;
+	constexpr uintptr_t gear_manager_remove = 0xC851A0;
 	// roll hooks (features/always_succeed.cpp)
-	constexpr uintptr_t fire_manager_calculate_fire_start_success = 0xC24FC0;
-	constexpr uintptr_t panel_repair_get_chance_success = 0xB4A960;
-	constexpr uintptr_t examine_roll_for_action_success = 0xA99DB0;
-	constexpr uintptr_t ice_fishing_hole_on_active_fishing_complete = 0x909B60;
+	constexpr uintptr_t fire_manager_calculate_fire_start_success = 0xC53D50;
+	constexpr uintptr_t panel_repair_get_chance_success = 0xB752A0;
+	constexpr uintptr_t examine_roll_for_action_success = 0xABF2F0;
+	constexpr uintptr_t ice_fishing_hole_on_active_fishing_complete = 0x92DD80;
 
 	// ---- GameManager component getters ----
-	constexpr uintptr_t gm_get_vp_fps_player = 0xC40A40;
-	constexpr uintptr_t gm_get_uni_storm = 0xC41080;
-	constexpr uintptr_t gm_get_aurora_manager = 0xC410F0;
-	constexpr uintptr_t gm_get_achievement_manager = 0xC41150;
-	constexpr uintptr_t gm_get_burns = 0xC411B0;
-	constexpr uintptr_t gm_get_burns_electric = 0xC41210;
-	constexpr uintptr_t gm_get_blood_loss = 0xC41270;
-	constexpr uintptr_t gm_get_body_harvest_manager = 0xC412D0;
-	constexpr uintptr_t gm_get_breath = 0xC41330;
-	constexpr uintptr_t gm_get_broken_rib = 0xC413F0;
-	constexpr uintptr_t gm_get_cabin_fever = 0xC41450;
-	constexpr uintptr_t gm_get_cheat_death_affliction = 0xC414B0;
-	constexpr uintptr_t gm_get_dysentery = 0xC41820;
-	constexpr uintptr_t gm_get_emergency_stim = 0xC418E0;
-	constexpr uintptr_t gm_get_encumber = 0xC41940;
-	constexpr uintptr_t gm_get_energy_boost = 0xC419A0;
-	constexpr uintptr_t gm_get_experience_mode_manager = 0xC41A00;
-	constexpr uintptr_t gm_get_fire_manager = 0xC41AC0;
-	constexpr uintptr_t gm_get_food_poisoning = 0xC41B20;
-	constexpr uintptr_t gm_get_foot_step_sounds = 0xC41B80;
-	constexpr uintptr_t gm_get_frostbite = 0xC41C40;
-	constexpr uintptr_t gm_get_suffocating = 0xC41CA0;
-	constexpr uintptr_t gm_get_heat_source_manager = 0xC41D00;
-	constexpr uintptr_t gm_get_headache = 0xC41D60;
-	constexpr uintptr_t gm_get_hypothermia = 0xC41E20;
-	constexpr uintptr_t gm_get_infection = 0xC41E80;
-	constexpr uintptr_t gm_get_infection_risk = 0xC41EE0;
-	constexpr uintptr_t gm_get_intestinal_parasites = 0xC41F40;
-	constexpr uintptr_t gm_get_fall_damage = 0xC41FA0;
-	constexpr uintptr_t gm_get_fly_over = 0xC425A0;
-	constexpr uintptr_t gm_get_inventory = 0xC427E0;
-	constexpr uintptr_t gm_get_log = 0xC42840;
-	constexpr uintptr_t gm_get_player_climb_rope = 0xC42BC0;
-	constexpr uintptr_t gm_get_player_game_stats = 0xC42C20;
-	constexpr uintptr_t gm_get_player_knowledge = 0xC42D40;
-	constexpr uintptr_t gm_get_player_animation = 0xC42DA0;
-	constexpr uintptr_t gm_get_player_movement = 0xC42E60;
-	constexpr uintptr_t gm_get_player_skills = 0xC42EC0;
-	constexpr uintptr_t gm_get_player_struggle = 0xC42F20;
-	constexpr uintptr_t gm_get_player_stunned = 0xC42F80;
-	constexpr uintptr_t gm_get_player_swing = 0xC42FE0;
-	constexpr uintptr_t gm_get_player_voice = 0xC43040;
-	constexpr uintptr_t gm_get_rest = 0xC43220;
-	constexpr uintptr_t gm_get_skill_archery = 0xC433A0;
-	constexpr uintptr_t gm_get_skill_carcass_harvesting = 0xC43410;
-	constexpr uintptr_t gm_get_skill_clothing_repair = 0xC43480;
-	constexpr uintptr_t gm_get_skill_cooking = 0xC434F0;
-	constexpr uintptr_t gm_get_skill_fire_starting = 0xC43560;
-	constexpr uintptr_t gm_get_skill_ice_fishing = 0xC435D0;
-	constexpr uintptr_t gm_get_skill_rifle = 0xC43640;
-	constexpr uintptr_t gm_get_skill_revolver = 0xC436B0;
-	constexpr uintptr_t gm_get_skill_gunsmithing = 0xC43720;
-	constexpr uintptr_t gm_get_skills_manager = 0xC437F0;
-	constexpr uintptr_t gm_get_sprained_ankle = 0xC439D0;
-	constexpr uintptr_t gm_get_sprained_wrist = 0xC43A30;
-	constexpr uintptr_t gm_get_sprain_pain = 0xC43A90;
-	constexpr uintptr_t gm_get_sprains = 0xC43AF0;
-	constexpr uintptr_t gm_get_anxiety = 0xC43BB0;
-	constexpr uintptr_t gm_get_fear = 0xC43C10;
-	constexpr uintptr_t gm_get_toxic_fog = 0xC43C70;
-	constexpr uintptr_t gm_get_stats_manager = 0xC43D30;
-	constexpr uintptr_t gm_get_time_of_day = 0xC43F10;
-	constexpr uintptr_t gm_get_weather = 0xC440F0;
-	constexpr uintptr_t gm_get_weather_transition = 0xC44150;
-	constexpr uintptr_t gm_get_well_fed = 0xC441B0;
-	constexpr uintptr_t gm_get_willpower = 0xC44210;
-	constexpr uintptr_t gm_get_wind = 0xC44270;
-	constexpr uintptr_t gm_get_sprain_protection = 0xC44570;
-	constexpr uintptr_t gm_get_insomnia = 0xC44930;
-	constexpr uintptr_t gm_get_chemical_poisoning = 0xC44A50;
-	constexpr uintptr_t gm_get_scurvy = 0xC44AB0;
+	constexpr uintptr_t gm_get_vp_fps_player = 0xC6FB20;
+	constexpr uintptr_t gm_get_uni_storm = 0xC70160;
+	constexpr uintptr_t gm_get_aurora_manager = 0xC701D0;
+	constexpr uintptr_t gm_get_achievement_manager = 0xC70230;
+	constexpr uintptr_t gm_get_burns = 0xC70290;
+	constexpr uintptr_t gm_get_burns_electric = 0xC702F0;
+	constexpr uintptr_t gm_get_blood_loss = 0xC70350;
+	constexpr uintptr_t gm_get_body_harvest_manager = 0xC703B0;
+	constexpr uintptr_t gm_get_breath = 0xC70410;
+	constexpr uintptr_t gm_get_broken_rib = 0xC704D0;
+	constexpr uintptr_t gm_get_cabin_fever = 0xC70530;
+	constexpr uintptr_t gm_get_cheat_death_affliction = 0xC70590;
+	constexpr uintptr_t gm_get_dysentery = 0xC70900;
+	constexpr uintptr_t gm_get_emergency_stim = 0xC709C0;
+	constexpr uintptr_t gm_get_encumber = 0xC70A20;
+	constexpr uintptr_t gm_get_energy_boost = 0xC70A80;
+	constexpr uintptr_t gm_get_experience_mode_manager = 0xC70AE0;
+	constexpr uintptr_t gm_get_fire_manager = 0xC70BA0;
+	constexpr uintptr_t gm_get_food_poisoning = 0xC70C00;
+	constexpr uintptr_t gm_get_foot_step_sounds = 0xC70C60;
+	constexpr uintptr_t gm_get_frostbite = 0xC70D20;
+	constexpr uintptr_t gm_get_suffocating = 0xC70D80;
+	constexpr uintptr_t gm_get_heat_source_manager = 0xC70DE0;
+	constexpr uintptr_t gm_get_headache = 0xC70E40;
+	constexpr uintptr_t gm_get_hypothermia = 0xC70F00;
+	constexpr uintptr_t gm_get_infection = 0xC70F60;
+	constexpr uintptr_t gm_get_infection_risk = 0xC70FC0;
+	constexpr uintptr_t gm_get_intestinal_parasites = 0xC71020;
+	constexpr uintptr_t gm_get_fall_damage = 0xC71080;
+	constexpr uintptr_t gm_get_fly_over = 0xC71680;
+	constexpr uintptr_t gm_get_inventory = 0xC718C0;
+	constexpr uintptr_t gm_get_log = 0xC71920;
+	constexpr uintptr_t gm_get_player_climb_rope = 0xC71CA0;
+	constexpr uintptr_t gm_get_player_game_stats = 0xC71D00;
+	constexpr uintptr_t gm_get_player_knowledge = 0xC71E20;
+	constexpr uintptr_t gm_get_player_animation = 0xC71E80;
+	constexpr uintptr_t gm_get_player_movement = 0xC71F40;
+	constexpr uintptr_t gm_get_player_skills = 0xC71FA0;
+	constexpr uintptr_t gm_get_player_struggle = 0xC72000;
+	constexpr uintptr_t gm_get_player_stunned = 0xC72060;
+	constexpr uintptr_t gm_get_player_swing = 0xC720C0;
+	constexpr uintptr_t gm_get_player_voice = 0xC72120;
+	constexpr uintptr_t gm_get_rest = 0xC72300;
+	constexpr uintptr_t gm_get_skill_archery = 0xC72480;
+	constexpr uintptr_t gm_get_skill_carcass_harvesting = 0xC724F0;
+	constexpr uintptr_t gm_get_skill_clothing_repair = 0xC72560;
+	constexpr uintptr_t gm_get_skill_cooking = 0xC725D0;
+	constexpr uintptr_t gm_get_skill_fire_starting = 0xC72640;
+	constexpr uintptr_t gm_get_skill_ice_fishing = 0xC726B0;
+	constexpr uintptr_t gm_get_skill_rifle = 0xC72720;
+	constexpr uintptr_t gm_get_skill_revolver = 0xC72790;
+	constexpr uintptr_t gm_get_skill_gunsmithing = 0xC72800;
+	constexpr uintptr_t gm_get_skills_manager = 0xC72940;
+	constexpr uintptr_t gm_get_sprained_ankle = 0xC72B20;
+	constexpr uintptr_t gm_get_sprained_wrist = 0xC72B80;
+	constexpr uintptr_t gm_get_sprain_pain = 0xC72BE0;
+	constexpr uintptr_t gm_get_sprains = 0xC72C40;
+	constexpr uintptr_t gm_get_anxiety = 0xC72D00;
+	constexpr uintptr_t gm_get_fear = 0xC72D60;
+	constexpr uintptr_t gm_get_toxic_fog = 0xC72DC0;
+	constexpr uintptr_t gm_get_stats_manager = 0xC72E80;
+	constexpr uintptr_t gm_get_time_of_day = 0xC73060;
+	constexpr uintptr_t gm_get_weather = 0xC73240;
+	constexpr uintptr_t gm_get_weather_transition = 0xC732A0;
+	constexpr uintptr_t gm_get_well_fed = 0xC73300;
+	constexpr uintptr_t gm_get_willpower = 0xC73360;
+	constexpr uintptr_t gm_get_wind = 0xC733C0;
+	constexpr uintptr_t gm_get_sprain_protection = 0xC736C0;
+	constexpr uintptr_t gm_get_insomnia = 0xC73A80;
+	constexpr uintptr_t gm_get_chemical_poisoning = 0xC73BA0;
+	constexpr uintptr_t gm_get_scurvy = 0xC73C00;
 
 	// ---- game methods ----
-	constexpr uintptr_t player_manager_add_item_console = 0xCE0C50;
-	constexpr uintptr_t player_manager_teleport_player = 0xCBD540;
-	constexpr uintptr_t gear_item_set_normalized_hp = 0x8434F0;
-	constexpr uintptr_t gear_item_get_normalized_condition = 0x847BE0;
-	constexpr uintptr_t gear_item_set_halt_decay = 0x848B70;
-	constexpr uintptr_t gear_item_set_decay_scale = 0x84C550;
-	constexpr uintptr_t inventory_set_suppress_scent_indicator = 0xDB7E30;
-	constexpr uintptr_t skill_set_points = 0xE776A0;
-	constexpr uintptr_t console_manager_add_all_gear = 0xBADFF0;
-	constexpr uintptr_t console_manager_buffs_add_all = 0xBB19B0;
-	constexpr uintptr_t console_manager_force_gear_weight = 0xBBC420;
-	constexpr uintptr_t console_manager_reset_forced_gear_weight = 0xBBC650;
-	constexpr uintptr_t console_manager_spawn_bear = 0xBCC460;
-	constexpr uintptr_t console_manager_spawn_doe = 0xBCC6D0;
-	constexpr uintptr_t console_manager_spawn_moose = 0xBCC7A0;
-	constexpr uintptr_t console_manager_spawn_rabbit = 0xBCC870;
-	constexpr uintptr_t console_manager_spawn_stag = 0xBCC940;
-	constexpr uintptr_t console_manager_spawn_ptarmigan = 0xBCCA10;
-	constexpr uintptr_t console_manager_spawn_wolf = 0xBCCCB0;
-	constexpr uintptr_t console_manager_spawn_wolf_starving = 0xBCCD80;
-	constexpr uintptr_t console_manager_spawn_grey_wolf = 0xBCCE50;
-	constexpr uintptr_t console_manager_spawn_cougar = 0xBCCFF0;
-	constexpr uintptr_t console_manager_spawn_aurora_wolf = 0xBCC2C0;
-	constexpr uintptr_t console_manager_spawn_aurora_bear = 0xBCC390;
-	constexpr uintptr_t console_manager_use_best_gear_item = 0xBD0F60;
-	constexpr uintptr_t console_manager_drop_lit_item_in_hands = 0xBCFFA0;
-	constexpr uintptr_t game_manager_save_game = 0xC3C430;
-	constexpr uintptr_t game_manager_force_save_game = 0xC3C4A0;
-	constexpr uintptr_t weather_transition_activate_stage = 0x747FC0;
-	constexpr uintptr_t weather_transition_force_unmanaged_stage = 0x748A60;
-	constexpr uintptr_t blueprint_manager_get_instance = 0x11F9640;
-	constexpr uintptr_t blueprint_manager_unlock_silent = 0x11FAFE0;
+	constexpr uintptr_t player_manager_add_item_console = 0xD11900;
+	constexpr uintptr_t player_manager_teleport_player = 0xCEE050;
+	constexpr uintptr_t gear_item_set_normalized_hp = 0x8652D0;
+	constexpr uintptr_t gear_item_get_normalized_condition = 0x8699A0;
+	constexpr uintptr_t gear_item_set_halt_decay = 0x86A930;
+	constexpr uintptr_t gear_item_set_decay_scale = 0x86E310;
+	constexpr uintptr_t inventory_set_suppress_scent_indicator = 0xDE95A0;
+	constexpr uintptr_t skill_set_points = 0xEAAD90;
+	constexpr uintptr_t console_manager_add_all_gear = 0xBD4400;
+	constexpr uintptr_t console_manager_buffs_add_all = 0xBD7DC0;
+	constexpr uintptr_t console_manager_force_gear_weight = 0xBE2B10;
+	constexpr uintptr_t console_manager_reset_forced_gear_weight = 0xBE2D40;
+	constexpr uintptr_t console_manager_spawn_bear = 0xBF3080;
+	constexpr uintptr_t console_manager_spawn_doe = 0xBF32F0;
+	constexpr uintptr_t console_manager_spawn_moose = 0xBF33C0;
+	constexpr uintptr_t console_manager_spawn_rabbit = 0xBF3490;
+	constexpr uintptr_t console_manager_spawn_stag = 0xBF3560;
+	constexpr uintptr_t console_manager_spawn_ptarmigan = 0xBF3630;
+	constexpr uintptr_t console_manager_spawn_wolf = 0xBF38D0;
+	constexpr uintptr_t console_manager_spawn_wolf_starving = 0xBF39A0;
+	constexpr uintptr_t console_manager_spawn_grey_wolf = 0xBF3A70;
+	constexpr uintptr_t console_manager_spawn_cougar = 0xBF3C10;
+	constexpr uintptr_t console_manager_spawn_aurora_wolf = 0xBF2EE0;
+	constexpr uintptr_t console_manager_spawn_aurora_bear = 0xBF2FB0;
+	constexpr uintptr_t console_manager_use_best_gear_item = 0xBF7880;
+	constexpr uintptr_t console_manager_drop_lit_item_in_hands = 0xBF68C0;
+	constexpr uintptr_t game_manager_save_game = 0xC6B580;
+	constexpr uintptr_t game_manager_force_save_game = 0xC6B5F0;
+	constexpr uintptr_t weather_transition_activate_stage = 0x762140;
+	constexpr uintptr_t weather_transition_force_unmanaged_stage = 0x762BE0;
+	constexpr uintptr_t blueprint_manager_get_instance = 0x1256ED0;
+	constexpr uintptr_t blueprint_manager_unlock_silent = 0x1258830;
 }
 
 extern GameManager_GetVpFPSCamera get_vp_fps_camera;
