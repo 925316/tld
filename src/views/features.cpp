@@ -2,164 +2,95 @@
 #include "views/features.hpp"
 
 #include "backend/command.hpp"
-#include "gui/draw.hpp"
-#include "gui/theme.hpp"
 #include "gui/widgets.hpp"
 #include "services/translation.hpp"
 
 namespace
 {
-	char g_filter[128] = "";
-	int g_selected = 0;
-
-	constexpr float k_rail_width = 164.0f;
-	constexpr float k_rail_gap = 18.0f;
+	std::vector<command*> g_toggles;
+	std::vector<command*> g_actions;
+	char g_last_key[256] = "";
 
 	bool contains_ignore_case(const char* haystack, const char* needle)
 	{
 		if (haystack == nullptr || needle == nullptr) return false;
-
-		std::string hay(haystack);
-		std::string want(needle);
+		std::string hay(haystack), want(needle);
 		std::transform(hay.begin(), hay.end(), hay.begin(), ::tolower);
 		std::transform(want.begin(), want.end(), want.begin(), ::tolower);
 		return hay.find(want) != std::string::npos;
 	}
 
-	bool matches(const command* item)
+	void split_commands(const char* category, const char* filter)
 	{
-		if (g_filter[0] == '\0') return true;
-
-		return contains_ignore_case(item->name(), g_filter) || contains_ignore_case(item->category(), g_filter);
+		g_toggles.clear();
+		g_actions.clear();
+		for (command* item : registry::commands())
+		{
+			if (category != nullptr && std::strcmp(item->category(), category) != 0) continue;
+			if (filter != nullptr && filter[0] != '\0' &&
+				!contains_ignore_case(item->name(), filter) && !contains_ignore_case(item->category(), filter))
+				continue;
+			if (item->is_action()) g_actions.push_back(item);
+			else g_toggles.push_back(item);
+		}
 	}
 
-	// Distinct categories in registration order. Built once: the registry does
-	// not change after start up.
-	const std::vector<const char*>& categories()
+	void reset_scroll_for(const char* group, const char* tab, const char* search)
 	{
-		static const std::vector<const char*> list = []()
-		{
-			std::vector<const char*> out;
-
-			for (const command* item : registry::commands())
-			{
-				bool known = false;
-				for (const char* category : out)
-				{
-					if (std::strcmp(category, item->category()) == 0)
-					{
-						known = true;
-						break;
-					}
-				}
-
-				if (!known) out.push_back(item->category());
-			}
-
-			return out;
-		}();
-
-		return list;
+		char key[256];
+		snprintf(key, sizeof(key), "%s|%s|%s", group, tab, search);
+		if (std::strcmp(g_last_key, key) == 0) return;
+		snprintf(g_last_key, sizeof(g_last_key), "%s", key);
+		ImGui::SetScrollY(0.0f);
 	}
 
-	void draw_rail(float height)
+	void draw_section(const char* heading, const std::vector<command*>& items, bool tag_category)
 	{
-		ImGui::BeginChild("##rail", ImVec2(k_rail_width, height), ImGuiChildFlags_None);
-
-		const std::vector<const char*>& list = categories();
-		for (int i = 0; i < static_cast<int>(list.size()); ++i)
-		{
-			const bool selected = (g_selected == i);
-
-			ImGui::PushID(i);
-			if (ImGui::Selectable(services::translation::tr(list[i]), selected, 0, ImVec2(0.0f, 24.0f)))
-			{
-				g_selected = i;
-			}
-			ImGui::PopID();
-
-			if (selected)
-			{
-				const ImVec2 min = ImGui::GetItemRectMin();
-				const ImVec2 max = ImGui::GetItemRectMax();
-				ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(min.x, min.y + 4.0f),
-					ImVec2(min.x + 2.0f, max.y - 4.0f), theme::accent(), 1.0f);
-			}
-		}
-
-		ImGui::EndChild();
+		widgets::section(heading);
+		widgets::command_flow(items, tag_category);
 	}
 
-	void draw_list(float height)
+	void draw_results(const char* group, const char* tab, const char* filter, bool tag_category)
 	{
-		ImGui::BeginChild("##list", ImVec2(0.0f, height), ImGuiChildFlags_None);
+		reset_scroll_for(group, tab, filter);
 
-		if (g_filter[0] != '\0')
+		if (g_toggles.empty() && g_actions.empty())
 		{
-			int count = 0;
-			for (command* item : registry::commands())
-			{
-				if (!matches(item)) continue;
-
-				widgets::command_row(item);
-				++count;
-			}
-
-			if (count == 0)
-			{
-				ImGui::TextDisabled("%s", services::translation::tr("No feature matches."));
-			}
-		}
-		else
-		{
-			const std::vector<const char*>& list = categories();
-			if (g_selected >= static_cast<int>(list.size()))
-			{
-				g_selected = 0;
-			}
-
-			if (!list.empty())
-			{
-				const char* category = list[g_selected];
-				for (command* item : registry::commands())
-				{
-					if (std::strcmp(item->category(), category) != 0) continue;
-
-					widgets::command_row(item);
-				}
-			}
+			widgets::hint(services::translation::tr("No feature matches."));
+			return;
 		}
 
-		ImGui::EndChild();
+		if (!g_toggles.empty())
+		{
+			draw_section(services::translation::tr("TOGGLES"), g_toggles, tag_category);
+		}
+
+		if (!g_actions.empty())
+		{
+			if (!g_toggles.empty()) ImGui::Dummy(ImVec2(0.0f, 4.0f));
+			draw_section(services::translation::tr("ACTIONS"), g_actions, tag_category);
+		}
 	}
 }
 
 namespace views::features
 {
-	void draw()
+	void reset()
 	{
-		ImGui::SetNextItemWidth(-1.0f);
-		ImGui::InputTextWithHint("##search", services::translation::tr("Search features..."),
-			g_filter, sizeof(g_filter));
+		g_toggles.clear();
+		g_actions.clear();
+		g_last_key[0] = '\0';
+	}
 
-		ImGui::Dummy(ImVec2(0.0f, 2.0f));
+	void draw_page(const char* category)
+	{
+		split_commands(category, nullptr);
+		draw_results("page", category, "", false);
+	}
 
-		const float height = ImGui::GetContentRegionAvail().y;
-		const ImVec2 start = ImGui::GetCursorScreenPos();
-
-		if (g_filter[0] == '\0')
-		{
-			draw_rail(height);
-			ImGui::SameLine(0.0f, k_rail_gap);
-		}
-
-		draw_list(height);
-
-		if (g_filter[0] == '\0')
-		{
-			const float divider_x = start.x + k_rail_width + k_rail_gap * 0.5f;
-			draw::fade_vline(ImGui::GetWindowDrawList(), divider_x, start.y + 2.0f,
-				start.y + height - 2.0f, theme::line(), 1.0f, 16);
-		}
+	void draw_search(const char* filter)
+	{
+		split_commands(nullptr, filter);
+		draw_results("search", "", filter, true);
 	}
 }

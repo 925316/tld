@@ -22,10 +22,12 @@ struct world_marker
 	std::string m_text;
 };
 
+// Windows the backend wants the view to draw on top of the game. They are
+// readouts: the command that publishes one is its only switch, so the view
+// passes no close button to imgui.
 struct overlay_window
 {
 	const char* m_title = nullptr;
-	bool* m_open = nullptr;
 	float m_x = 0.0f;
 	float m_y = 0.0f;
 	float m_width = 0.0f;

@@ -1,21 +1,32 @@
 #pragma once
 
 #include <cstddef>
+#include <vector>
 
 class command;
 
 namespace widgets
 {
+	void reset();
+
 	// Small uppercase heading followed by a hairline that fades to the right.
 	void section(const char* label);
 
-	bool checkbox(const char* label, bool* value);
-	bool slider_float(const char* label, float* value, float min_value, float max_value, const char* format);
-	bool slider_int(const char* label, int* value, int min_value, int max_value);
-	bool text_input(const char* label, char* buffer, size_t size);
-	bool button(const char* text, bool primary);
+	void hint(const char* text);
 
-	// One command: its toggle (or action button), the key chip on the right and
-	// the option widgets the command publishes underneath.
-	void command_row(command* target);
+	void key_value(const char* label, const char* value, float row_width = 0.0f);
+
+	// max_width limits the hit area and the label clip to the space that is
+	// actually free on the row; 0 means "to the end of the content region".
+	bool checkbox(const char* label, bool* value, float max_width = 0.0f);
+	bool slider_float(const char* label, float* value, float min_value, float max_value,
+		const char* format, float label_width, float widget_width = 0.0f);
+	bool slider_int(const char* label, int* value, int min_value, int max_value, float label_width,
+		float widget_width = 0.0f);
+	bool text_input(const char* label, char* buffer, size_t size, float label_width,
+		float widget_width = 0.0f);
+
+	bool button(const char* text, bool primary, float width = 0.0f);
+
+	void command_flow(const std::vector<command*>& items, bool tag_category = false);
 }

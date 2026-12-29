@@ -2,6 +2,10 @@
 
 namespace views::features
 {
-	// The whole command surface: search box, category rail, command list.
-	void draw();
+	void reset();
+
+	void draw_page(const char* category);
+
+	// A name can appear under more than one category, so search rows carry it.
+	void draw_search(const char* filter);
 }

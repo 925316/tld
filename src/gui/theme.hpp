@@ -31,4 +31,5 @@ namespace theme
 	// Pushes the palette into ImGuiStyle. Called once at start up and again
 	// whenever the accent changes.
 	void apply();
+	void reset();
 }

@@ -9,25 +9,21 @@
 #include <vector>
 
 #include "backend/command.hpp"
+#include "gui/fonts.hpp"
+#include "gui/widgets.hpp"
 #include "services/translation.hpp"
 
 namespace
 {
 	bool g_requested_index = false;
 
-	// The keys are the english labels themselves, collected from the live
-	// registry, so the list cannot go stale the way a hand maintained one does.
-	// Paste it into Languages/<code>.json and translate the values.
 	std::string build_template()
 	{
-		std::set<std::string> keys = {
-			"Animals: %zu  Items: %zu",
-			"Copy key template",
-			"Copy the list of translatable keys to the clipboard",
-			"English (default)",
-			"Language",
-			"Refresh",
-		};
+		std::set<std::string> keys;
+		for (const std::string& key : services::translation::all_keys())
+		{
+			keys.insert(key);
+		}
 
 		for (command* cmd : registry::commands())
 		{
@@ -57,50 +53,84 @@ namespace
 	}
 }
 
-void views::language::draw()
+namespace views::language
 {
-	if (!ImGui::TreeNodeEx(services::translation::tr("Language"), ImGuiTreeNodeFlags_DefaultOpen))
-		return;
-
-	// The list lives in the repository, so it is fetched once on first use and
-	// refreshed on demand - never at startup.
-	if (!g_requested_index)
+	void reset()
 	{
-		g_requested_index = true;
-		services::translation::request_index();
+		g_requested_index = false;
 	}
 
-	ImGui::TextDisabled("%s", services::translation::status_text());
-
-	if (ImGui::Button(services::translation::tr("English (default)")))
+	void draw()
 	{
-		services::translation::reset_to_english();
-	}
-	ImGui::SameLine();
-	if (ImGui::Button(services::translation::tr("Refresh")))
-	{
-		services::translation::request_index();
-	}
-
-	for (const std::pair<std::string, std::string>& language : services::translation::languages())
-	{
-		ImGui::SameLine();
-		if (ImGui::Button(language.second.c_str()))
+		if (!g_requested_index)
 		{
-			services::translation::request_language(language.first);
+			g_requested_index = true;
+			services::translation::request_index();
+		}
+
+		const std::string status = services::translation::status_text();
+		widgets::hint(status.c_str());
+
+		if (widgets::button(services::translation::tr("English (default)"), false))
+		{
+			services::translation::reset_to_english();
+		}
+
+		ImGui::SameLine(0.0f, 6.0f);
+		if (widgets::button(services::translation::tr("Refresh"), false))
+		{
+			services::translation::request_index();
+		}
+
+		std::string current = services::translation::current_language();
+		if (current.empty())
+		{
+			current = "en";
+		}
+
+		widgets::key_value(services::translation::tr("CURRENT"), current.c_str());
+
+		const std::vector<std::pair<std::string, std::string>>& languages = services::translation::languages();
+
+		if (!languages.empty())
+		{
+			const float row_x = ImGui::GetCursorPosX();
+			const float row_width = ImGui::GetContentRegionAvail().x;
+			float pen = 0.0f;
+
+			for (const std::pair<std::string, std::string>& language : languages)
+			{
+				fonts::push(fonts::k_label);
+				const float width = ImGui::CalcTextSize(language.second.c_str()).x + 24.0f;
+				fonts::pop();
+
+				if (pen > 0.0f && pen + width > row_width)
+				{
+					pen = 0.0f;
+				}
+
+				if (pen > 0.0f)
+				{
+					ImGui::SameLine(row_x + pen);
+				}
+
+				if (widgets::button(language.second.c_str(), language.first == current, width))
+				{
+					services::translation::request_language(language.first);
+				}
+
+				pen += width + 6.0f;
+			}
+		}
+
+		if (widgets::button(services::translation::tr("Copy key template"), false))
+		{
+			ImGui::SetClipboardText(build_template().c_str());
+		}
+
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip("%s", services::translation::tr("Copy the list of translatable keys to the clipboard"));
 		}
 	}
-
-	ImGui::TextDisabled("%s", services::translation::current_language()[0] ? services::translation::current_language() : "en");
-
-	if (ImGui::Button(services::translation::tr("Copy key template")))
-	{
-		ImGui::SetClipboardText(build_template().c_str());
-	}
-	if (ImGui::IsItemHovered())
-	{
-		ImGui::SetTooltip("%s", services::translation::tr("Copy the list of translatable keys to the clipboard"));
-	}
-
-	ImGui::TreePop();
 }

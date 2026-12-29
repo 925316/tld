@@ -20,13 +20,22 @@ namespace services::translation
 	const char* tr(const char* english);
 
 	void request_index();
+
+	// Built-in languages load from the embedded table synchronously; every other
+	// code is fetched.
 	void request_language(const std::string& code);
 	void reset_to_english();
 
 	LoadStatus status();
-	const char* status_text();
+	std::string status_text();
 
-	// Language code -> display name; empty until the index has been fetched.
+	// Language code -> display name; built-ins are present from startup and remote
+	// entries are merged in once the index has been fetched.
 	std::vector<std::pair<std::string, std::string>> languages();
-	const char* current_language();
+	std::string current_language();
+
+	// Keys of the embedded tables, used to build the translation template.
+	std::vector<std::string> all_keys();
+
+	void shutdown();
 }

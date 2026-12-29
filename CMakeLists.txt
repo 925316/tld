@@ -30,6 +30,7 @@ include(cmake/git.cmake)
 include(cmake/imgui.cmake)
 include(cmake/minhook.cmake)
 include(cmake/json.cmake)
+include(cmake/translations.cmake)
 
 # CONFIGURE_DEPENDS re-runs the glob at build time, so a new source file is
 # picked up without touching this file.
@@ -59,7 +60,7 @@ foreach (source ${SRC_MAIN})
   endif()
 endforeach()
 
-add_library(tld MODULE ${SRC_MAIN})
+add_library(tld MODULE ${SRC_MAIN} ${TLD_BUILTIN_TRANSLATIONS_SOURCE})
 
 if (TLD_UNITY_BUILD)
   set_target_properties(tld PROPERTIES UNITY_BUILD ON)

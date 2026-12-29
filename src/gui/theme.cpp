@@ -56,27 +56,27 @@ namespace theme
 
 	ImU32 text()
 	{
-		return IM_COL32(201, 209, 224, 255);
+		return IM_COL32(219, 225, 237, 255);
 	}
 
 	ImU32 dim()
 	{
-		return IM_COL32(109, 118, 136, 255);
+		return IM_COL32(136, 146, 167, 255);
 	}
 
 	ImU32 line()
 	{
-		return IM_COL32(255, 255, 255, 18);
+		return IM_COL32(255, 255, 255, 22);
 	}
 
 	ImU32 bg_top()
 	{
-		return IM_COL32(16, 19, 26, 255);
+		return IM_COL32(19, 22, 31, 255);
 	}
 
 	ImU32 bg_bottom()
 	{
-		return IM_COL32(10, 12, 17, 255);
+		return IM_COL32(11, 13, 19, 255);
 	}
 
 	ImVec4 vec4(ImU32 color)
@@ -88,26 +88,26 @@ namespace theme
 	{
 		ImGuiStyle& style = ImGui::GetStyle();
 
-		style.WindowRounding = 10.0f;
-		style.ChildRounding = 6.0f;
-		style.FrameRounding = 4.0f;
-		style.PopupRounding = 5.0f;
-		style.GrabRounding = 3.0f;
-		style.ScrollbarRounding = 3.0f;
+		style.WindowRounding = 14.0f;
+		style.ChildRounding = 10.0f;
+		style.FrameRounding = 8.0f;
+		style.PopupRounding = 10.0f;
+		style.GrabRounding = 5.0f;
+		style.ScrollbarRounding = 5.0f;
 
 		style.WindowBorderSize = 0.0f;
 		style.ChildBorderSize = 0.0f;
 		style.FrameBorderSize = 0.0f;
 		style.PopupBorderSize = 1.0f;
 
-		style.WindowPadding = ImVec2(18.0f, 14.0f);
-		style.FramePadding = ImVec2(9.0f, 4.0f);
-		style.CellPadding = ImVec2(4.0f, 2.0f);
-		style.ItemSpacing = ImVec2(8.0f, 7.0f);
-		style.ItemInnerSpacing = ImVec2(7.0f, 5.0f);
-		style.IndentSpacing = 14.0f;
+		style.WindowPadding = ImVec2(28.0f, 18.0f);
+		style.FramePadding = ImVec2(12.0f, 8.0f);
+		style.CellPadding = ImVec2(5.0f, 3.0f);
+		style.ItemSpacing = ImVec2(12.0f, 10.0f);
+		style.ItemInnerSpacing = ImVec2(8.0f, 6.0f);
+		style.IndentSpacing = 18.0f;
 		style.ScrollbarSize = 8.0f;
-		style.GrabMinSize = 10.0f;
+		style.GrabMinSize = 14.0f;
 
 		ImVec4* colors = style.Colors;
 
@@ -147,13 +147,18 @@ namespace theme
 		colors[ImGuiCol_SeparatorHovered] = vec4(accent(0.40f));
 		colors[ImGuiCol_SeparatorActive] = vec4(accent());
 
-		colors[ImGuiCol_ScrollbarBg] = ImVec4(0.0f, 0.0f, 0.0f, 0.20f);
-		colors[ImGuiCol_ScrollbarGrab] = ImVec4(1.0f, 1.0f, 1.0f, 0.10f);
-		colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(1.0f, 1.0f, 1.0f, 0.18f);
-		colors[ImGuiCol_ScrollbarGrabActive] = vec4(accent(0.45f));
+		colors[ImGuiCol_ScrollbarBg] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
+		colors[ImGuiCol_ScrollbarGrab] = ImVec4(1.0f, 1.0f, 1.0f, 0.14f);
+		colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(1.0f, 1.0f, 1.0f, 0.24f);
+		colors[ImGuiCol_ScrollbarGrabActive] = vec4(accent(0.50f));
 
 		colors[ImGuiCol_ResizeGrip] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
 		colors[ImGuiCol_ResizeGripHovered] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
 		colors[ImGuiCol_ResizeGripActive] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
+	}
+
+	void reset()
+	{
+		g_active = 0;
 	}
 }
