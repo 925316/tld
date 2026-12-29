@@ -27,6 +27,7 @@ namespace
 	void* g_original_resize_buffers = nullptr;
 	gui g_overlay;
 	std::atomic<bool> g_shutdown_requested{ false };
+	std::atomic<HANDLE> g_startup_thread{ nullptr };
 
 	HWND create_probe_window(bool& class_registered)
 	{
@@ -152,6 +153,42 @@ namespace
 		return 0;
 	}
 
+	void shutdown_overlay()
+	{
+		g_shutdown_requested.store(true, std::memory_order_release);
+
+		const HANDLE thread = g_startup_thread.exchange(nullptr, std::memory_order_acq_rel);
+		if (thread)
+		{
+			WaitForSingleObject(thread, INFINITE);
+			CloseHandle(thread);
+		}
+
+		shutdown_hooks();
+		services::shutdown();
+
+		g_overlay.shutdown();
+		renderer::shutdown();
+		g_gui = nullptr;
+		g_overlay.reset();
+
+		registry::shutdown();
+		tracking::shutdown();
+		clear_class_cache();
+		il2cpp::shutdown();
+		reset_game_functions();
+		g_camera = camera_state{};
+		clear_scene();
+
+		theme::reset();
+		widgets::reset();
+		shell::reset();
+		views::features::reset();
+		views::language::reset();
+
+		g_original_present = nullptr;
+		g_original_resize_buffers = nullptr;
+	}
 }
 
 BOOL APIENTRY DllMain(HMODULE hmodule, DWORD reason, LPVOID)
@@ -159,7 +196,19 @@ BOOL APIENTRY DllMain(HMODULE hmodule, DWORD reason, LPVOID)
 	if (reason == DLL_PROCESS_ATTACH)
 	{
 		DisableThreadLibraryCalls(hmodule);
-		CreateThread(nullptr, 0, start, hmodule, 0, nullptr);
+		g_shutdown_requested.store(false, std::memory_order_release);
+		g_overlay.reset();
+
+		const HANDLE thread = CreateThread(nullptr, 0, start, hmodule, 0, nullptr);
+		if (thread)
+		{
+			const HANDLE previous = g_startup_thread.exchange(thread, std::memory_order_acq_rel);
+			if (previous) CloseHandle(previous);
+		}
+	}
+	else if (reason == DLL_PROCESS_DETACH)
+	{
+		shutdown_overlay();
 	}
 	return TRUE;
 }

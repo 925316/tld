@@ -17,24 +17,28 @@ namespace
 	// build: first arg is the tracked object itself (no this pointer).
 	void hk_ai_add(void* bai, void* method)
 	{
+		hook_scope scope;
 		o_ai_add(bai, method);
 		g_ai_list.add(bai);
 	}
 
 	void hk_ai_remove(void* bai, void* method)
 	{
+		hook_scope scope;
 		g_ai_list.remove(bai);
 		o_ai_remove(bai, method);
 	}
 
 	void hk_gear_add(void* gi, void* method)
 	{
+		hook_scope scope;
 		o_gear_add(gi, method);
 		g_gear_list.add(gi);
 	}
 
 	void hk_gear_remove(void* gi, void* method)
 	{
+		hook_scope scope;
 		g_gear_list.remove(gi);
 		o_gear_remove(gi, method);
 	}
@@ -51,5 +55,15 @@ namespace tracking
 		install_hook(rva::base_ai_manager_remove, hk_ai_remove, reinterpret_cast<void**>(&o_ai_remove), "BaseAiManager.Remove");
 		install_hook(rva::gear_manager_add, hk_gear_add, reinterpret_cast<void**>(&o_gear_add), "GearManager.Add");
 		install_hook(rva::gear_manager_remove, hk_gear_remove, reinterpret_cast<void**>(&o_gear_remove), "GearManager.Remove");
+	}
+
+	void shutdown()
+	{
+		g_ai_list.clear();
+		g_gear_list.clear();
+		o_ai_add = nullptr;
+		o_ai_remove = nullptr;
+		o_gear_add = nullptr;
+		o_gear_remove = nullptr;
 	}
 }

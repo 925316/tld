@@ -73,6 +73,7 @@ public:
 	// Edge callbacks for toggle transitions.
 	virtual void on_enable() {}
 	virtual void on_disable() {}
+	virtual void on_shutdown() {}
 	// Commands that render a button and run once when pressed.
 	virtual bool is_action() const { return false; }
 	virtual void on_action() {}
@@ -92,6 +93,7 @@ public:
 	void set_toggle_key(int key) { m_toggle_key = key; }
 
 	bool& is_enabled() { return m_enabled; }
+	void reset();
 
 private:
 	const char* m_category;
@@ -121,5 +123,6 @@ namespace registry
 {
 	void startup(uintptr_t game_assembly_base);
 	void tick();
+	void shutdown();
 	const std::vector<command*>& commands();
 }

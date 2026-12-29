@@ -306,6 +306,139 @@ bool resolve_game_functions()
 	return g_game_ready;
 }
 
+void reset_game_functions()
+{
+	g_game_assembly_base = 0;
+	g_game_ready = false;
+
+	get_vp_fps_camera = nullptr;
+	get_camera_component = nullptr;
+	get_transform = nullptr;
+	get_position = nullptr;
+	get_rotation = nullptr;
+	get_game_object = nullptr;
+	is_active = nullptr;
+	get_game_object_transform = nullptr;
+	get_main_camera = nullptr;
+	world_to_screen = nullptr;
+	GearItem_GetName = nullptr;
+	get_player_manager = nullptr;
+	get_condition = nullptr;
+	get_fatigue = nullptr;
+	get_freezing = nullptr;
+	get_hunger = nullptr;
+	get_thirst = nullptr;
+	set_camera_angle = nullptr;
+	get_ai_eye_pos = nullptr;
+
+	gm_get_vp_fps_player = nullptr;
+	gm_get_uni_storm = nullptr;
+	gm_get_aurora_manager = nullptr;
+	gm_get_burns = nullptr;
+	gm_get_burns_electric = nullptr;
+	gm_get_blood_loss = nullptr;
+	gm_get_body_harvest_manager = nullptr;
+	gm_get_breath = nullptr;
+	gm_get_broken_rib = nullptr;
+	gm_get_cabin_fever = nullptr;
+	gm_get_dysentery = nullptr;
+	gm_get_emergency_stim = nullptr;
+	gm_get_encumber = nullptr;
+	gm_get_energy_boost = nullptr;
+	gm_get_experience_mode_manager = nullptr;
+	gm_get_fire_manager = nullptr;
+	gm_get_food_poisoning = nullptr;
+	gm_get_frostbite = nullptr;
+	gm_get_suffocating = nullptr;
+	gm_get_heat_source_manager = nullptr;
+	gm_get_headache = nullptr;
+	gm_get_hypothermia = nullptr;
+	gm_get_infection = nullptr;
+	gm_get_infection_risk = nullptr;
+	gm_get_intestinal_parasites = nullptr;
+	gm_get_fall_damage = nullptr;
+	gm_get_inventory = nullptr;
+	gm_get_log = nullptr;
+	gm_get_player_climb_rope = nullptr;
+	gm_get_player_game_stats = nullptr;
+	gm_get_player_knowledge = nullptr;
+	gm_get_player_movement = nullptr;
+	gm_get_player_skills = nullptr;
+	gm_get_player_struggle = nullptr;
+	gm_get_player_stunned = nullptr;
+	gm_get_player_swing = nullptr;
+	gm_get_player_voice = nullptr;
+	gm_get_rest = nullptr;
+	gm_get_skill_archery = nullptr;
+	gm_get_skill_carcass_harvesting = nullptr;
+	gm_get_skill_clothing_repair = nullptr;
+	gm_get_skill_cooking = nullptr;
+	gm_get_skill_fire_starting = nullptr;
+	gm_get_skill_ice_fishing = nullptr;
+	gm_get_skill_rifle = nullptr;
+	gm_get_skill_revolver = nullptr;
+	gm_get_skill_gunsmithing = nullptr;
+	gm_get_skills_manager = nullptr;
+	gm_get_sprained_ankle = nullptr;
+	gm_get_sprained_wrist = nullptr;
+	gm_get_sprain_pain = nullptr;
+	gm_get_sprains = nullptr;
+	gm_get_anxiety = nullptr;
+	gm_get_fear = nullptr;
+	gm_get_toxic_fog = nullptr;
+	gm_get_stats_manager = nullptr;
+	gm_get_time_of_day = nullptr;
+	gm_get_weather = nullptr;
+	gm_get_weather_transition = nullptr;
+	gm_get_well_fed = nullptr;
+	gm_get_willpower = nullptr;
+	gm_get_wind = nullptr;
+	gm_get_sprain_protection = nullptr;
+	gm_get_insomnia = nullptr;
+	gm_get_chemical_poisoning = nullptr;
+	gm_get_scurvy = nullptr;
+
+	player_manager_add_item_console = nullptr;
+	player_manager_teleport_player = nullptr;
+	gear_item_set_normalized_hp = nullptr;
+	gear_item_get_normalized_condition = nullptr;
+	gear_item_set_halt_decay = nullptr;
+	gear_item_set_decay_scale = nullptr;
+	Inventory_SetSuppressScent = nullptr;
+	skill_set_points = nullptr;
+	Console_AddAllGear = nullptr;
+	Console_BuffsAddAll = nullptr;
+	Console_ForceGearWeight = nullptr;
+	Console_ResetForcedGearWeight = nullptr;
+	Console_SpawnBear = nullptr;
+	Console_SpawnDoe = nullptr;
+	Console_SpawnMoose = nullptr;
+	Console_SpawnRabbit = nullptr;
+	Console_SpawnStag = nullptr;
+	Console_SpawnPtarmigan = nullptr;
+	Console_SpawnWolf = nullptr;
+	Console_SpawnWolfStarving = nullptr;
+	Console_SpawnGreyWolf = nullptr;
+	Console_SpawnCougar = nullptr;
+	Console_SpawnAuroraWolf = nullptr;
+	Console_SpawnAuroraBear = nullptr;
+	Console_UseBestGearItem = nullptr;
+	Console_DropLitItemInHands = nullptr;
+	game_manager_save_game = nullptr;
+	game_manager_force_save_game = nullptr;
+
+	WeatherTransition_SetStage = nullptr;
+	WeatherTransition_ForceStage = nullptr;
+	blueprint_manager_get_instance = nullptr;
+	blueprint_manager_unlock_silent = nullptr;
+	render_settings_set_fog = nullptr;
+	render_settings_set_ambient_intensity = nullptr;
+	render_settings_set_fog_density = nullptr;
+	render_settings_set_fog_start_distance = nullptr;
+	render_settings_set_fog_end_distance = nullptr;
+	il2cpp_string_new = nullptr;
+}
+
 const char* ai_sub_type_name(int sub_type)
 {
 	switch (sub_type)

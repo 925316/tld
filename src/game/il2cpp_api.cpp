@@ -51,6 +51,19 @@ namespace il2cpp
 		return initialized;
 	}
 
+	void shutdown()
+	{
+		domain_get = nullptr;
+		domain_get_assemblies = nullptr;
+		assembly_get_image = nullptr;
+		image_get_name = nullptr;
+		class_from_name = nullptr;
+		class_get_field_from_name = nullptr;
+		field_get_offset = nullptr;
+		field_static_get_value = nullptr;
+		initialized = false;
+	}
+
 	void* get_image(const char* assembly_name)
 	{
 		if (!initialize() || !assembly_name) return nullptr;

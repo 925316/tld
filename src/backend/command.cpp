@@ -37,6 +37,12 @@ void command::poll_toggle_key()
 	m_key_was_down = down;
 }
 
+void command::reset()
+{
+	m_enabled = false;
+	m_key_was_down = false;
+}
+
 namespace registry
 {
 	void startup(uintptr_t game_assembly_base)
@@ -64,6 +70,17 @@ namespace registry
 				feature->on_tick();
 			}
 		}
+	}
+
+	void shutdown()
+	{
+		for (command* feature : command_list())
+		{
+			feature->reset();
+			feature->on_shutdown();
+		}
+		clear_scene();
+		std::vector<command*>().swap(command_list());
 	}
 
 	const std::vector<command*>& commands()

@@ -5,4 +5,5 @@
 namespace services
 {
 	void tick();
+	void shutdown();
 }

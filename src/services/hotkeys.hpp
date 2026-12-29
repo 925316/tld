@@ -15,6 +15,8 @@ namespace services::hotkeys
 
 	bool is_binding(const command* target);
 
+	void reset();
+
 	// Human readable name of a virtual key, e.g. "F6" or "V".
 	const char* key_name(int virtual_key);
 }

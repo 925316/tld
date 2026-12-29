@@ -41,6 +41,13 @@ namespace services::hotkeys
 		return g_bind_target != nullptr && g_bind_target == target;
 	}
 
+	void reset()
+	{
+		g_key_was_down.fill(false);
+		g_bind_target = nullptr;
+		g_armed_this_frame = false;
+	}
+
 	void update()
 	{
 		if (!g_bind_target) return;

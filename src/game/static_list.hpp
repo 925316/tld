@@ -6,9 +6,20 @@
 // Iterates every element of a static List<T> field (found by class name).
 // Used for systems that expose their instances through a static list
 // (HarvestableManager.m_Harvestables, MapDetailManager.s_MapDetails, ...).
-inline void* cached_class(const char* class_name)
+inline std::map<std::string, void*>& class_cache()
 {
 	static std::map<std::string, void*> cache;
+	return cache;
+}
+
+inline void clear_class_cache()
+{
+	std::map<std::string, void*>().swap(class_cache());
+}
+
+inline void* cached_class(const char* class_name)
+{
+	std::map<std::string, void*>& cache = class_cache();
 	auto it = cache.find(class_name);
 	if (it != cache.end()) return it->second;
 

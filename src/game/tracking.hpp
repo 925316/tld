@@ -8,4 +8,5 @@ namespace tracking
 	const object_list<void*>& gear_list();
 
 	void install();
+	void shutdown();
 }

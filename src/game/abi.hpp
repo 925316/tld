@@ -763,6 +763,7 @@ extern ConsoleCommand_fn game_manager_save_game;
 extern ConsoleCommand_fn game_manager_force_save_game;
 
 bool resolve_game_functions();
+void reset_game_functions();
 
 using WeatherTransition_SetStage_fn = void (*)(void*, int, void*);
 using WeatherTransition_ForceStage_fn = void (*)(void*, int, float, void*);

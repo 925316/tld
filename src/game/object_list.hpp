@@ -38,4 +38,10 @@ public:
 		std::lock_guard lock(mtx);
 		return items.size();
 	}
+
+	void clear()
+	{
+		std::lock_guard lock(mtx);
+		items.clear();
+	}
 };
