@@ -16,11 +16,12 @@
 #include <vector>
 
 #include "shellcode_contract.h"
-#include "tld_shellcode_blob.hpp"
+#include "shellcode_image.hpp"
 
 namespace
 {
 	constexpr DWORD kPayloadResourceId = 101;
+	constexpr DWORD kShellcodeResourceId = 102;
 	constexpr DWORD kInjectionWaitMilliseconds = 30000;
 	constexpr DWORD kReadyWaitMilliseconds = 60000;
 
@@ -467,12 +468,12 @@ namespace
 		DWORD size = 0;
 	};
 
-	bool load_embedded_payload(payload_view& view, std::wstring& error)
+	bool load_embedded_resource(DWORD resource_id, const wchar_t* label, payload_view& view, std::wstring& error)
 	{
-		const HRSRC resource = FindResourceW(nullptr, MAKEINTRESOURCEW(kPayloadResourceId), MAKEINTRESOURCEW(10));
+		const HRSRC resource = FindResourceW(nullptr, MAKEINTRESOURCEW(resource_id), MAKEINTRESOURCEW(10));
 		if (!resource)
 		{
-			error = L"embedded payload resource is missing: " + win_error(GetLastError());
+			error = L"embedded " + std::wstring(label) + L" resource is missing: " + win_error(GetLastError());
 			return false;
 		}
 		const HGLOBAL loaded_resource = LoadResource(nullptr, resource);
@@ -480,9 +481,15 @@ namespace
 		view.data = loaded_resource ? static_cast<const std::uint8_t*>(LockResource(loaded_resource)) : nullptr;
 		if (!view.data || view.size == 0)
 		{
-			error = L"embedded payload resource is empty";
+			error = L"embedded " + std::wstring(label) + L" resource is empty";
 			return false;
 		}
+		return true;
+	}
+
+	bool load_embedded_payload(payload_view& view, std::wstring& error)
+	{
+		if (!load_embedded_resource(kPayloadResourceId, L"payload", view, error)) return false;
 		if (!valid_x64_pe(view.data, view.size))
 		{
 			error = L"embedded payload is not a valid x64 DLL image";
@@ -616,34 +623,8 @@ namespace
 		return message;
 	}
 
-	bool relocate_shellcode(std::uintptr_t remote_base, std::vector<std::uint8_t>& image, std::wstring& error)
-	{
-		if (tld_shellcode_image_size == 0 || !tld_shellcode_image)
-		{
-			error = L"embedded shellcode image is empty";
-			return false;
-		}
-		image.assign(tld_shellcode_image, tld_shellcode_image + tld_shellcode_image_size);
-		const std::int64_t delta = static_cast<std::int64_t>(remote_base) -
-			static_cast<std::int64_t>(tld_shellcode_preferred_base);
-		for (std::uint32_t index = 0; index < tld_shellcode_relocation_count; ++index)
-		{
-			const std::uint32_t offset = tld_shellcode_relocations[index];
-			if (offset > image.size() || sizeof(std::uint64_t) > image.size() - offset)
-			{
-				error = L"embedded shellcode relocation is out of range";
-				return false;
-			}
-			std::uint64_t value = 0;
-			std::memcpy(&value, image.data() + offset, sizeof(value));
-			value += static_cast<std::uint64_t>(delta);
-			std::memcpy(image.data() + offset, &value, sizeof(value));
-		}
-		return true;
-	}
-
 	std::wstring run_shellcode(DWORD pid, tld_sc_request request, const payload_view* payload,
-		tld_sc_request& result)
+		const shellcode_image& shellcode, tld_sc_request& result)
 	{
 		handle process(OpenProcess(PROCESS_CREATE_THREAD | PROCESS_VM_OPERATION | PROCESS_VM_WRITE | PROCESS_VM_READ |
 			PROCESS_QUERY_INFORMATION | SYNCHRONIZE, FALSE, pid));
@@ -689,18 +670,18 @@ namespace
 		};
 
 		void* shellcode_allocation = VirtualAllocEx(process.get(),
-			reinterpret_cast<LPVOID>(static_cast<std::uintptr_t>(tld_shellcode_preferred_base)),
-			tld_shellcode_image_size, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+			reinterpret_cast<LPVOID>(static_cast<std::uintptr_t>(shellcode.preferred_base)),
+			shellcode.image.size(), MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
 		if (!shellcode_allocation)
 		{
-			shellcode_allocation = VirtualAllocEx(process.get(), nullptr, tld_shellcode_image_size,
+			shellcode_allocation = VirtualAllocEx(process.get(), nullptr, shellcode.image.size(),
 				MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
 		}
 		if (!shellcode_allocation) return fail(L"VirtualAllocEx failed for shellcode: " + win_error(GetLastError()));
 		remote_shellcode = reinterpret_cast<std::uintptr_t>(shellcode_allocation);
 
 		std::vector<std::uint8_t> relocated;
-		if (!relocate_shellcode(remote_shellcode, relocated, error)) return fail(error);
+		if (!relocate_shellcode_image(shellcode, remote_shellcode, relocated, error)) return fail(error);
 		SIZE_T written = 0;
 		if (!WriteProcessMemory(process.get(), reinterpret_cast<LPVOID>(remote_shellcode), relocated.data(),
 			relocated.size(), &written) || written != relocated.size())
@@ -750,8 +731,8 @@ namespace
 		request.rtl_add_function_table = apis.rtl_add_function_table;
 		request.rtl_delete_function_table = apis.rtl_delete_function_table;
 		request.shellcode_base = remote_shellcode;
-		request.shellcode_exception = remote_shellcode + tld_shellcode_exception_rva;
-		request.shellcode_exception_count = tld_shellcode_exception_count;
+		request.shellcode_exception = remote_shellcode + shellcode.exception_rva;
+		request.shellcode_exception_count = shellcode.exception_count;
 
 		void* request_allocation = VirtualAllocEx(process.get(), nullptr, 0x1000,
 			MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
@@ -765,7 +746,7 @@ namespace
 		}
 
 		handle thread(CreateRemoteThread(process.get(), nullptr, 0,
-			reinterpret_cast<LPTHREAD_START_ROUTINE>(remote_shellcode + tld_shellcode_entry_rva),
+			reinterpret_cast<LPTHREAD_START_ROUTINE>(remote_shellcode + shellcode.entry_rva),
 			reinterpret_cast<LPVOID>(remote_request), 0, nullptr));
 		if (!thread.valid()) return fail(L"CreateRemoteThread failed: " + win_error(GetLastError()));
 
@@ -851,15 +832,16 @@ namespace
 		return false;
 	}
 
-	std::wstring inject_load(DWORD pid, const payload_view& payload, tld_sc_request& result)
+	std::wstring inject_load(DWORD pid, const payload_view& payload, const shellcode_image& shellcode,
+		tld_sc_request& result)
 	{
 		tld_sc_request request{};
 		request.mode = TLD_SC_MODE_LOAD;
-		return run_shellcode(pid, request, &payload, result);
+		return run_shellcode(pid, request, &payload, shellcode, result);
 	}
 
-	std::wstring inject_unload(DWORD pid, const payload_view& payload, std::uintptr_t mapped_base,
-		tld_sc_request& result)
+	std::wstring inject_unload(DWORD pid, const payload_view& payload, const shellcode_image& shellcode,
+		std::uintptr_t mapped_base, tld_sc_request& result)
 	{
 		if (!valid_x64_pe(payload.data, payload.size)) return L"embedded payload is not a valid x64 DLL image";
 		const IMAGE_DOS_HEADER* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(payload.data);
@@ -885,7 +867,7 @@ namespace
 			request.target_exception = mapped_base + exception_dir.VirtualAddress;
 			request.target_exception_count = static_cast<std::uint32_t>(exception_dir.Size / sizeof(RUNTIME_FUNCTION));
 		}
-		return run_shellcode(pid, request, nullptr, result);
+		return run_shellcode(pid, request, nullptr, shellcode, result);
 	}
 
 	void print_usage()
@@ -1043,13 +1025,27 @@ namespace
 			return 1;
 		}
 
+		payload_view shellcode_view;
+		std::wstring shellcode_error;
+		if (!load_embedded_resource(kShellcodeResourceId, L"shellcode", shellcode_view, shellcode_error))
+		{
+			report_error(shellcode_error);
+			return 1;
+		}
+		shellcode_image shellcode;
+		if (!parse_shellcode_image(shellcode_view.data, shellcode_view.size, shellcode, shellcode_error))
+		{
+			report_error(shellcode_error);
+			return 1;
+		}
+
 		if (opts.unload || opts.reload)
 		{
 			std::uintptr_t mapped_base = 0;
 			if (find_manual_image(pid, payload.data, payload.size, mapped_base))
 			{
 				tld_sc_request unload_result{};
-				const std::wstring unload_error = inject_unload(pid, payload, mapped_base, unload_result);
+				const std::wstring unload_error = inject_unload(pid, payload, shellcode, mapped_base, unload_result);
 				if (!unload_error.empty())
 				{
 					report_error(unload_error);
@@ -1108,7 +1104,7 @@ namespace
 		}
 
 		tld_sc_request load_result{};
-		const std::wstring error = inject_load(pid, payload, load_result);
+		const std::wstring error = inject_load(pid, payload, shellcode, load_result);
 		if (!error.empty())
 		{
 			report_error(error);
