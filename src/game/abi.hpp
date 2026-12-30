@@ -425,6 +425,7 @@ namespace offsets
 	constexpr uintptr_t gun_pitch_recoil_max = 0x124;
 	constexpr uintptr_t gun_yaw_recoil_max = 0x12C;
 	constexpr uintptr_t gun_force_no_jam_static = 0x8;
+	constexpr uintptr_t gun_clip_list = 0xD0;
 	// BodyHarvest (carcass)
 	constexpr uintptr_t corpse_frozen = 0x120;
 	constexpr uintptr_t corpse_allow_freezing = 0x14E;

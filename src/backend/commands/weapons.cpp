@@ -26,6 +26,34 @@ namespace
 			});
 	}
 
+	void refill_clip(void* gun)
+	{
+		constexpr int max_clip_rounds = 4096;
+		const uintptr_t a = reinterpret_cast<uintptr_t>(gun);
+		const int clip_size = read_int(a, offsets::gun_clip_size);
+		if (clip_size <= 0 || clip_size > max_clip_rounds) return;
+
+		void* list = read_ptr(a, offsets::gun_clip_list);
+		if (!list) return;
+		const uintptr_t list_addr = reinterpret_cast<uintptr_t>(list);
+
+		void* items = read_ptr(list_addr, 0x10);
+		if (!items) return;
+		const uintptr_t items_addr = reinterpret_cast<uintptr_t>(items);
+		const int capacity = read_int(items_addr, 0x18);
+		if (capacity <= 0) return;
+
+		const int target = clip_size < capacity ? clip_size : capacity;
+		int condition = read_int(items_addr, 0x20);
+		if (condition <= 0 || condition > 100) condition = 100;
+		const uintptr_t data = items_addr + 0x20;
+		for (int i = 0; i < target; ++i)
+			write_int(data, static_cast<uintptr_t>(i) * sizeof(int), condition);
+
+		write_int(list_addr, 0x18, target);
+		write_int(a, offsets::gun_rounds_in_clip, target);
+	}
+
 	class no_recoil : public command
 	{
 	public:
@@ -95,12 +123,11 @@ namespace
 		{
 			for_each_gun([](void* gun)
 				{
-					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					write_int(a, offsets::gun_rounds_in_clip, read_int(a, offsets::gun_clip_size));
+					refill_clip(gun);
 				});
 		}
 
-		const char* hint() const override { return "keeps every loaded firearm's clip topped up to its full size"; }
+		const char* hint() const override { return "refills every loaded firearm's real clip list to its full size every frame"; }
 	};
 
 	class rapid_fire : public command
@@ -112,15 +139,30 @@ namespace
 
 		void on_tick() override
 		{
-			for_each_gun([](void* gun)
+			for_each_gun([&](void* gun)
 				{
 					uintptr_t a = reinterpret_cast<uintptr_t>(gun);
-					write_float(a, offsets::gun_firing_rate, 0.0f);
-					write_float(a, offsets::gun_reload_cooldown, 0.0f);
+					cap_delay(a, offsets::gun_firing_rate, m_interval);
+					cap_delay(a, offsets::gun_reload_cooldown, m_interval);
 				});
 		}
 
-		const char* hint() const override { return "zeroes the firing rate and reload cooldown on every loaded firearm"; }
+		void collect_options(std::vector<command_option>& options) override
+		{
+			options.push_back(float_slider_option("Min Interval", &m_interval, 0.25f, 2.0f, "%.2f s"));
+		}
+
+		const char* hint() const override { return "caps each firearm's firing interval and reload cooldown at the slider value; zero or negative delays fall back to the slider value"; }
+
+	private:
+		static void cap_delay(uintptr_t gun, uintptr_t offset, float cap)
+		{
+			const float current = read_float(gun, offset);
+			if (current > 0.0f && current <= cap) return;
+			write_float(gun, offset, cap);
+		}
+
+		float m_interval = 0.75f;
 	};
 
 	class gun_damage : public command
