@@ -84,7 +84,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(text_input_option("e.g. GEAR_Knife", m_item_name, sizeof(m_item_name)));
+			options.push_back(text_input_option("Item ID", m_item_name, sizeof(m_item_name)));
 			options.push_back(int_slider_option("Count", &m_count, 1, 100));
 		}
 

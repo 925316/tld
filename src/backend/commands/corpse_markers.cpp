@@ -39,7 +39,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f));
+			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f, "%.0f m"));
 		}
 
 	private:

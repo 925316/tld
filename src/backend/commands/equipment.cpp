@@ -56,8 +56,8 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Warmth", &m_warmth, 0.0f, 50.0f, "%.0f"));
-			options.push_back(float_slider_option("Windproof", &m_windproof, 0.0f, 50.0f, "%.0f"));
+			options.push_back(float_slider_option("Clothing Warmth", &m_warmth, 0.0f, 50.0f, "%.0f"));
+			options.push_back(float_slider_option("Clothing Windproof", &m_windproof, 0.0f, 50.0f, "%.0f"));
 		}
 
 		const char* hint() const override { return "overrides clothing warmth and windproof bonus on every item with the sliders"; }

@@ -67,7 +67,7 @@ namespace
 
 		if (!g_actions.empty())
 		{
-			if (!g_toggles.empty()) ImGui::Dummy(ImVec2(0.0f, 4.0f));
+			if (!g_toggles.empty()) ImGui::Dummy(ImVec2(0.0f, 12.0f));
 			draw_section(services::translation::tr("ACTIONS"), g_actions, tag_category);
 		}
 	}

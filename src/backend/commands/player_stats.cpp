@@ -116,8 +116,8 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Warmth", &m_warmth, 0.0f, 100.0f, "%.0f"));
-			options.push_back(float_slider_option("Windproof", &m_windproof, 0.0f, 100.0f, "%.0f"));
+			options.push_back(float_slider_option("Warmth Bonus", &m_warmth, 0.0f, 100.0f, "%.0f"));
+			options.push_back(float_slider_option("Windproof Bonus", &m_windproof, 0.0f, 100.0f, "%.0f"));
 		}
 
 	private:

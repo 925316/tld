@@ -59,7 +59,7 @@ namespace
 			options.push_back(checkbox_option("Show HP", &m_show_hp));
 			options.push_back(checkbox_option("Show Name", &m_show_name));
 			options.push_back(checkbox_option("Show Dead", &m_show_dead));
-			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f));
+			options.push_back(float_slider_option("Animal Marker Distance", &m_distance, 10.0f, 1000.0f, "%.0f m"));
 		}
 
 	private:
@@ -107,7 +107,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f));
+			options.push_back(float_slider_option("Distance", &m_distance, 10.0f, 1000.0f, "%.0f m"));
 		}
 
 	private:

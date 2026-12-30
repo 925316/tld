@@ -25,7 +25,7 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Catch Multiplier", &m_catch, 0.0f, 10.0f, "%.1f"));
+			options.push_back(float_slider_option("Lure Catch Multiplier", &m_catch, 0.0f, 10.0f, "%.1f"));
 			options.push_back(float_slider_option("Rare Fish Multiplier", &m_rare, 0.0f, 10.0f, "%.1f"));
 		}
 

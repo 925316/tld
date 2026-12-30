@@ -44,8 +44,8 @@ namespace
 
 		void collect_options(std::vector<command_option>& options) override
 		{
-			options.push_back(float_slider_option("Min", &m_min, 0.0f, 30.0f, "%.1f"));
-			options.push_back(float_slider_option("Max", &m_max, 0.5f, 40.0f, "%.1f"));
+			options.push_back(float_slider_option("Min Movement Speed", &m_min, 0.0f, 30.0f, "%.1f"));
+			options.push_back(float_slider_option("Max Movement Speed", &m_max, 0.5f, 40.0f, "%.1f"));
 		}
 
 		const char* hint() const override { return "sets the player's minimum and maximum movement speed with the sliders"; }
