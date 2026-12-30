@@ -648,7 +648,7 @@
     "blocks suffocation every frame while enabled": "启用时每帧阻止窒息",
     "branch": "分支",
     "caps every animal's health at 1 so any hit kills it": "将所有动物的生命值封顶为 1，任何攻击都能将其击杀",
-    "caps each firearm's firing interval and reload cooldown at the slider value; zero or negative delays fall back to the slider value": "将所有已加载枪械的射击间隔与装填冷却限制在滑块数值以内；零或负数延迟会回退到滑块数值",
+    "spawns a native bullet toward the crosshair every interval while the trigger is held, without weapon animation or consuming the clip": "按住扳机期间每隔滑块设定的时间直接朝准星生成一颗原生子弹，不播放枪械动画也不消耗弹匣",
     "clears active burns every frame while enabled": "启用时每帧清除当前烧伤",
     "clears active electric burns every frame while enabled": "启用时每帧清除当前电击烧伤",
     "clears active hypothermia every frame while enabled": "启用时每帧清除当前失温",

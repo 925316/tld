@@ -43,6 +43,24 @@ using GameManager_GetHunger = void* (*)(void*);
 using GameManager_GetThirst = void* (*)(void*);
 using vp_FPSCamera_SetAngle = void (*)(void*, float, float, void*);
 using base_ai_get_eye_pos = Vector3(*)(void*, void*);
+using object_instantiate_fn = void* (*)(void*, const Vector3*, const Quaternion*, void*);
+using metadata_initialize_fn = void* (*)(void*);
+using game_object_get_component_fn = void* (*)(void*, void*);
+using transform_set_local_scale_fn = void (*)(void*, const Vector3*, void*);
+using object_set_hide_flags_fn = void (*)(void*, int, void*);
+using transform_rotate_fn = void (*)(void*, float, float, float);
+using skill_rifle_get_effective_range_fn = float (*)(void*, void*);
+using gear_item_set_current_hp_fn = void (*)(void*, float, void*);
+using arrow_item_set_placement_helper_fn = void (*)(void*, bool, void*);
+using arrow_item_fire_fn = void (*)(void*, float, void*);
+using change_layers_for_gear_item_fn = void (*)(void*, int, void*);
+using flare_gun_round_spawn_and_fire_fn = void* (*)(void*, const Vector3*, const Quaternion*, void*);
+using gun_item_fired_fn = void (*)(void*, void*, void*);
+using transform_get_local_position_fn = Vector3(*)(void*);
+using transform_get_local_rotation_fn = Quaternion(*)(void*);
+using transform_transform_point_fn = Vector3(*)(void*, const Vector3*);
+using gm_player_transform_getter = void* (*)();
+using gm_player_animation_getter = void* (*)();
 
 using base_ai_manager_add = void (*)(void*, void*);
 using base_ai_manager_remove = void (*)(void*, void*);
@@ -254,6 +272,15 @@ namespace offsets
 	constexpr uintptr_t gear_struggle_bonus = 0x240;
 	constexpr uintptr_t gear_tools_item = 0x248;
 	constexpr uintptr_t gear_cooking_pot_item = 0xD0;
+	// StackableItem
+	constexpr uintptr_t stackable_count = 0x20;
+	// BowItem
+	constexpr uintptr_t bow_arrow_references = 0x40;
+	constexpr uintptr_t bow_damage_multiplier = 0x64;
+	constexpr uintptr_t bow_gear_arrow = 0x68;
+	constexpr uintptr_t bow_gear_bow = 0x70;
+	constexpr uintptr_t bow_state = 0x78;
+	constexpr uintptr_t bow_selected_arrow_index = 0xA0;
 	// FireStarterItem
 	constexpr uintptr_t fire_starter_ignite_tinder = 0x20;
 	constexpr uintptr_t fire_starter_ignite_torch = 0x24;
@@ -426,6 +453,15 @@ namespace offsets
 	constexpr uintptr_t gun_yaw_recoil_max = 0x12C;
 	constexpr uintptr_t gun_force_no_jam_static = 0x8;
 	constexpr uintptr_t gun_clip_list = 0xD0;
+	constexpr uintptr_t gun_type = 0x20;
+	constexpr uintptr_t gun_min_distance_for_aim_assist = 0x60;
+	constexpr uintptr_t gun_impact_audio = 0x88;
+	// vp_Bullet
+	constexpr uintptr_t bullet_damage = 0x28;
+	constexpr uintptr_t bullet_accuracy = 0x2C;
+	constexpr uintptr_t bullet_min_distance_for_aim_assist = 0x30;
+	constexpr uintptr_t bullet_impact_audio = 0x48;
+	constexpr uintptr_t bullet_gun_type = 0x50;
 	// BodyHarvest (carcass)
 	constexpr uintptr_t corpse_frozen = 0x120;
 	constexpr uintptr_t corpse_allow_freezing = 0x14E;
@@ -460,6 +496,16 @@ namespace offsets
 	constexpr uintptr_t camera_ambient_sway_angle = 0x98;
 	constexpr uintptr_t camera_ambient_sway_speed = 0x9C;
 	constexpr uintptr_t camera_disable_ambient_sway_static = 0x2;
+	constexpr uintptr_t camera_current_weapon = 0x248;
+	constexpr uintptr_t camera_current_shooter = 0x250;
+	// vp_FPSWeapon / vp_FPSShooter
+	constexpr uintptr_t weapon_gun_item = 0x210;
+	constexpr uintptr_t shooter_bullet_emission_locator = 0x58;
+	constexpr uintptr_t shooter_projectile_prefab = 0x60;
+	constexpr uintptr_t shooter_projectile_custom_prefab = 0x68;
+	constexpr uintptr_t shooter_projectile_scale = 0x6C;
+	constexpr uintptr_t shooter_projectile_count = 0x70;
+	constexpr uintptr_t shooter_projectile_spread = 0x74;
 	// extra FallDamage
 	constexpr uintptr_t fall_rope_damage_per_meter = 0x28;
 	constexpr uintptr_t fall_clothing_damage_per_meter = 0x34;
@@ -503,9 +549,21 @@ namespace rva
 	constexpr uintptr_t component_get_transform = 0x3D25AF0;
 	constexpr uintptr_t transform_get_position = 0x3D46A00;
 	constexpr uintptr_t transform_get_rotation = 0x3D47B80;
+	constexpr uintptr_t transform_get_local_position = 0x3D46B70;
+	constexpr uintptr_t transform_get_local_rotation = 0x3D47CF0;
+	constexpr uintptr_t transform_transform_point = 0x3D4BB30;
 	constexpr uintptr_t component_get_game_object = 0x3D25BB0;
 	constexpr uintptr_t game_object_get_active_in_hierarchy = 0x3D2BB80;
 	constexpr uintptr_t game_object_get_transform = 0x3D2B6D0;
+	constexpr uintptr_t object_instantiate_game_object = 0x7930;
+	constexpr uintptr_t game_object_get_component_vp_bullet = 0x19623E0;
+	constexpr uintptr_t metadata_initialize = 0x36E3E0;
+	constexpr uintptr_t metadata_slot_vp_bullet = 0x522C7D0;
+	constexpr uintptr_t metadata_slot_flare_gun_round = 0x522C7D8;
+	constexpr uintptr_t metadata_slot_gear_item = 0x52335F8;
+	constexpr uintptr_t transform_set_local_scale = 0x3D48070;
+	constexpr uintptr_t object_set_hide_flags = 0x3D35EF0;
+	constexpr uintptr_t transform_rotate = 0x3D49670;
 	constexpr uintptr_t camera_get_main = 0x3C8CC80;
 	constexpr uintptr_t camera_world_to_screen_point = 0x3C8B720;
 	constexpr uintptr_t render_settings_set_fog = 0x3CB9890;
@@ -520,7 +578,17 @@ namespace rva
 	constexpr uintptr_t render_settings_get_fog_end_distance = 0x3CB9990;
 	// game
 	constexpr uintptr_t gear_item_get_display_name = 0x858660;
+	constexpr uintptr_t gear_item_set_current_hp = 0x858B40;
 	constexpr uintptr_t base_ai_get_eye_pos = 0x5B6B90;
+	constexpr uintptr_t vp_fps_player_pull_trigger = 0x5786F0;
+	constexpr uintptr_t skill_rifle_get_effective_range = 0xEB0DD0;
+	constexpr uintptr_t arrow_item_set_placement_helper_enabled = 0x81F170;
+	constexpr uintptr_t arrow_item_fire = 0x81DA10;
+	constexpr uintptr_t utils_change_layers_for_gear_item = 0xF2EF50;
+	constexpr uintptr_t flare_gun_round_spawn_and_fire = 0x8502C0;
+	constexpr uintptr_t gun_item_fired = 0x87BDF0;
+	constexpr uintptr_t bow_item_update = 0x829730;
+	constexpr uintptr_t bow_item_shoot_arrow = 0x82BB70;
 	// manager hooks (tracking.cpp)
 	constexpr uintptr_t base_ai_manager_add = 0xC330F0;
 	constexpr uintptr_t base_ai_manager_remove = 0xC33510;
@@ -534,6 +602,7 @@ namespace rva
 
 	// ---- GameManager component getters ----
 	constexpr uintptr_t gm_get_vp_fps_player = 0xC6FB20;
+	constexpr uintptr_t gm_get_player_transform = 0xC6FF60;
 	constexpr uintptr_t gm_get_uni_storm = 0xC70160;
 	constexpr uintptr_t gm_get_aurora_manager = 0xC701D0;
 	constexpr uintptr_t gm_get_achievement_manager = 0xC70230;
@@ -660,6 +729,24 @@ extern GameManager_GetHunger get_hunger;
 extern GameManager_GetThirst get_thirst;
 extern vp_FPSCamera_SetAngle set_camera_angle;
 extern base_ai_get_eye_pos get_ai_eye_pos;
+extern object_instantiate_fn instantiate_object;
+extern metadata_initialize_fn initialize_metadata;
+extern game_object_get_component_fn get_component_vp_bullet;
+extern transform_set_local_scale_fn set_transform_local_scale;
+extern object_set_hide_flags_fn set_object_hide_flags;
+extern transform_rotate_fn rotate_transform;
+extern skill_rifle_get_effective_range_fn get_rifle_effective_range;
+extern gear_item_set_current_hp_fn gear_item_set_current_hp;
+extern arrow_item_set_placement_helper_fn arrow_item_set_placement_helper;
+extern arrow_item_fire_fn arrow_item_fire;
+extern change_layers_for_gear_item_fn change_layers_for_gear_item;
+extern flare_gun_round_spawn_and_fire_fn flare_gun_round_spawn_and_fire;
+extern gun_item_fired_fn gun_item_fired;
+extern transform_get_local_position_fn get_local_position;
+extern transform_get_local_rotation_fn get_local_rotation;
+extern transform_transform_point_fn transform_point;
+extern gm_player_transform_getter get_player_transform;
+extern gm_player_animation_getter get_player_animation;
 
 // ---- GameManager component getter pointers (signature: X* Get(void* method)) ----
 using game_component_getter = void* (*)(void*);

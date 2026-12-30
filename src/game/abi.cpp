@@ -24,6 +24,24 @@ GameManager_GetHunger get_hunger = nullptr;
 GameManager_GetThirst get_thirst = nullptr;
 vp_FPSCamera_SetAngle set_camera_angle = nullptr;
 base_ai_get_eye_pos get_ai_eye_pos = nullptr;
+object_instantiate_fn instantiate_object = nullptr;
+metadata_initialize_fn initialize_metadata = nullptr;
+game_object_get_component_fn get_component_vp_bullet = nullptr;
+transform_set_local_scale_fn set_transform_local_scale = nullptr;
+object_set_hide_flags_fn set_object_hide_flags = nullptr;
+transform_rotate_fn rotate_transform = nullptr;
+skill_rifle_get_effective_range_fn get_rifle_effective_range = nullptr;
+gear_item_set_current_hp_fn gear_item_set_current_hp = nullptr;
+arrow_item_set_placement_helper_fn arrow_item_set_placement_helper = nullptr;
+arrow_item_fire_fn arrow_item_fire = nullptr;
+change_layers_for_gear_item_fn change_layers_for_gear_item = nullptr;
+flare_gun_round_spawn_and_fire_fn flare_gun_round_spawn_and_fire = nullptr;
+gun_item_fired_fn gun_item_fired = nullptr;
+transform_get_local_position_fn get_local_position = nullptr;
+transform_get_local_rotation_fn get_local_rotation = nullptr;
+transform_transform_point_fn transform_point = nullptr;
+gm_player_transform_getter get_player_transform = nullptr;
+gm_player_animation_getter get_player_animation = nullptr;
 
 // GameManager component getters
 game_component_getter gm_get_vp_fps_player = nullptr;
@@ -184,6 +202,24 @@ bool resolve_game_functions()
 	get_thirst = resolve<GameManager_GetThirst>(base, rva::get_thirst_component);
 	set_camera_angle = resolve<vp_FPSCamera_SetAngle>(base, rva::set_angle);
 	get_ai_eye_pos = resolve<base_ai_get_eye_pos>(base, rva::base_ai_get_eye_pos);
+	instantiate_object = resolve<object_instantiate_fn>(base, rva::object_instantiate_game_object);
+	initialize_metadata = resolve<metadata_initialize_fn>(base, rva::metadata_initialize);
+	get_component_vp_bullet = resolve<game_object_get_component_fn>(base, rva::game_object_get_component_vp_bullet);
+	set_transform_local_scale = resolve<transform_set_local_scale_fn>(base, rva::transform_set_local_scale);
+	set_object_hide_flags = resolve<object_set_hide_flags_fn>(base, rva::object_set_hide_flags);
+	rotate_transform = resolve<transform_rotate_fn>(base, rva::transform_rotate);
+	get_rifle_effective_range = resolve<skill_rifle_get_effective_range_fn>(base, rva::skill_rifle_get_effective_range);
+	gear_item_set_current_hp = resolve<gear_item_set_current_hp_fn>(base, rva::gear_item_set_current_hp);
+	arrow_item_set_placement_helper = resolve<arrow_item_set_placement_helper_fn>(base, rva::arrow_item_set_placement_helper_enabled);
+	arrow_item_fire = resolve<arrow_item_fire_fn>(base, rva::arrow_item_fire);
+	change_layers_for_gear_item = resolve<change_layers_for_gear_item_fn>(base, rva::utils_change_layers_for_gear_item);
+	flare_gun_round_spawn_and_fire = resolve<flare_gun_round_spawn_and_fire_fn>(base, rva::flare_gun_round_spawn_and_fire);
+	gun_item_fired = resolve<gun_item_fired_fn>(base, rva::gun_item_fired);
+	get_local_position = resolve<transform_get_local_position_fn>(base, rva::transform_get_local_position);
+	get_local_rotation = resolve<transform_get_local_rotation_fn>(base, rva::transform_get_local_rotation);
+	transform_point = resolve<transform_transform_point_fn>(base, rva::transform_transform_point);
+	get_player_transform = resolve<gm_player_transform_getter>(base, rva::gm_get_player_transform);
+	get_player_animation = resolve<gm_player_animation_getter>(base, rva::gm_get_player_animation);
 
 	// component getters
 	gm_get_uni_storm = resolve<game_component_getter>(base, rva::gm_get_uni_storm);
@@ -340,6 +376,24 @@ void reset_game_functions()
 	get_thirst = nullptr;
 	set_camera_angle = nullptr;
 	get_ai_eye_pos = nullptr;
+	instantiate_object = nullptr;
+	initialize_metadata = nullptr;
+	get_component_vp_bullet = nullptr;
+	set_transform_local_scale = nullptr;
+	set_object_hide_flags = nullptr;
+	rotate_transform = nullptr;
+	get_rifle_effective_range = nullptr;
+	gear_item_set_current_hp = nullptr;
+	arrow_item_set_placement_helper = nullptr;
+	arrow_item_fire = nullptr;
+	change_layers_for_gear_item = nullptr;
+	flare_gun_round_spawn_and_fire = nullptr;
+	gun_item_fired = nullptr;
+	get_local_position = nullptr;
+	get_local_rotation = nullptr;
+	transform_point = nullptr;
+	get_player_transform = nullptr;
+	get_player_animation = nullptr;
 
 	gm_get_vp_fps_player = nullptr;
 	gm_get_uni_storm = nullptr;
