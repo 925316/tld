@@ -146,6 +146,13 @@ void gui::after_resize(IDXGISwapChain* swap_chain)
 
 bool gui::wnd_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
+	if (msg == WM_KEYDOWN && wparam == VK_INSERT && (lparam & 0x40000000) == 0
+		&& (GetAsyncKeyState(VK_INSERT) & 0x8000) == 0)
+	{
+		toggle();
+		return true;
+	}
+
 	if (ImGui_ImplWin32_WndProcHandler(hwnd, msg, wparam, lparam) != 0)
 	{
 		return true;
