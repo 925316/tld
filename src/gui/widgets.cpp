@@ -10,8 +10,6 @@
 
 namespace
 {
-	constexpr float k_chip_width = 58.0f;
-	constexpr float k_chip_height = 26.0f;
 	constexpr float k_box = 18.0f;
 	constexpr float k_box_gap = 10.0f;
 	constexpr float k_tooltip_delay = 0.28f;
@@ -20,7 +18,7 @@ namespace
 	float g_hover_since = 0.0f;
 	std::vector<command_option> g_options;
 
-	void draw_tooltip(const char* detail, bool bindable = false)
+	void draw_tooltip(const char* detail)
 	{
 		if (detail == nullptr || detail[0] == '\0') return;
 
@@ -33,13 +31,6 @@ namespace
 		{
 			fonts::push(fonts::k_small);
 			ImGui::TextUnformatted(detail);
-			if (bindable)
-			{
-				ImGui::Dummy(ImVec2(0.0f, 3.0f));
-				ImGui::PushStyleColor(ImGuiCol_Text, theme::vec4(theme::dim()));
-				ImGui::TextUnformatted(services::translation::tr("Right-click to bind a hotkey"));
-				ImGui::PopStyleColor();
-			}
 			fonts::pop();
 
 			ImGui::EndTooltip();
@@ -292,20 +283,21 @@ namespace widgets
 		constexpr float k_row_height = 36.0f;
 		constexpr float k_subrow_gap = 4.0f;
 		constexpr float k_field_gap = 10.0f;
-		constexpr float k_chip_gap = 8.0f;
 		constexpr float k_tile_pad = 12.0f;
 		constexpr float k_button_pad = 32.0f;
 		constexpr float k_button_min = 104.0f;
 		constexpr float k_control_gap = 16.0f;
 		constexpr float k_control_row_gap = 8.0f;
+		constexpr float k_control_column_gap = 16.0f;
 		constexpr float k_control_title_min = 160.0f;
-		constexpr float k_control_title_ratio = 0.42f;
+		constexpr float k_control_title_ratio = 0.46f;
+		constexpr float k_control_min_track = 320.0f;
+		constexpr int k_control_max_columns = 2;
 		constexpr float k_grid_gap_x = 16.0f;
 		constexpr float k_grid_gap_y = 8.0f;
 		constexpr float k_grid_block_gap = 16.0f;
-		constexpr int k_grid_max_cols = 5;
-		constexpr float k_grid_min_track = 150.0f;
-		constexpr int k_grid_max_lines = 2;
+		constexpr float k_grid_min_width = 96.0f;
+		constexpr float k_grid_max_width = 232.0f;
 		constexpr float k_pill_pad = 10.0f;
 		constexpr float k_pill_gap = 8.0f;
 		constexpr float k_pill_height = 28.0f;
@@ -446,12 +438,6 @@ namespace widgets
 			return height;
 		}
 
-		bool has_bound_chip(const command* target)
-		{
-			return target != nullptr &&
-				(target->toggle_key() != 0 || services::hotkeys::is_binding(target));
-		}
-
 		std::vector<layout_item> measure_items(const std::vector<command*>& source, bool tag_category)
 		{
 			std::vector<layout_item> items;
@@ -493,76 +479,125 @@ namespace widgets
 			return items;
 		}
 
-		float grid_text_width(const layout_item& item, float track)
+		float grid_text_width(const layout_item& item, float width)
 		{
-			const float reserve = !item.action && has_bound_chip(item.target)
-				? k_chip_gap + k_chip_width : 0.0f;
-			return std::max(1.0f, track - 2.0f * k_tile_pad - reserve);
+			(void)item;
+			return std::max(1.0f, width - 2.0f * k_tile_pad);
 		}
 
-		int choose_grid_columns(const std::vector<layout_item>& items, const std::vector<int>& order,
-			float available)
+		struct grid_slot
 		{
-			const int limit = std::clamp(static_cast<int>(std::floor(
-				(available + k_grid_gap_x) / (k_grid_min_track + k_grid_gap_x))), 1, k_grid_max_cols);
-			int columns = 1;
-			for (int candidate = limit; candidate >= 1; --candidate)
-			{
-				const float track = (available - static_cast<float>(candidate - 1) * k_grid_gap_x) /
-					static_cast<float>(candidate);
-				bool fits = true;
-				for (int index : order)
-				{
-					const float width = grid_text_width(items[index], track);
-					if (width < 32.0f || wrap_line_count(fonts::k_label, items[index].title, width) > k_grid_max_lines)
-					{
-						fits = false;
-						break;
-					}
-				}
-				if (fits)
-				{
-					columns = candidate;
-					break;
-				}
-			}
-
-			const int count = static_cast<int>(order.size());
-			while (columns > 2 && count > columns && count % columns == 1 && count % (columns - 1) != 1)
-				--columns;
-			return columns;
-		}
-
-		struct grid_metrics
-		{
-			int columns = 1;
-			int max_title_lines = 1;
-			int max_suffix_lines = 0;
-			float track = 0.0f;
-			float row_height = k_row_height;
+			int index = 0;
+			float x = 0.0f;
+			float width = 0.0f;
 		};
 
-		grid_metrics build_grid_metrics(const std::vector<layout_item>& items,
-			const std::vector<int>& order, int columns, float available, bool tag_category,
-			const font_metrics& fonts_metrics)
+		struct grid_row
 		{
-			grid_metrics metrics;
-			metrics.columns = std::max(1, columns);
-			metrics.track = (available - static_cast<float>(metrics.columns - 1) * k_grid_gap_x) /
-				static_cast<float>(metrics.columns);
-			for (int index : order)
+			std::vector<grid_slot> slots;
+			float height = k_row_height;
+		};
+
+		float grid_item_width(const layout_item& item, float available)
+		{
+			float text_width = item.title_width;
+			if (item.suffix_width > text_width) text_width = item.suffix_width;
+			const float desired = std::ceil(text_width + 2.0f * k_tile_pad);
+			return std::min(std::max(desired, k_grid_min_width), std::min(k_grid_max_width, available));
+		}
+
+		std::vector<grid_row> build_grid_rows(const std::vector<layout_item>& items,
+			const std::vector<int>& order, float available, const font_metrics& fm)
+		{
+			std::vector<grid_row> rows;
+			const int count = static_cast<int>(order.size());
+			if (count == 0) return rows;
+
+			std::vector<float> widths(static_cast<size_t>(count));
+			std::vector<float> prefix(static_cast<size_t>(count + 1), 0.0f);
+			for (int i = 0; i < count; ++i)
 			{
-				const layout_item& item = items[index];
-				const float width = grid_text_width(item, metrics.track);
-				metrics.max_title_lines = std::max(metrics.max_title_lines,
-					wrap_line_count(fonts::k_label, item.title, width));
-				if (tag_category && item.suffix != nullptr)
-					metrics.max_suffix_lines = std::max(metrics.max_suffix_lines,
-						wrap_line_count(fonts::k_small, item.suffix, width));
+				widths[i] = grid_item_width(items[order[i]], available);
+				prefix[i + 1] = prefix[i] + widths[i] + k_grid_gap_x;
 			}
-			metrics.row_height = title_header_height(metrics.max_title_lines, metrics.max_suffix_lines,
-				fonts_metrics);
-			return metrics;
+
+			int row_count = 1;
+			float used = 0.0f;
+			for (float width : widths)
+			{
+				if (used > 0.0f && used + k_grid_gap_x + width > available + 0.5f)
+				{
+					++row_count;
+					used = width;
+				}
+				else
+				{
+					used += (used > 0.0f ? k_grid_gap_x : 0.0f) + width;
+				}
+			}
+
+			constexpr float infinity = 1.0e30f;
+			std::vector<std::vector<float>> cost(static_cast<size_t>(row_count + 1),
+				std::vector<float>(static_cast<size_t>(count + 1), infinity));
+			std::vector<std::vector<int>> previous(static_cast<size_t>(row_count + 1),
+				std::vector<int>(static_cast<size_t>(count + 1), -1));
+			cost[0][0] = 0.0f;
+			for (int row = 1; row <= row_count; ++row)
+			{
+				for (int end = 1; end <= count; ++end)
+				{
+					for (int begin = 0; begin < end; ++begin)
+					{
+						const float before = cost[row - 1][begin];
+						if (before >= infinity) continue;
+						const float width = prefix[end] - prefix[begin] - k_grid_gap_x;
+						if (width > available + 0.5f) continue;
+						const float slack = available - width;
+						const float candidate = before + slack * slack;
+						if (candidate < cost[row][end])
+						{
+							cost[row][end] = candidate;
+							previous[row][end] = begin;
+						}
+					}
+				}
+			}
+
+			std::vector<std::pair<int, int>> ranges(static_cast<size_t>(row_count));
+			int end = count;
+			for (int row = row_count; row >= 1; --row)
+			{
+				const int begin = previous[row][end];
+				ranges[row - 1] = { begin, end };
+				end = begin;
+			}
+
+			for (const std::pair<int, int>& range : ranges)
+			{
+				grid_row current;
+				float x = 0.0f;
+				for (int position = range.first; position < range.second; ++position)
+				{
+					const int index = order[position];
+					const layout_item& item = items[index];
+					const float width = widths[position];
+					grid_slot slot;
+					slot.index = index;
+					slot.x = x;
+					slot.width = width;
+					current.slots.push_back(slot);
+
+					const float text_width = grid_text_width(item, width);
+					const int title_lines = wrap_line_count(fonts::k_label, item.title, text_width);
+					const int suffix_lines = item.suffix != nullptr
+						? wrap_line_count(fonts::k_small, item.suffix, text_width) : 0;
+					current.height = std::max(current.height,
+						title_header_height(title_lines, suffix_lines, fm));
+					x += width + k_grid_gap_x;
+				}
+				rows.push_back(std::move(current));
+			}
+			return rows;
 		}
 
 		void append_field_row(std::vector<control_entry>& entries, const layout_item& item,
@@ -666,6 +701,13 @@ namespace widgets
 			return width;
 		}
 
+		int choose_control_columns(float available)
+		{
+			const int columns = static_cast<int>(std::floor(
+				(available + k_control_column_gap) / (k_control_min_track + k_control_column_gap)));
+			return std::clamp(columns, 1, k_control_max_columns);
+		}
+
 		int layout_pills(const std::vector<layout_option>& pills, float width,
 			std::vector<int>* rows, std::vector<float>* offsets)
 		{
@@ -688,6 +730,46 @@ namespace widgets
 				used += pill_width + k_pill_gap;
 			}
 			return line + 1;
+		}
+
+		float control_entry_height(const control_entry& entry, float available, float title_col,
+			const font_metrics& fm)
+		{
+			const float title_text_width = std::max(1.0f, title_col - k_tile_pad - k_control_gap);
+			const float controls_width = std::max(64.0f, available - title_col - k_tile_pad);
+			const int title_count = entry.action ? 1
+				: wrap_line_count(fonts::k_label, entry.title, title_text_width);
+			const int suffix_count = entry.suffix != nullptr
+				? wrap_line_count(fonts::k_small, entry.suffix, title_text_width)
+				: 0;
+			const float header_height = title_header_height(title_count, suffix_count, fm);
+
+			if (entry.action)
+			{
+				const float fields_height = entry.fields.empty() ? 0.0f
+					: static_cast<float>(entry.fields.size()) * k_row_height +
+					static_cast<float>(entry.fields.size() - 1) * k_subrow_gap;
+				return std::max(header_height, fields_height);
+			}
+
+			if (entry.group)
+			{
+				const int pill_lines = layout_pills(entry.pills, controls_width, nullptr, nullptr);
+				const float pills_height = pill_lines == 0 ? 0.0f
+					: static_cast<float>(pill_lines) * k_pill_height +
+					static_cast<float>(pill_lines - 1) * k_pill_gap;
+				return std::max(header_height, pills_height);
+			}
+
+			return header_height;
+		}
+
+		float control_frame_height()
+		{
+			fonts::push(fonts::k_small);
+			const float height = ImGui::GetFrameHeight();
+			fonts::pop();
+			return height;
 		}
 
 		void draw_text_lines(ImDrawList* list, ImFont* font, float font_size,
@@ -822,63 +904,9 @@ namespace widgets
 			apply_field_keys(option, active, hovered, row_hovered);
 		}
 
-		bool draw_key_chip(command* target, float x, float row_y, bool hovered)
+		void update_row_tooltip(const command* target, const char* note, bool hovered)
 		{
-			if (!has_bound_chip(target)) return false;
-
-			const bool binding = services::hotkeys::is_binding(target);
-			const float chip_y = row_y + (k_row_height - k_chip_height) * 0.5f;
-			const int key = target->toggle_key();
-			const char* text = binding ? "..." : (key != 0 ? services::hotkeys::key_name(key)
-				: services::translation::tr("Bind"));
-			const bool bound = (key != 0) || binding;
-
-			ImGui::SetCursorScreenPos(ImVec2(x, chip_y));
-			ImGui::PushID("key");
-			fonts::push(fonts::k_small);
-			const ImVec2 text_size = ImGui::CalcTextSize(text);
-			fonts::pop();
-
-			const ImVec2 origin = ImGui::GetCursorScreenPos();
-			ImGui::InvisibleButton("##chip", ImVec2(k_chip_width, k_chip_height));
-			const bool chip_hovered = ImGui::IsItemHovered();
-
-			if (bound || hovered || chip_hovered)
-			{
-				ImDrawList* list = ImGui::GetWindowDrawList();
-				const ImVec2 max(origin.x + k_chip_width, origin.y + k_chip_height);
-
-				list->AddRectFilled(origin, max,
-					bound ? theme::accent(0.18f) : IM_COL32(255, 255, 255, 10), 6.0f);
-				list->AddRect(origin, max, bound ? theme::accent(0.55f) : theme::line(), 6.0f, 0, 1.0f);
-
-				fonts::push(fonts::k_small);
-				list->AddText(ImVec2(origin.x + (k_chip_width - text_size.x) * 0.5f,
-						origin.y + (k_chip_height - text_size.y) * 0.5f),
-					bound ? theme::text() : theme::dim(), text);
-				fonts::pop();
-			}
-
-			if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
-			{
-				services::hotkeys::begin_bind(target);
-			}
-			else if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
-			{
-				target->set_toggle_key(0);
-			}
-			else if (chip_hovered)
-			{
-				ImGui::SetTooltip("%s", services::translation::tr("Click to bind, right click to clear"));
-			}
-			ImGui::PopID();
-			return chip_hovered;
-		}
-
-		void update_row_tooltip(const command* target, const char* note, bool hovered,
-			bool chip_hovered, bool bindable)
-		{
-			if (hovered && !chip_hovered && !ImGui::IsAnyItemActive())
+			if (hovered && !ImGui::IsAnyItemActive())
 			{
 				const float now = static_cast<float>(ImGui::GetTime());
 				if (g_hover_row != target)
@@ -888,7 +916,7 @@ namespace widgets
 				}
 				else if (now - g_hover_since >= k_tooltip_delay)
 				{
-					draw_tooltip(note, bindable);
+					draw_tooltip(note);
 				}
 			}
 			else if (g_hover_row == target)
@@ -897,28 +925,26 @@ namespace widgets
 			}
 		}
 
-		void draw_grid_toggle(layout_item& item, float x, float row_y, const grid_metrics& metrics,
+		void draw_grid_toggle(layout_item& item, float x, float row_y, float width, float row_height,
 			const font_metrics& fm)
 		{
 			ImDrawList* list = ImGui::GetWindowDrawList();
-			const bool has_chip = has_bound_chip(item.target);
-			const float hit_width = std::max(1.0f,
-				metrics.track - (has_chip ? k_tile_pad + k_chip_gap + k_chip_width : 0.0f));
 			const ImVec2 rect_min(x, row_y);
-			const ImVec2 rect_max(x + metrics.track, row_y + metrics.row_height);
+			const ImVec2 rect_max(x + width, row_y + row_height);
 			const bool hovered = ImGui::IsMouseHoveringRect(rect_min, rect_max, true);
 
 			ImGui::PushID(item.target);
 			ImGui::SetCursorScreenPos(rect_min);
-			ImGui::InvisibleButton("##toggle", ImVec2(hit_width, metrics.row_height));
+			ImGui::InvisibleButton("##toggle", ImVec2(std::max(1.0f, width), row_height));
 			bool& enabled = item.target->is_enabled();
 			if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) enabled = !enabled;
-			if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) services::hotkeys::begin_bind(item.target);
+			if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
+				services::hotkeys::begin_bind(item.target);
 
 			draw_toggle_surface(list, rect_min, rect_max, enabled, hovered, true);
 
 			const float label_x = x + k_tile_pad;
-			const float text_width = grid_text_width(item, metrics.track);
+			const float text_width = grid_text_width(item, width);
 			fonts::push(fonts::k_label);
 			ImFont* label_font = ImGui::GetFont();
 			const float label_size = ImGui::GetFontSize();
@@ -948,7 +974,7 @@ namespace widgets
 					static_cast<float>(suffix_count - 1) * 2.0f;
 			}
 
-			float text_y = row_y + (metrics.row_height - content_height) * 0.5f;
+			float text_y = row_y + (row_height - content_height) * 0.5f;
 			const ImU32 text_color = (enabled || hovered) ? theme::text() : IM_COL32(182, 192, 210, 255);
 			draw_text_lines(list, label_font, label_size, lines, label_x, text_y, fm.label_line_height,
 				2.0f, text_color, false, 0.0f);
@@ -960,21 +986,17 @@ namespace widgets
 					fm.small_line_height, 2.0f, theme::dim(), false, 0.0f);
 			}
 
-			bool chip_hovered = false;
-			if (has_chip)
-				chip_hovered = draw_key_chip(item.target,
-					x + metrics.track - k_tile_pad - k_chip_width, row_y, hovered);
-			update_row_tooltip(item.target, item.note, hovered, chip_hovered, true);
+			update_row_tooltip(item.target, item.note, hovered);
 			ImGui::PopID();
 		}
 
-		void draw_grid_action(layout_item& item, float x, float row_y, const grid_metrics& metrics,
+		void draw_grid_action(layout_item& item, float x, float row_y, float width, float row_height,
 			const font_metrics& fm)
 		{
 			ImDrawList* list = ImGui::GetWindowDrawList();
 			ImGui::PushID(item.target);
 			ImGui::SetCursorScreenPos(ImVec2(x, row_y));
-			const bool pressed = ImGui::InvisibleButton("##action", ImVec2(metrics.track, metrics.row_height));
+			const bool pressed = ImGui::InvisibleButton("##action", ImVec2(width, row_height));
 			const bool hovered = ImGui::IsItemHovered();
 			const bool held = ImGui::IsItemActive();
 
@@ -982,12 +1004,12 @@ namespace widgets
 			const ImU32 background = ImGui::GetColorU32(
 				held ? ImGuiCol_ButtonActive : (hovered ? ImGuiCol_ButtonHovered : ImGuiCol_Button));
 			const ImVec2 rect_min(x, row_y);
-			const ImVec2 rect_max(x + metrics.track, row_y + metrics.row_height);
+			const ImVec2 rect_max(x + width, row_y + row_height);
 			list->AddRectFilled(rect_min, rect_max, background, style.FrameRounding);
 			if (hovered)
 				list->AddRect(rect_min, rect_max, theme::accent(0.40f), style.FrameRounding, 0, 1.0f);
 
-			const float text_width = grid_text_width(item, metrics.track);
+			const float text_width = grid_text_width(item, width);
 			fonts::push(fonts::k_label);
 			ImFont* label_font = ImGui::GetFont();
 			const float label_size = ImGui::GetFontSize();
@@ -1017,7 +1039,7 @@ namespace widgets
 					static_cast<float>(suffix_count - 1) * 2.0f;
 			}
 
-			float text_y = row_y + (metrics.row_height - content_height) * 0.5f;
+			float text_y = row_y + (row_height - content_height) * 0.5f;
 			const ImU32 text_color = ImGui::GetColorU32(ImGuiCol_Text);
 			draw_text_lines(list, label_font, label_size, title_lines, x + k_tile_pad, text_y,
 				fm.label_line_height, 2.0f, text_color, true, text_width);
@@ -1030,32 +1052,21 @@ namespace widgets
 			}
 
 			if (pressed) registry::request_action(item.target);
-			update_row_tooltip(item.target, item.note, hovered, false, false);
+			update_row_tooltip(item.target, item.note, hovered);
 			ImGui::PopID();
 		}
 
-		float draw_control_entry(control_entry& entry, float x, float y, float available,
+		void draw_control_entry(control_entry& entry, float x, float y, float available, float height,
 			float title_col, float label_col, const font_metrics& fm)
 		{
-			const bool has_chip = !entry.action && has_bound_chip(entry.target);
-			const float reserve = has_chip ? k_chip_gap + k_chip_width : 0.0f;
 			const float title_text_width = std::max(1.0f, title_col - k_tile_pad - k_control_gap);
 			const float controls_x = x + title_col;
-			const float controls_width = std::max(64.0f, available - title_col - k_tile_pad - reserve);
-			const int title_count = entry.action ? 1
-				: wrap_line_count(fonts::k_label, entry.title, title_text_width);
-			const int suffix_count = entry.suffix != nullptr
-				? wrap_line_count(fonts::k_small, entry.suffix, title_text_width)
-				: 0;
-			const float header_height = title_header_height(title_count, suffix_count, fm);
+			const float controls_width = std::max(64.0f, available - title_col - k_tile_pad);
+			const float frame_height = control_frame_height();
 			ImDrawList* list = ImGui::GetWindowDrawList();
 
 			if (entry.action)
 			{
-				const float fields_height = entry.fields.empty() ? 0.0f
-					: static_cast<float>(entry.fields.size()) * k_row_height +
-					static_cast<float>(entry.fields.size() - 1) * k_subrow_gap;
-				const float height = std::max(header_height, fields_height);
 				const float button_width = std::min(entry.button_width, std::max(64.0f, title_col - k_tile_pad));
 
 				ImGui::SetCursorScreenPos(ImVec2(x, y));
@@ -1092,7 +1103,7 @@ namespace widgets
 					ImGui::PushID(static_cast<int>(i));
 					if (option.kind != option_kind::boolean)
 					{
-						const float frame_y = field_y + (k_row_height - ImGui::GetFrameHeight()) * 0.5f;
+						const float frame_y = field_y + (k_row_height - frame_height) * 0.5f;
 						draw_option_field(option, controls_x + label_offset, frame_y,
 							std::max(64.0f, controls_width - label_offset), false);
 					}
@@ -1102,8 +1113,8 @@ namespace widgets
 				const ImVec2 rect_min(x, y);
 				const ImVec2 rect_max(x + available, y + height);
 				const bool hovered = ImGui::IsMouseHoveringRect(rect_min, rect_max, true);
-				update_row_tooltip(entry.target, entry.note, hovered, false, false);
-				return height;
+				update_row_tooltip(entry.target, entry.note, hovered);
+				return;
 			}
 
 			std::vector<int> pill_rows;
@@ -1113,7 +1124,6 @@ namespace widgets
 			const float pills_height = pill_line_count == 0 ? 0.0f
 				: static_cast<float>(pill_line_count) * k_pill_height +
 				static_cast<float>(pill_line_count - 1) * k_pill_gap;
-			const float height = std::max(header_height, pills_height);
 			const ImVec2 rect_min(x, y);
 			const ImVec2 rect_max(x + available, y + height);
 			const bool hovered = ImGui::IsMouseHoveringRect(rect_min, rect_max, true);
@@ -1122,7 +1132,8 @@ namespace widgets
 			ImGui::InvisibleButton("##row_toggle", ImVec2(std::max(1.0f, title_col), height));
 			bool& enabled = entry.target->is_enabled();
 			if (ImGui::IsItemClicked(ImGuiMouseButton_Left)) enabled = !enabled;
-			if (ImGui::IsItemClicked(ImGuiMouseButton_Right)) services::hotkeys::begin_bind(entry.target);
+			if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
+				services::hotkeys::begin_bind(entry.target);
 
 			draw_toggle_surface(list, rect_min, rect_max, enabled, hovered, false);
 
@@ -1169,7 +1180,7 @@ namespace widgets
 
 			if (entry.has_field)
 			{
-				const float frame_y = y + (height - ImGui::GetFrameHeight()) * 0.5f;
+				const float frame_y = y + (height - frame_height) * 0.5f;
 				draw_option_field(entry.field, controls_x, frame_y, controls_width, hovered);
 			}
 
@@ -1198,12 +1209,7 @@ namespace widgets
 				}
 			}
 
-			bool chip_hovered = false;
-			if (has_chip)
-				chip_hovered = draw_key_chip(entry.target,
-					x + available - k_tile_pad - k_chip_width, y, hovered);
-			update_row_tooltip(entry.target, entry.note, hovered, chip_hovered, true);
-			return height;
+			update_row_tooltip(entry.target, entry.note, hovered);
 		}
 	}
 
@@ -1232,26 +1238,20 @@ namespace widgets
 		float y = start.y;
 		if (!grid_order.empty())
 		{
-			const int columns = choose_grid_columns(measured, grid_order, available);
-			const grid_metrics metrics = build_grid_metrics(measured, grid_order, columns, available,
-				tag_category, fm);
-			const int count = static_cast<int>(grid_order.size());
-			const int rows = (count + metrics.columns - 1) / metrics.columns;
-			for (int row = 0; row < rows; ++row)
+			const std::vector<grid_row> rows = build_grid_rows(measured, grid_order, available, fm);
+			for (size_t row = 0; row < rows.size(); ++row)
 			{
-				const int first = row * metrics.columns;
-				const int last = std::min(first + metrics.columns, count);
-				for (int i = first; i < last; ++i)
+				for (const grid_slot& slot : rows[row].slots)
 				{
-					const float x = start.x + static_cast<float>(i - first) * (metrics.track + k_grid_gap_x);
-					layout_item& item = measured[grid_order[i]];
+					const float x = start.x + slot.x;
+					layout_item& item = measured[slot.index];
 					if (item.action)
-						draw_grid_action(item, x, y, metrics, fm);
+						draw_grid_action(item, x, y, slot.width, rows[row].height, fm);
 					else
-						draw_grid_toggle(item, x, y, metrics, fm);
+						draw_grid_toggle(item, x, y, slot.width, rows[row].height, fm);
 				}
-				y += metrics.row_height;
-				if (row + 1 < rows) y += k_grid_gap_y;
+				y += rows[row].height;
+				if (row + 1 < rows.size()) y += k_grid_gap_y;
 			}
 		}
 
@@ -1260,14 +1260,31 @@ namespace widgets
 			if (!grid_order.empty()) y += k_grid_block_gap;
 			std::vector<control_entry> entries;
 			build_control_entries(measured, control_order, entries);
-			const float title_col = control_title_width(entries, available);
+			const int columns = choose_control_columns(available);
+			const float track = (available - static_cast<float>(columns - 1) * k_control_column_gap) /
+				static_cast<float>(columns);
+			const float title_col = control_title_width(entries, track);
 			const float label_col = action_label_width(entries);
-			for (size_t i = 0; i < entries.size(); ++i)
+			const size_t rows = (entries.size() + static_cast<size_t>(columns) - 1) /
+				static_cast<size_t>(columns);
+			for (size_t row = 0; row < rows; ++row)
 			{
-				if (i > 0) y += k_control_row_gap;
-				ImGui::PushID(static_cast<int>(i));
-				y += draw_control_entry(entries[i], start.x, y, available, title_col, label_col, fm);
-				ImGui::PopID();
+				const size_t first = row * static_cast<size_t>(columns);
+				const size_t last = std::min(first + static_cast<size_t>(columns), entries.size());
+				float row_height = 0.0f;
+				for (size_t i = first; i < last; ++i)
+					row_height = std::max(row_height,
+						control_entry_height(entries[i], track, title_col, fm));
+				if (row > 0) y += k_control_row_gap;
+				for (size_t i = first; i < last; ++i)
+				{
+					const float x = start.x + static_cast<float>(i - first) *
+						(track + k_control_column_gap);
+					ImGui::PushID(static_cast<int>(i));
+					draw_control_entry(entries[i], x, y, track, row_height, title_col, label_col, fm);
+					ImGui::PopID();
+				}
+				y += row_height;
 			}
 		}
 

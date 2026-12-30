@@ -1,12 +1,14 @@
 #include "stdafx.hpp"
 #include "gui/shell.hpp"
 
+#include "backend/command.hpp"
 #include "game/camera.hpp"
 #include "game/tracking.hpp"
 #include "gui/anim.hpp"
 #include "gui/draw.hpp"
 #include "gui/fonts.hpp"
 #include "gui/theme.hpp"
+#include "services/hotkeys.hpp"
 #include "services/translation.hpp"
 #include "version.hpp"
 #include "views/features.hpp"
@@ -24,12 +26,24 @@ namespace
 	constexpr float k_rounding = 14.0f;
 	constexpr float k_padding = 28.0f;
 	constexpr float k_search_width = 244.0f;
+	constexpr float k_hotkey_button_height = 32.0f;
+	constexpr float k_hotkey_button_min = 72.0f;
+	constexpr float k_hotkey_chip_width = 58.0f;
+	constexpr float k_hotkey_chip_height = 26.0f;
+	constexpr float k_hotkey_row_height = 32.0f;
+	constexpr float k_hotkey_panel_width = 380.0f;
+	constexpr float k_hotkey_panel_max_height = 430.0f;
+	constexpr float k_hotkey_panel_pad_x = 16.0f;
+	constexpr float k_hotkey_panel_pad_y = 14.0f;
+	constexpr float k_hotkey_panel_title_gap = 8.0f;
+	constexpr float k_hotkey_row_gap = 4.0f;
+	constexpr float k_hotkey_gap = 8.0f;
 	constexpr float k_pill_rounding = 9.0f;
 	constexpr float k_group_pill = 38.0f;
 	constexpr float k_sub_pill = 34.0f;
 
 	ImVec2 g_position;
-	float g_width = 1024.0f;
+	float g_width = 920.0f;
 	float g_height = 656.0f;
 	bool g_placed = false;
 	bool g_dragging = false;
@@ -42,10 +56,13 @@ namespace
 	int g_group = 0;
 	int g_tab = 0;
 	char g_search[128] = "";
+	bool g_hotkeys_open = false;
+	bool g_hotkey_button_hovered = false;
+	ImVec2 g_hotkey_anchor;
 
 	ImVec2 panel_size(const ImGuiIO& io)
 	{
-		const float width = std::min(std::clamp(io.DisplaySize.x * 0.80f, 980.0f, 1280.0f),
+		const float width = std::min(std::clamp(io.DisplaySize.x * 0.72f, 880.0f, 1120.0f),
 			std::max(640.0f, io.DisplaySize.x - 48.0f));
 		const float height = std::min(std::clamp(io.DisplaySize.y * 0.82f, 640.0f, 820.0f),
 			std::max(480.0f, io.DisplaySize.y - 48.0f));
@@ -240,6 +257,174 @@ namespace
 		return over_item;
 	}
 
+	void draw_hotkey_chip(command* target, float x, float y)
+	{
+		const bool binding = services::hotkeys::is_binding(target);
+		const int key = target->toggle_key();
+		const bool bound = key != 0 || binding;
+		const char* text = binding ? "..." : (key != 0 ? services::hotkeys::key_name(key)
+			: services::translation::tr("Bind"));
+
+		ImGui::SetCursorScreenPos(ImVec2(x, y));
+		ImGui::PushID("hotkey_chip");
+		fonts::push(fonts::k_small);
+		const ImVec2 text_size = ImGui::CalcTextSize(text);
+		fonts::pop();
+
+		const ImVec2 origin = ImGui::GetCursorScreenPos();
+		ImGui::InvisibleButton("##chip", ImVec2(k_hotkey_chip_width, k_hotkey_chip_height));
+		const bool hovered = ImGui::IsItemHovered();
+		const ImVec2 max(origin.x + k_hotkey_chip_width, origin.y + k_hotkey_chip_height);
+		ImDrawList* list = ImGui::GetWindowDrawList();
+		list->AddRectFilled(origin, max,
+			bound ? theme::accent(hovered ? 0.28f : 0.18f)
+				: (hovered ? IM_COL32(255, 255, 255, 18) : IM_COL32(255, 255, 255, 10)), 6.0f);
+		list->AddRect(origin, max,
+			bound ? theme::accent(hovered ? 0.78f : 0.55f)
+				: (hovered ? theme::accent(0.45f) : theme::line()), 6.0f, 0, 1.0f);
+
+		fonts::push(fonts::k_small);
+		list->AddText(ImVec2(origin.x + (k_hotkey_chip_width - text_size.x) * 0.5f,
+				origin.y + (k_hotkey_chip_height - text_size.y) * 0.5f),
+			bound || hovered ? theme::text() : theme::dim(), text);
+		fonts::pop();
+
+		if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
+		{
+			services::hotkeys::begin_bind(target);
+		}
+		else if (ImGui::IsItemClicked(ImGuiMouseButton_Right))
+		{
+			target->set_toggle_key(0);
+		}
+		ImGui::PopID();
+	}
+
+	void draw_hotkeys_panel()
+	{
+		std::vector<command*> bound;
+		for (command* target : registry::commands())
+		{
+			if (target == nullptr || target->is_action()) continue;
+			if (target->toggle_key() == 0 && !services::hotkeys::is_binding(target)) continue;
+			bound.push_back(target);
+		}
+
+		const ImVec2 display = ImGui::GetIO().DisplaySize;
+		fonts::push(fonts::k_label);
+		const float title_height = ImGui::GetTextLineHeight();
+		fonts::pop();
+		fonts::push(fonts::k_small);
+		const float small_line_height = ImGui::GetTextLineHeight();
+		fonts::pop();
+
+		const int count = static_cast<int>(bound.size());
+		const float rows_height = count == 0 ? small_line_height
+			: static_cast<float>(count) * k_hotkey_row_height +
+			static_cast<float>(count - 1) * k_hotkey_row_gap;
+		const float width = std::min(k_hotkey_panel_width, std::max(240.0f, display.x - 48.0f));
+		const float max_height = std::min(k_hotkey_panel_max_height,
+			std::max(120.0f, display.y - 48.0f));
+		const float height = std::min(2.0f * k_hotkey_panel_pad_y + title_height +
+			k_hotkey_panel_title_gap + rows_height, max_height);
+
+		const float panel_x = std::clamp(g_hotkey_anchor.x - width, 8.0f,
+			std::max(8.0f, display.x - width - 8.0f));
+		const float panel_y = std::clamp(g_hotkey_anchor.y, 8.0f,
+			std::max(8.0f, display.y - height - 8.0f));
+
+		ImGui::SetNextWindowPos(ImVec2(panel_x, panel_y), ImGuiCond_Always);
+		ImGui::SetNextWindowSize(ImVec2(width, height), ImGuiCond_Always);
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,
+			ImVec2(k_hotkey_panel_pad_x, k_hotkey_panel_pad_y));
+		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, 0.0f));
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 12.0f);
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.0f);
+		ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.055f, 0.067f, 0.094f, 0.98f));
+		ImGui::PushStyleColor(ImGuiCol_Border, theme::accent(0.32f));
+
+		const ImGuiWindowFlags panel_flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
+			ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar |
+			ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoNav;
+		if (!ImGui::Begin("##hotkeys_panel", nullptr, panel_flags))
+		{
+			ImGui::End();
+			ImGui::PopStyleColor(2);
+			ImGui::PopStyleVar(4);
+			return;
+		}
+
+		const bool panel_hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows);
+
+		fonts::push(fonts::k_label);
+		ImGui::TextUnformatted(services::translation::tr("Hotkeys"));
+		fonts::pop();
+		ImGui::Dummy(ImVec2(0.0f, k_hotkey_panel_title_gap));
+
+		if (count == 0)
+		{
+			fonts::push(fonts::k_small);
+			ImGui::PushStyleColor(ImGuiCol_Text, theme::vec4(theme::dim()));
+			ImGui::TextUnformatted(services::translation::tr("No bound hotkeys."));
+			ImGui::PopStyleColor();
+			fonts::pop();
+		}
+		else
+		{
+			const float list_height = height - 2.0f * k_hotkey_panel_pad_y - title_height -
+				k_hotkey_panel_title_gap;
+			ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
+			if (ImGui::BeginChild("##hotkey_list", ImVec2(0.0f, list_height), ImGuiChildFlags_None,
+				ImGuiWindowFlags_NoSavedSettings))
+			{
+				ImDrawList* list = ImGui::GetWindowDrawList();
+				for (int i = 0; i < count; ++i)
+				{
+					command* target = bound[static_cast<size_t>(i)];
+					const char* name = services::translation::tr(target->name());
+					const float row_width = ImGui::GetContentRegionAvail().x;
+					const ImVec2 row_min = ImGui::GetCursorScreenPos();
+					const ImVec2 row_max(row_min.x + row_width, row_min.y + k_hotkey_row_height);
+					const bool row_hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows) &&
+						ImGui::IsMouseHoveringRect(row_min, row_max, true);
+
+					ImGui::PushID(target);
+					ImGui::SetCursorScreenPos(row_min);
+					ImGui::Dummy(ImVec2(std::max(1.0f, row_width), k_hotkey_row_height));
+					if (row_hovered)
+						list->AddRectFilled(row_min, row_max, IM_COL32(255, 255, 255, 10), 6.0f);
+
+					const float chip_x = row_max.x - k_hotkey_chip_width;
+					fonts::push(fonts::k_small);
+					const float text_y = row_min.y +
+						(k_hotkey_row_height - ImGui::GetTextLineHeight()) * 0.5f;
+					list->PushClipRect(ImVec2(row_min.x + 8.0f, row_min.y),
+						ImVec2(std::max(row_min.x + 8.0f, chip_x - 8.0f), row_max.y), true);
+					list->AddText(ImVec2(row_min.x + 8.0f, text_y),
+						row_hovered ? theme::text() : IM_COL32(202, 210, 225, 255), name);
+					list->PopClipRect();
+					fonts::pop();
+
+					draw_hotkey_chip(target, chip_x,
+						row_min.y + (k_hotkey_row_height - k_hotkey_chip_height) * 0.5f);
+
+					const float next_y = row_min.y + k_hotkey_row_height +
+						(i + 1 < count ? k_hotkey_row_gap : 0.0f);
+					ImGui::SetCursorScreenPos(ImVec2(row_min.x, next_y));
+					ImGui::Dummy(ImVec2(0.0f, 0.0f));
+					ImGui::PopID();
+				}
+			}
+			ImGui::EndChild();
+			ImGui::PopStyleVar();
+		}
+
+		ImGui::End();
+		ImGui::PopStyleColor(2);
+		ImGui::PopStyleVar(4);
+		if (!panel_hovered && !g_hotkey_button_hovered) g_hotkeys_open = false;
+	}
+
 	bool draw_sub_bar(ImDrawList* list, const ImVec2& origin, const ImVec2& size,
 		const views::sections::group& group)
 	{
@@ -259,7 +444,14 @@ namespace
 
 		const float search_width = group.m_settings ? 0.0f
 			: std::clamp(size.x * 0.22f, 150.0f, k_search_width);
-		const float limit = size.x - (group.m_settings ? k_padding : k_padding + search_width + 18.0f);
+		const char* hotkey_label = services::translation::tr("Hotkeys");
+		fonts::push(fonts::k_small);
+		const float hotkey_text_width = ImGui::CalcTextSize(hotkey_label).x;
+		fonts::pop();
+		const float hotkey_width = std::max(k_hotkey_button_min, hotkey_text_width + 28.0f);
+		const float right_reserve = hotkey_width + k_hotkey_gap +
+			(group.m_settings ? 0.0f : search_width + k_hotkey_gap);
+		const float limit = size.x - k_padding - right_reserve - 10.0f;
 		const float start_x = k_padding - 2.0f;
 		constexpr int max_tabs = 16;
 		const int wanted = std::min(count, max_tabs);
@@ -355,6 +547,22 @@ namespace
 			fonts::pop();
 		}
 
+		const float hotkey_x = group.m_settings
+			? size.x - k_padding - hotkey_width
+			: size.x - k_padding - search_width - k_hotkey_gap - hotkey_width;
+		const float hotkey_y = k_tab_bar + (k_sub_tab_bar - k_hotkey_button_height) * 0.5f - 1.0f;
+		ImGui::SetCursorPos(ImVec2(hotkey_x, hotkey_y));
+		ImGui::PushID("hotkey_manager");
+		fonts::push(fonts::k_small);
+		ImGui::Button(hotkey_label, ImVec2(hotkey_width, k_hotkey_button_height));
+		const bool hotkey_hovered = ImGui::IsItemHovered();
+		fonts::pop();
+		if (hotkey_hovered) over_item = true;
+		g_hotkey_button_hovered = hotkey_hovered;
+		g_hotkey_anchor = ImVec2(origin.x + hotkey_x + hotkey_width,
+			origin.y + hotkey_y + k_hotkey_button_height);
+		ImGui::PopID();
+
 		if (!group.m_settings)
 		{
 			fonts::push(fonts::k_small);
@@ -430,7 +638,7 @@ namespace shell
 	void reset()
 	{
 		g_position = ImVec2();
-		g_width = 1024.0f;
+		g_width = 920.0f;
 		g_height = 656.0f;
 		g_placed = false;
 		g_dragging = false;
@@ -443,11 +651,15 @@ namespace shell
 		g_group = 0;
 		g_tab = 0;
 		g_search[0] = '\0';
+		g_hotkeys_open = false;
+		g_hotkey_button_hovered = false;
+		g_hotkey_anchor = ImVec2();
 	}
 
 	void draw()
 	{
 		const ImGuiIO& io = ImGui::GetIO();
+		g_hotkey_button_hovered = false;
 
 		const ImVec2 wanted = panel_size(io);
 		g_width = wanted.x;
@@ -503,8 +715,11 @@ namespace shell
 		const ImVec2 mouse = io.MousePos;
 		const bool inside = mouse.x >= origin.x && mouse.x < origin.x + size.x &&
 			mouse.y >= origin.y && mouse.y < origin.y + k_tab_bar + k_sub_tab_bar;
+		const bool popup_open = ImGui::IsPopupOpen("",
+			ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel);
 
-		if (inside && !over_tabs && !over_sub_tabs && ImGui::IsMouseClicked(ImGuiMouseButton_Left))
+		if (inside && !over_tabs && !over_sub_tabs && !popup_open &&
+			ImGui::IsMouseClicked(ImGuiMouseButton_Left))
 		{
 			g_dragging = true;
 		}
@@ -537,5 +752,8 @@ namespace shell
 
 		ImGui::End();
 		ImGui::PopStyleVar();
+
+		if (g_hotkey_button_hovered) g_hotkeys_open = true;
+		if (g_hotkeys_open) draw_hotkeys_panel();
 	}
 }
