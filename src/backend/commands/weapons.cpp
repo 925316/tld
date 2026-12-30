@@ -1,5 +1,6 @@
 #include "stdafx.hpp"
 #include "backend/commands.hpp"
+#include "game/static_list.hpp"
 #include "game/tracking.hpp"
 
 namespace
@@ -7,6 +8,16 @@ namespace
 	template<typename F>
 	void for_each_gun(F&& func)
 	{
+		if (for_each_static_list("GearManager", "m_Gear", [&](void* gi)
+			{
+				if (!gi) return;
+				void* gun = read_ptr(reinterpret_cast<uintptr_t>(gi), offsets::gear_gun_item);
+				if (gun) func(gun);
+			}))
+		{
+			return;
+		}
+
 		tracking::gear_list().for_each([&](void* gi)
 			{
 				if (!gi) return;
