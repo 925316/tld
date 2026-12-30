@@ -6,6 +6,8 @@ namespace
 	class resist_insomnia : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		resist_insomnia() : command("Medical", "Resist Insomnia") {}
 
 		const char* hint() const override { return "while enabled, sets insomnia resistance to 1e9 hours at 1.0x, preventing insomnia"; }

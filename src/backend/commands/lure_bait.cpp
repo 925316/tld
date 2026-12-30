@@ -7,6 +7,8 @@ namespace
 	class lure_boost : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		lure_boost() : command("Fishing", "Lure Catch Boost") {}
 
 		const char* hint() const override { return "sets the lure catch and rare-fish multipliers with the sliders while enabled"; }
@@ -35,6 +37,8 @@ namespace
 	class bait_boost : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		bait_boost() : command("Fishing", "Bait Weight Boost") {}
 
 		const char* hint() const override { return "sets the minimum fish weight modifier on all baits with the slider"; }

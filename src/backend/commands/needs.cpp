@@ -26,8 +26,29 @@ namespace
 		void on_tick() override
 		{
 			void* inv = comp(&gm_get_inventory);
-			if (inv && Inventory_SetSuppressScent) Inventory_SetSuppressScent(inv, true, nullptr);
+			if (!inv || !Inventory_SetSuppressScent) return;
+			if (m_saved_inventory != inv)
+			{
+				m_saved_inventory = inv;
+				m_saved_suppress = read_bool(reinterpret_cast<uintptr_t>(inv), offsets::inv_suppress_scent);
+			}
+			Inventory_SetSuppressScent(inv, true, nullptr);
 		}
+
+		void on_disable() override { restore(); }
+		void on_shutdown() override { restore(); }
+
+	private:
+		void restore()
+		{
+			if (!m_saved_inventory) return;
+			if (comp(&gm_get_inventory) == m_saved_inventory && Inventory_SetSuppressScent)
+				Inventory_SetSuppressScent(m_saved_inventory, m_saved_suppress, nullptr);
+			m_saved_inventory = nullptr;
+		}
+
+		void* m_saved_inventory = nullptr;
+		bool m_saved_suppress = false;
 	};
 
 	REGISTER_COMMAND(no_scent)

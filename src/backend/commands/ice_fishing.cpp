@@ -33,6 +33,8 @@ namespace
 	class ice_never_freezes : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		ice_never_freezes() : command("Fishing", "Ice Never Freezes") {}
 
 		const char* hint() const override { return "stops fishing holes from freezing over while enabled"; }
@@ -51,6 +53,8 @@ namespace
 	class instant_catch : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_catch() : command("Fishing", "Instant Catch Fish") {}
 
 		const char* hint() const override { return "reduces the wait between catches at fishing holes to zero"; }
@@ -69,6 +73,8 @@ namespace
 	class no_line_snap : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_line_snap() : command("Fishing", "No Line Snap") {}
 
 		const char* hint() const override { return "stops the fishing line from snapping while enabled"; }
@@ -85,6 +91,8 @@ namespace
 	class no_overfishing : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_overfishing() : command("Fishing", "No Overfishing") {}
 
 		const char* hint() const override { return "raises each fishing hole's catch limit to 9999 fish"; }

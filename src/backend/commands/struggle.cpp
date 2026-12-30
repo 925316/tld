@@ -7,6 +7,8 @@ namespace
 	class no_struggle_damage : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_struggle_damage() : command("Combat", "No Struggle Damage") {}
 
 		void on_tick() override
@@ -32,6 +34,8 @@ namespace
 	class no_knockout : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_knockout() : command("Combat", "No Struggle Knockout") {}
 
 		void on_tick() override

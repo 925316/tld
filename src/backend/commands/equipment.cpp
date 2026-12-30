@@ -40,6 +40,8 @@ namespace
 	class clothing_warmth : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		clothing_warmth() : command("Equipment", "Clothing Warmth & Windproof") {}
 
 		void on_tick() override
@@ -68,6 +70,8 @@ namespace
 	class clothing_waterproof : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		clothing_waterproof() : command("Equipment", "Clothing Waterproof") {}
 
 		void on_tick() override
@@ -100,6 +104,8 @@ namespace
 	class torch_no_wind : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		torch_no_wind() : command("Equipment", "Torch Never Blown Out") {}
 
 		void on_tick() override
@@ -183,6 +189,8 @@ namespace
 	class food_no_poison : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		food_no_poison() : command("Equipment", "Food Never Poisons") {}
 
 		void on_tick() override
@@ -215,6 +223,8 @@ namespace
 	class tool_no_degrade : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		tool_no_degrade() : command("Equipment", "Tools Never Degrade") {}
 
 		void on_tick() override
@@ -246,6 +256,8 @@ namespace
 	class repair_never_fail : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		repair_never_fail() : command("Equipment", "Repair Never Fails") {}
 
 		void on_tick() override
@@ -262,6 +274,8 @@ namespace
 	class sharpen_boost : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		sharpen_boost() : command("Equipment", "Sharpen Condition Boost") {}
 
 		void on_tick() override

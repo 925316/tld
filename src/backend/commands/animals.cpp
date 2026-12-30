@@ -34,6 +34,8 @@ namespace
 	class freeze_animals : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		freeze_animals() : command("Animals", "Freeze Animals") {}
 
 		void on_tick() override

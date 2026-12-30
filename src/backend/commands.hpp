@@ -47,13 +47,33 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_bool(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		if (!obj) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+		if (m_saved_object != obj)
+		{
+			m_saved_object = obj;
+			m_saved_value = read_bool(address, m_offset);
+		}
+		write_bool(address, m_offset, m_value);
 	}
 
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
+
 private:
+	void restore()
+	{
+		if (!m_saved_object) return;
+		if (comp(m_getter) == m_saved_object)
+			write_bool(reinterpret_cast<uintptr_t>(m_saved_object), m_offset, m_saved_value);
+		m_saved_object = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	bool m_value;
+	void* m_saved_object = nullptr;
+	bool m_saved_value = false;
 };
 
 // Writes a constant float into an object field every frame while enabled.
@@ -72,13 +92,33 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_float(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		if (!obj) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+		if (m_saved_object != obj)
+		{
+			m_saved_object = obj;
+			m_saved_value = read_float(address, m_offset);
+		}
+		write_float(address, m_offset, m_value);
 	}
 
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
+
 private:
+	void restore()
+	{
+		if (!m_saved_object) return;
+		if (comp(m_getter) == m_saved_object)
+			write_float(reinterpret_cast<uintptr_t>(m_saved_object), m_offset, m_saved_value);
+		m_saved_object = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
+	void* m_saved_object = nullptr;
+	float m_saved_value = 0.0f;
 };
 
 // Writes a constant int into an object field every frame while enabled.
@@ -97,13 +137,33 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_int(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		if (!obj) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+		if (m_saved_object != obj)
+		{
+			m_saved_object = obj;
+			m_saved_value = read_int(address, m_offset);
+		}
+		write_int(address, m_offset, m_value);
 	}
 
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
+
 private:
+	void restore()
+	{
+		if (!m_saved_object) return;
+		if (comp(m_getter) == m_saved_object)
+			write_int(reinterpret_cast<uintptr_t>(m_saved_object), m_offset, m_saved_value);
+		m_saved_object = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	int m_value;
+	void* m_saved_object = nullptr;
+	int m_saved_value = 0;
 };
 
 // Button that runs a callback once per press.
@@ -150,6 +210,51 @@ public:
 
 private:
 	uintptr_t m_rva;
+};
+
+// Wraps a built-in console command that toggles a boolean when called with no
+// arguments. The command is invoked once on enable and once on disable, so the
+// row behaves as a real switch instead of a one-shot button.
+class console_toggle_command : public command
+{
+public:
+	console_toggle_command(const char* category, const char* name, uintptr_t rva, const char* hint = nullptr)
+		: command(category, name, 0, hint)
+		, m_rva(rva)
+	{
+	}
+
+	void on_enable() override
+	{
+		if (m_applied) return;
+		invoke();
+		m_applied = true;
+	}
+
+	void on_disable() override
+	{
+		if (!m_applied) return;
+		invoke();
+		m_applied = false;
+	}
+
+	void on_shutdown() override
+	{
+		if (!m_applied) return;
+		invoke();
+		m_applied = false;
+	}
+
+private:
+	void invoke()
+	{
+		if (!g_game_assembly_base || m_rva == 0) return;
+		using console_fn = void (*)(void*);
+		reinterpret_cast<console_fn>(g_game_assembly_base + m_rva)(nullptr);
+	}
+
+	uintptr_t m_rva;
+	bool m_applied = false;
 };
 
 // Empties one or more managed List<T> fields every frame while enabled.
@@ -199,8 +304,18 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_float(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		if (!obj) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+		if (m_saved_object != obj)
+		{
+			m_saved_object = obj;
+			m_saved_value = read_float(address, m_offset);
+		}
+		write_float(address, m_offset, m_value);
 	}
+
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
 
 	void collect_options(std::vector<command_option>& options) override
 	{
@@ -208,12 +323,22 @@ public:
 	}
 
 private:
+	void restore()
+	{
+		if (!m_saved_object) return;
+		if (comp(m_getter) == m_saved_object)
+			write_float(reinterpret_cast<uintptr_t>(m_saved_object), m_offset, m_saved_value);
+		m_saved_object = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
 	float m_min;
 	float m_max;
 	const char* m_format;
+	void* m_saved_object = nullptr;
+	float m_saved_value = 0.0f;
 };
 
 // Writes a slider-controlled int into an object field every frame.
@@ -234,8 +359,18 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_int(reinterpret_cast<uintptr_t>(obj), m_offset, m_value);
+		if (!obj) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+		if (m_saved_object != obj)
+		{
+			m_saved_object = obj;
+			m_saved_value = read_int(address, m_offset);
+		}
+		write_int(address, m_offset, m_value);
 	}
+
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
 
 	void collect_options(std::vector<command_option>& options) override
 	{
@@ -243,11 +378,21 @@ public:
 	}
 
 private:
+	void restore()
+	{
+		if (!m_saved_object) return;
+		if (comp(m_getter) == m_saved_object)
+			write_int(reinterpret_cast<uintptr_t>(m_saved_object), m_offset, m_saved_value);
+		m_saved_object = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	int m_value;
 	int m_min;
 	int m_max;
+	void* m_saved_object = nullptr;
+	int m_saved_value = 0;
 };
 
 // Writes a constant bool into a static field (via klass->static_fields).
@@ -266,13 +411,36 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_static_bool(obj, m_offset, m_value);
+		if (!obj) return;
+		void* fields = static_fields(obj);
+		if (!fields) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(fields);
+		if (m_saved_fields != fields)
+		{
+			m_saved_fields = fields;
+			m_saved_value = read_bool(address, m_offset);
+		}
+		write_bool(address, m_offset, m_value);
 	}
 
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
+
 private:
+	void restore()
+	{
+		if (!m_saved_fields) return;
+		void* obj = comp(m_getter);
+		if (obj && static_fields(obj) == m_saved_fields)
+			write_bool(reinterpret_cast<uintptr_t>(m_saved_fields), m_offset, m_saved_value);
+		m_saved_fields = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	bool m_value;
+	void* m_saved_fields = nullptr;
+	bool m_saved_value = false;
 };
 
 // Writes a slider-controlled float into a static field.
@@ -295,8 +463,20 @@ public:
 	void on_tick() override
 	{
 		void* obj = comp(m_getter);
-		if (obj) write_static_float(obj, m_offset, m_value);
+		if (!obj) return;
+		void* fields = static_fields(obj);
+		if (!fields) return;
+		uintptr_t address = reinterpret_cast<uintptr_t>(fields);
+		if (m_saved_fields != fields)
+		{
+			m_saved_fields = fields;
+			m_saved_value = read_float(address, m_offset);
+		}
+		write_float(address, m_offset, m_value);
 	}
+
+	void on_disable() override { restore(); }
+	void on_shutdown() override { restore(); }
 
 	void collect_options(std::vector<command_option>& options) override
 	{
@@ -304,10 +484,21 @@ public:
 	}
 
 private:
+	void restore()
+	{
+		if (!m_saved_fields) return;
+		void* obj = comp(m_getter);
+		if (obj && static_fields(obj) == m_saved_fields)
+			write_float(reinterpret_cast<uintptr_t>(m_saved_fields), m_offset, m_saved_value);
+		m_saved_fields = nullptr;
+	}
+
 	game_component_getter* m_getter;
 	uintptr_t m_offset;
 	float m_value;
 	float m_min;
 	float m_max;
 	const char* m_format;
+	void* m_saved_fields = nullptr;
+	float m_saved_value = 0.0f;
 };

@@ -8,6 +8,8 @@ namespace
 	class instant_cook : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_cook() : command("Crafting", "Instant Cook") {}
 
 		const char* hint() const override { return "sets cooking and ready time to zero on all cookables while enabled"; }
@@ -26,6 +28,8 @@ namespace
 	class cook_time : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		cook_time() : command("Crafting", "Cook Time") {}
 
 		const char* hint() const override { return "sets the cooking time of all cookables to the chosen minutes"; }
@@ -50,6 +54,8 @@ namespace
 	class instant_ignite : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_ignite() : command("Crafting", "Instant Ignite") {}
 
 		const char* hint() const override { return "reduces tinder and torch ignite time to zero for all fire starters"; }
@@ -68,6 +74,8 @@ namespace
 	class cooking_speed : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		cooking_speed() : command("Crafting", "Cooking Pot Time Multiplier") {}
 
 		const char* hint() const override { return "sets the cooking pot's cooking time multiplier with the slider"; }

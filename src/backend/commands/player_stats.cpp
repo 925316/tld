@@ -23,6 +23,8 @@ namespace
 	class max_hp_slider : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		max_hp_slider() : command("Player", "Set Max HP") {}
 
 		const char* hint() const override { return "sets max condition HP to the slider amount every frame and clamps current HP"; }
@@ -49,6 +51,8 @@ namespace
 	class condition_percent : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		condition_percent() : command("Player", "Condition Bonus %") {}
 
 		const char* hint() const override { return "sets the condition bonus percentage to the slider amount every frame"; }
@@ -71,6 +75,8 @@ namespace
 	class condition_per_hour : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		condition_per_hour() : command("Player", "Condition Regen") {}
 
 		const char* hint() const override { return "sets condition regeneration bonus per hour to the slider amount every frame"; }
@@ -93,6 +99,8 @@ namespace
 	class warmth_bonus : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		warmth_bonus() : command("Player", "Warmth & Windproof Bonus") {}
 
 		const char* hint() const override { return "overrides clothing warmth and windproof bonuses with the slider values every frame"; }

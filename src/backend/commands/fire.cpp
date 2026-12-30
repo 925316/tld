@@ -7,6 +7,8 @@ namespace
 	class fires_never_die : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		fires_never_die() : command("Fire", "Fires Never Die") {}
 
 		const char* hint() const override { return "marks every existing fire perpetual while enabled"; }

@@ -6,6 +6,8 @@ namespace
 	class no_wetness : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_wetness() : command("Needs", "No Wetness") {}
 
 		const char* hint() const override { return "while enabled, zeroes wetness gain from snow and blizzards; existing wetness stays"; }

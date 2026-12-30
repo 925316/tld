@@ -8,6 +8,8 @@ namespace
 	class campfires_never_burn_out : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		campfires_never_burn_out() : command("Fire", "Campfires Never Burn Out") {}
 
 		const char* hint() const override { return "keeps all campfires and wood stoves from burning out while enabled"; }
@@ -46,6 +48,8 @@ namespace
 	class fires_keep_burning : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		fires_keep_burning() : command("Fire", "Keep Fires Burning") {}
 
 		const char* hint() const override { return "marks every fire perpetual and resets its elapsed burn time"; }

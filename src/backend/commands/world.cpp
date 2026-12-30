@@ -107,6 +107,8 @@ namespace
 	class corpses_never_freeze : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		corpses_never_freeze() : command("World", "Corpses Never Freeze") {}
 
 		const char* hint() const override { return "keeps tracked corpses unfrozen and resets frozen progress to 0% while enabled"; }
@@ -126,6 +128,8 @@ namespace
 	class corpses_never_decay : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		corpses_never_decay() : command("World", "Corpses Never Decay") {}
 
 		const char* hint() const override { return "stops tracked corpses from decaying and keeps them at 100% condition while enabled"; }

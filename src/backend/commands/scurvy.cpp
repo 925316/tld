@@ -6,6 +6,8 @@ namespace
 	class no_scurvy_impact : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_scurvy_impact() : command("Medical", "No Scurvy Effects") {}
 
 		const char* hint() const override { return "while enabled, blocks scurvy and resets its stamina-drain and fatigue multipliers to 1.0"; }

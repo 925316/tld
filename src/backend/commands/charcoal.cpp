@@ -7,6 +7,8 @@ namespace
 	class instant_survey : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_survey() : command("World", "Instant Charcoal Survey") {}
 
 		const char* hint() const override { return "sets the charcoal survey wait to zero game minutes and real seconds"; }

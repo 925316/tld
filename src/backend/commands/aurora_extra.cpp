@@ -6,6 +6,8 @@ namespace
 	class aurora_calm_wildlife : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		aurora_calm_wildlife() : command("Weather", "Calm Aurora Wildlife") {}
 
 		const char* hint() const override { return "zeroes aurora detection and predator damage, restoring normal flee chance while enabled"; }

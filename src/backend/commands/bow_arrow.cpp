@@ -7,6 +7,8 @@ namespace
 	class bow_no_sway : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		bow_no_sway() : command("Weapons", "No Bow Sway") {}
 
 		void on_tick() override
@@ -26,6 +28,8 @@ namespace
 	class bow_damage : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		bow_damage() : command("Weapons", "Bow Damage Multiplier") {}
 
 		void on_tick() override
@@ -50,6 +54,8 @@ namespace
 	class arrow_damage : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		arrow_damage() : command("Weapons", "Arrow Damage") {}
 
 		void on_tick() override
@@ -74,6 +80,8 @@ namespace
 	class arrow_velocity : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		arrow_velocity() : command("Weapons", "Arrow Release Velocity") {}
 
 		void on_tick() override
@@ -98,6 +106,8 @@ namespace
 	class no_bow_degrade : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_bow_degrade() : command("Weapons", "No Bow Degrade") {}
 
 		void on_tick() override

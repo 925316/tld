@@ -18,6 +18,8 @@ namespace
 	class no_recoil : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_recoil() : command("Weapons", "No Recoil") {}
 
 		void on_tick() override
@@ -38,6 +40,8 @@ namespace
 	class no_sway : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_sway() : command("Weapons", "No Sway") {}
 
 		void on_tick() override
@@ -56,6 +60,8 @@ namespace
 	class no_jam : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_jam() : command("Weapons", "No Misfire") {}
 
 		void on_tick() override
@@ -89,6 +95,8 @@ namespace
 	class rapid_fire : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		rapid_fire() : command("Weapons", "Rapid Fire") {}
 
 		void on_tick() override
@@ -107,6 +115,8 @@ namespace
 	class gun_damage : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		gun_damage() : command("Weapons", "Gun Damage") {}
 
 		void on_tick() override
@@ -131,6 +141,8 @@ namespace
 	class gun_accuracy : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		gun_accuracy() : command("Weapons", "Gun Accuracy Range") {}
 
 		void on_tick() override

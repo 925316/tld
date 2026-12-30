@@ -8,6 +8,8 @@ namespace
 	class instant_repair : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_repair() : command("Equipment", "Instant Repair") {}
 
 		const char* hint() const override { return "sets the time needed to repair any gear to zero minutes"; }
@@ -24,6 +26,8 @@ namespace
 	class instant_sharpen : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_sharpen() : command("Equipment", "Instant Sharpening") {}
 
 		const char* hint() const override { return "sets the time needed to sharpen tools to zero minutes"; }
@@ -42,6 +46,8 @@ namespace
 	class repair_amount : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		repair_amount() : command("Equipment", "Repair Condition Gain") {}
 
 		const char* hint() const override { return "sets how much condition each repair restores"; }

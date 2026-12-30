@@ -6,6 +6,8 @@ namespace
 	class mute_voice : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		mute_voice() : command("Audio", "Mute Non-Critical Voice") {}
 
 		const char* hint() const override { return "blocks non-critical voice lines while enabled"; }
@@ -20,6 +22,8 @@ namespace
 	class voice_interval : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		voice_interval() : command("Audio", "Non-Critical Voice Interval") {}
 
 		const char* hint() const override { return "sets the interval between non-critical voice lines in seconds"; }

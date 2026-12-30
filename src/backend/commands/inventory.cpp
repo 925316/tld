@@ -17,6 +17,8 @@ namespace
 	class unlimited_weight : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		unlimited_weight() : command("Inventory", "Unlimited Weight") {}
 
 		const char* hint() const override { return "forces the inventory weight to 0 while enabled"; }
@@ -48,6 +50,8 @@ namespace
 	class no_decay : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_decay() : command("Inventory", "Items Never Decay") {}
 
 		const char* hint() const override { return "stops condition decay on all tracked gear items while enabled"; }

@@ -7,6 +7,8 @@ namespace
 	class first_aid_boost : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		first_aid_boost() : command("Medical", "First Aid HP Boost") {}
 
 		const char* hint() const override { return "sets how much health every first aid item restores"; }
@@ -31,6 +33,8 @@ namespace
 	class instant_first_aid : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_first_aid() : command("Medical", "Instant First Aid") {}
 
 		const char* hint() const override { return "sets the use time of every first aid item to zero seconds"; }
@@ -47,6 +51,8 @@ namespace
 	class free_first_aid : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		free_first_aid() : command("Medical", "Unlimited First Aid Uses") {}
 
 		const char* hint() const override { return "makes first aid items consume no units when used"; }
@@ -63,6 +69,8 @@ namespace
 	class purify_water : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		purify_water() : command("Medical", "Instant Purify Water (5 L)") {}
 
 		const char* hint() const override { return "makes water purification instant and sets the purified amount to 5 liters"; }

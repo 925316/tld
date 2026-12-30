@@ -465,6 +465,8 @@ namespace offsets
 	// extra PlayerMovement
 	constexpr uintptr_t player_forced_movement = 0xA4;
 	constexpr uintptr_t player_force_no_random_sprain = 0xA8;
+	constexpr uintptr_t player_movement_unlimited_sprint = 0x0;
+	constexpr uintptr_t player_movement_forced_mobility_reduction = 0x4;
 	// extra PlayerClimbRope
 	constexpr uintptr_t climb_speed_down_fully_rested = 0x28;
 	constexpr uintptr_t climb_stamina_drain_down = 0x3C;
@@ -510,6 +512,11 @@ namespace rva
 	constexpr uintptr_t render_settings_set_fog_density = 0x3CB9BE0;
 	constexpr uintptr_t render_settings_set_fog_start_distance = 0x3CB9930;
 	constexpr uintptr_t render_settings_set_fog_end_distance = 0x3CB99E0;
+	constexpr uintptr_t render_settings_get_fog = 0x3CB9840;
+	constexpr uintptr_t render_settings_get_ambient_intensity = 0x3CB9740;
+	constexpr uintptr_t render_settings_get_fog_density = 0x3CB9B90;
+	constexpr uintptr_t render_settings_get_fog_start_distance = 0x3CB98E0;
+	constexpr uintptr_t render_settings_get_fog_end_distance = 0x3CB9990;
 	// game
 	constexpr uintptr_t gear_item_get_display_name = 0x858660;
 	constexpr uintptr_t base_ai_get_eye_pos = 0x5B6B90;
@@ -624,6 +631,7 @@ namespace rva
 	constexpr uintptr_t console_manager_spawn_aurora_bear = 0xBF2FB0;
 	constexpr uintptr_t console_manager_use_best_gear_item = 0xBF7880;
 	constexpr uintptr_t console_manager_drop_lit_item_in_hands = 0xBF68C0;
+	constexpr uintptr_t game_manager_update = 0xC66AD0;
 	constexpr uintptr_t game_manager_save_game = 0xC6B580;
 	constexpr uintptr_t game_manager_force_save_game = 0xC6B5F0;
 	constexpr uintptr_t weather_transition_activate_stage = 0x762140;
@@ -777,11 +785,18 @@ extern UnlockBlueprint_fn blueprint_manager_unlock_silent;
 
 using RenderBool_fn = void (*)(bool, void*);
 using RenderFloat_fn = void (*)(float, void*);
+using RenderBoolGetter_fn = bool (*)(void*);
+using RenderFloatGetter_fn = float (*)(void*);
 extern RenderBool_fn render_settings_set_fog;
 extern RenderFloat_fn render_settings_set_ambient_intensity;
 extern RenderFloat_fn render_settings_set_fog_density;
 extern RenderFloat_fn render_settings_set_fog_start_distance;
 extern RenderFloat_fn render_settings_set_fog_end_distance;
+extern RenderBoolGetter_fn render_settings_get_fog;
+extern RenderFloatGetter_fn render_settings_get_ambient_intensity;
+extern RenderFloatGetter_fn render_settings_get_fog_density;
+extern RenderFloatGetter_fn render_settings_get_fog_start_distance;
+extern RenderFloatGetter_fn render_settings_get_fog_end_distance;
 
 // ---- il2cpp runtime API ----
 
@@ -792,6 +807,14 @@ System_String* make_string(const char* utf8);
 
 // ---- typed field/memory helpers ----
 
+using write_observer_fn = void (*)(uintptr_t address, const void* value, size_t size);
+inline write_observer_fn g_write_observer = nullptr;
+
+inline void notify_write(uintptr_t address, const void* value, size_t size)
+{
+	if (g_write_observer) g_write_observer(address, value, size);
+}
+
 inline float read_float(uintptr_t obj, uintptr_t offset)
 {
 	return *reinterpret_cast<float*>(obj + offset);
@@ -799,11 +822,13 @@ inline float read_float(uintptr_t obj, uintptr_t offset)
 
 inline void write_float(uintptr_t obj, uintptr_t offset, float value)
 {
+	notify_write(obj + offset, &value, sizeof(value));
 	*reinterpret_cast<float*>(obj + offset) = value;
 }
 
 inline void write_bool(uintptr_t obj, uintptr_t offset, bool value)
 {
+	notify_write(obj + offset, &value, sizeof(value));
 	*reinterpret_cast<bool*>(obj + offset) = value;
 }
 
@@ -814,11 +839,13 @@ inline int read_int(uintptr_t obj, uintptr_t offset)
 
 inline void write_int(uintptr_t obj, uintptr_t offset, int value)
 {
+	notify_write(obj + offset, &value, sizeof(value));
 	*reinterpret_cast<int*>(obj + offset) = value;
 }
 
 inline void write_int64(uintptr_t obj, uintptr_t offset, long long value)
 {
+	notify_write(obj + offset, &value, sizeof(value));
 	*reinterpret_cast<long long*>(obj + offset) = value;
 }
 

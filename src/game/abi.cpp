@@ -132,6 +132,11 @@ RenderFloat_fn render_settings_set_ambient_intensity = nullptr;
 RenderFloat_fn render_settings_set_fog_density = nullptr;
 RenderFloat_fn render_settings_set_fog_start_distance = nullptr;
 RenderFloat_fn render_settings_set_fog_end_distance = nullptr;
+RenderBoolGetter_fn render_settings_get_fog = nullptr;
+RenderFloatGetter_fn render_settings_get_ambient_intensity = nullptr;
+RenderFloatGetter_fn render_settings_get_fog_density = nullptr;
+RenderFloatGetter_fn render_settings_get_fog_start_distance = nullptr;
+RenderFloatGetter_fn render_settings_get_fog_end_distance = nullptr;
 
 il2cpp_string_new_fn il2cpp_string_new = nullptr;
 
@@ -286,6 +291,11 @@ bool resolve_game_functions()
 	render_settings_set_fog_density = resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_density);
 	render_settings_set_fog_start_distance = resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_start_distance);
 	render_settings_set_fog_end_distance = resolve<RenderFloat_fn>(base, rva::render_settings_set_fog_end_distance);
+	render_settings_get_fog = resolve<RenderBoolGetter_fn>(base, rva::render_settings_get_fog);
+	render_settings_get_ambient_intensity = resolve<RenderFloatGetter_fn>(base, rva::render_settings_get_ambient_intensity);
+	render_settings_get_fog_density = resolve<RenderFloatGetter_fn>(base, rva::render_settings_get_fog_density);
+	render_settings_get_fog_start_distance = resolve<RenderFloatGetter_fn>(base, rva::render_settings_get_fog_start_distance);
+	render_settings_get_fog_end_distance = resolve<RenderFloatGetter_fn>(base, rva::render_settings_get_fog_end_distance);
 
 	il2cpp_string_new = game_assembly.get_export("il2cpp_string_new").as<il2cpp_string_new_fn>();
 
@@ -436,6 +446,11 @@ void reset_game_functions()
 	render_settings_set_fog_density = nullptr;
 	render_settings_set_fog_start_distance = nullptr;
 	render_settings_set_fog_end_distance = nullptr;
+	render_settings_get_fog = nullptr;
+	render_settings_get_ambient_intensity = nullptr;
+	render_settings_get_fog_density = nullptr;
+	render_settings_get_fog_start_distance = nullptr;
+	render_settings_get_fog_end_distance = nullptr;
 	il2cpp_string_new = nullptr;
 }
 

@@ -7,6 +7,8 @@ namespace
 	class forage_no_hp_loss : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		forage_no_hp_loss() : command("Crafting", "Forage No HP Loss") {}
 
 		const char* hint() const override { return "prevents HP loss from foraging while enabled"; }
@@ -23,6 +25,8 @@ namespace
 	class forage_rate : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		forage_rate() : command("Crafting", "Forage Rate") {}
 
 		const char* hint() const override { return "sets tinder and wood forage yield per hour with the slider"; }
@@ -52,6 +56,8 @@ namespace
 	class instant_break_down : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_break_down() : command("Crafting", "Instant Break Down") {}
 
 		const char* hint() const override { return "makes breaking down tracked gear instantaneous while enabled"; }
@@ -68,6 +74,8 @@ namespace
 	class instant_mill : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		instant_mill() : command("Crafting", "Instant Mill Repair") {}
 
 		const char* hint() const override { return "sets milling machine repair and recovery times to zero while enabled"; }
@@ -86,6 +94,8 @@ namespace
 	class smash_no_loss : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		smash_no_loss() : command("Crafting", "Smash No Condition Loss") {}
 
 		const char* hint() const override { return "makes smashing instant with no smash condition loss while enabled"; }

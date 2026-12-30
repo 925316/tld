@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 // One extra widget a command owns: a checkbox, a slider or a text box. A
@@ -77,6 +78,8 @@ public:
 	// Commands that render a button and run once when pressed.
 	virtual bool is_action() const { return false; }
 	virtual void on_action() {}
+	// Opt-in snapshot/rollback of fields written via write_* helpers.
+	virtual bool restores_writes() const { return false; }
 
 	// The extra widgets this command owns. The view layer renders them under
 	// the command's row (see gui/widgets.cpp). Non-const so a command can
@@ -93,15 +96,31 @@ public:
 	void set_toggle_key(int key) { m_toggle_key = key; }
 
 	bool& is_enabled() { return m_enabled; }
+	bool was_enabled_last_tick() const { return m_last_tick_enabled; }
+	void record_tick_state(bool enabled) { m_last_tick_enabled = enabled; }
 	void reset();
+	void begin_write_capture();
+	void end_write_capture();
+	void record_write(uintptr_t address, const void* value, size_t size);
+	void restore_writes();
 
 private:
+	struct write_snapshot
+	{
+		uintptr_t address = 0;
+		unsigned char before[8]{};
+		unsigned char after[8]{};
+		unsigned char size = 0;
+	};
+
 	const char* m_category;
 	const char* m_name;
 	int m_toggle_key;
 	const char* m_hint;
 	bool m_key_was_down = false;
 	bool m_enabled = false;
+	bool m_last_tick_enabled = false;
+	std::vector<write_snapshot> m_write_snapshots;
 };
 
 #define REGISTER_COMMAND(class_name) \
@@ -124,5 +143,6 @@ namespace registry
 	void startup(uintptr_t game_assembly_base);
 	void tick();
 	void shutdown();
+	void request_action(command* target);
 	const std::vector<command*>& commands();
 }

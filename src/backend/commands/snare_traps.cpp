@@ -7,6 +7,8 @@ namespace
 	class snare_chance : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		snare_chance() : command("Crafting", "Snare Always Catches") {}
 
 		const char* hint() const override { return "makes every snare catch on every roll, with no wait and no chance of breaking"; }
@@ -26,6 +28,8 @@ namespace
 	class snare_never_breaks : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		snare_never_breaks() : command("Crafting", "Snare Never Breaks") {}
 
 		const char* hint() const override { return "sets the chance of a snare breaking on a roll to zero"; }

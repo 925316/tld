@@ -12,6 +12,8 @@ namespace
 	class field_of_view : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		field_of_view() : command("Camera", "Field of View") {}
 
 		const char* hint() const override { return "sets camera field of view in degrees while enabled"; }
@@ -37,6 +39,8 @@ namespace
 	class mouse_sensitivity : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		mouse_sensitivity() : command("Camera", "Mouse Sensitivity") {}
 
 		const char* hint() const override { return "sets camera mouse sensitivity while enabled"; }
@@ -59,6 +63,8 @@ namespace
 	class near_clip : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		near_clip() : command("Camera", "Near Clip Plane") {}
 
 		const char* hint() const override { return "sets camera near clip distance while enabled"; }
@@ -81,6 +87,8 @@ namespace
 	class no_ambient_sway : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		no_ambient_sway() : command("Camera", "No Ambient Sway") {}
 
 		const char* hint() const override { return "disables ambient camera sway while enabled"; }
@@ -95,6 +103,8 @@ namespace
 	class force_zoom : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		force_zoom() : command("Camera", "Force Zoom") {}
 
 		const char* hint() const override { return "holds the player in zoom mode while enabled"; }
@@ -109,6 +119,8 @@ namespace
 	class auto_walk : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		auto_walk() : command("Camera", "Auto Walk") {}
 
 		const char* hint() const override { return "holds auto-walk on while enabled"; }

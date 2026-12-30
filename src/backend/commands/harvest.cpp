@@ -8,6 +8,8 @@ namespace
 	class harvest_always_ready : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		harvest_always_ready() : command("World", "Harvestables Always Ready") {}
 
 		const char* hint() const override { return "resets every harvestable so it can be gathered again while enabled"; }
@@ -27,6 +29,8 @@ namespace
 	class harvest_extra_units : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		harvest_extra_units() : command("World", "Harvestable Extra Units") {}
 
 		const char* hint() const override { return "sets the primary and secondary yield of every harvestable with the slider"; }

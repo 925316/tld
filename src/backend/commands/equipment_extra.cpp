@@ -18,6 +18,8 @@ namespace
 	class clothing_no_damage : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		clothing_no_damage() : command("Equipment", "Clothing No Damage") {}
 
 		const char* hint() const override { return "stops worn clothing from losing condition indoors and outdoors"; }

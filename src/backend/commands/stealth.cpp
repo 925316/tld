@@ -7,6 +7,8 @@ namespace
 	class silent_footsteps : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		silent_footsteps() : command("Stealth", "No Footstep Sound") {}
 
 		void on_tick() override
@@ -24,6 +26,8 @@ namespace
 	class undetectable : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		undetectable() : command("Stealth", "Invisible To Wildlife (Crouched)") {}
 
 		void on_tick() override
@@ -41,6 +45,8 @@ namespace
 	class detection_range : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		detection_range() : command("Stealth", "Detection Range Scale (Crouched)") {}
 
 		void on_tick() override

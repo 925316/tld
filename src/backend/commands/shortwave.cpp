@@ -7,6 +7,8 @@ namespace
 	class shortwave_range : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		shortwave_range() : command("World", "Shortwave Max Range") {}
 
 		const char* hint() const override { return "sets handheld shortwave intensity to 1 and both signal ranges to 99999"; }

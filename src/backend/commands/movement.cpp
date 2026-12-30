@@ -29,6 +29,8 @@ namespace
 	class move_speed : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		move_speed() : command("Movement", "Movement Speed") {}
 
 		void on_tick() override
@@ -56,6 +58,8 @@ namespace
 	class jump_force : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		jump_force() : command("Movement", "Jump Force") {}
 
 		void on_tick() override
@@ -78,6 +82,8 @@ namespace
 	class gravity : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		gravity() : command("Movement", "Gravity Scale") {}
 
 		void on_tick() override
@@ -100,6 +106,8 @@ namespace
 	class forced_movement : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		forced_movement() : command("Movement", "Force Walk") {}
 
 		void on_tick() override
@@ -114,6 +122,8 @@ namespace
 	class force_crouch : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		force_crouch() : command("Movement", "Force Crouch") {}
 
 		void on_tick() override
@@ -128,6 +138,8 @@ namespace
 	class climb_speed : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		climb_speed() : command("Movement", "Climb Speed") {}
 
 		void on_tick() override

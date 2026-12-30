@@ -21,6 +21,12 @@ namespace
 			void* pm = player_manager();
 			if (!pm) return;
 			uintptr_t addr = reinterpret_cast<uintptr_t>(pm);
+			if (m_saved_player != pm)
+			{
+				m_saved_player = pm;
+				m_saved_invincible = read_bool(addr, offsets::player_invincible);
+				m_saved_suspend = read_bool(addr, offsets::suspend_condition);
+			}
 			write_bool(addr, offsets::player_invincible, true);
 			write_bool(addr, offsets::suspend_condition, true);
 
@@ -28,10 +34,45 @@ namespace
 			if (cond)
 			{
 				uintptr_t cond_addr = reinterpret_cast<uintptr_t>(cond);
+				if (m_saved_condition != cond)
+				{
+					m_saved_condition = cond;
+					m_saved_never_die = read_bool(cond_addr, offsets::never_die);
+				}
 				write_bool(cond_addr, offsets::never_die, true);
 				write_float(cond_addr, offsets::condition_hp, read_float(cond_addr, offsets::condition_max_hp));
 			}
 		}
+
+		void on_disable() override { restore(); }
+		void on_shutdown() override { restore(); }
+
+	private:
+		void restore()
+		{
+			if (m_saved_player)
+			{
+				if (player_manager() == m_saved_player)
+				{
+					uintptr_t addr = reinterpret_cast<uintptr_t>(m_saved_player);
+					write_bool(addr, offsets::player_invincible, m_saved_invincible);
+					write_bool(addr, offsets::suspend_condition, m_saved_suspend);
+				}
+				m_saved_player = nullptr;
+			}
+			if (m_saved_condition)
+			{
+				if (get_condition(nullptr) == m_saved_condition)
+					write_bool(reinterpret_cast<uintptr_t>(m_saved_condition), offsets::never_die, m_saved_never_die);
+				m_saved_condition = nullptr;
+			}
+		}
+
+		void* m_saved_player = nullptr;
+		bool m_saved_invincible = false;
+		bool m_saved_suspend = false;
+		void* m_saved_condition = nullptr;
+		bool m_saved_never_die = false;
 	};
 
 	class no_fatigue : public command

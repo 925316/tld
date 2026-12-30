@@ -7,6 +7,8 @@ namespace
 	class heat_pad : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		heat_pad() : command("Equipment", "Heat Pad Boost") {}
 
 		const char* hint() const override { return "overrides the heat pad's heat bonus and keeps it active for 999 hours"; }
@@ -35,6 +37,8 @@ namespace
 	class flask_no_heat_loss : public command
 	{
 	public:
+		bool restores_writes() const override { return true; }
+
 		flask_no_heat_loss() : command("Equipment", "Flask Never Loses Heat") {}
 
 		const char* hint() const override { return "stops the insulated flask from losing heat indoors and outdoors"; }
