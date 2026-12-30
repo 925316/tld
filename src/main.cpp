@@ -13,6 +13,7 @@
 #include "gui/theme.hpp"
 #include "gui/widgets.hpp"
 #include "services/services.hpp"
+#include "services/lifecycle.hpp"
 #include "version.hpp"
 #include "views/features.hpp"
 #include "views/language.hpp"
@@ -196,6 +197,7 @@ BOOL APIENTRY DllMain(HMODULE hmodule, DWORD reason, LPVOID)
 	if (reason == DLL_PROCESS_ATTACH)
 	{
 		DisableThreadLibraryCalls(hmodule);
+		lifecycle::set_module(hmodule);
 		g_shutdown_requested.store(false, std::memory_order_release);
 		g_overlay.reset();
 

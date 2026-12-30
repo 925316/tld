@@ -6,6 +6,7 @@
 #include "game/tracking.hpp"
 #include "gui/theme.hpp"
 #include "gui/widgets.hpp"
+#include "services/lifecycle.hpp"
 #include "services/translation.hpp"
 #include "version.hpp"
 #include "views/language.hpp"
@@ -58,6 +59,15 @@ namespace
 	{
 		widgets::section(services::translation::tr("MENU"));
 		widgets::hint(services::translation::tr("Press Insert to close the menu."));
+		if (widgets::button(services::translation::tr("Unload DLL"), false, 190.0f))
+		{
+			lifecycle::request_unload();
+		}
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip("%s", services::translation::tr(
+				"removes the overlay, restores hooks and unloads the DLL from this game process"));
+		}
 
 		int swatch_count = 0;
 		const theme::swatch* swatches = theme::swatches(swatch_count);

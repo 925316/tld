@@ -58,15 +58,6 @@ namespace
 		HANDLE m_value;
 	};
 
-	struct options
-	{
-		std::wstring game_exe;
-		bool attach_only = false;
-		bool unload = false;
-		bool reload = false;
-		bool help = false;
-	};
-
 	struct module_info
 	{
 		std::uintptr_t base = 0;
@@ -314,15 +305,8 @@ namespace
 		}
 	}
 
-	bool locate_game(const options& opts, std::wstring& result)
+	bool locate_game(std::wstring& result)
 	{
-		if (!opts.game_exe.empty())
-		{
-			if (!file_exists(opts.game_exe)) return false;
-			result = opts.game_exe;
-			return true;
-		}
-
 		std::vector<std::wstring> candidates;
 		const std::wstring loader_path = current_module_path();
 		if (!loader_path.empty()) add_candidate(candidates, join_path(parent_dir(loader_path), L"tld.exe"));
@@ -840,122 +824,6 @@ namespace
 		return run_shellcode(pid, request, &payload, shellcode, result);
 	}
 
-	std::wstring inject_unload(DWORD pid, const payload_view& payload, const shellcode_image& shellcode,
-		std::uintptr_t mapped_base, tld_sc_request& result)
-	{
-		if (!valid_x64_pe(payload.data, payload.size)) return L"embedded payload is not a valid x64 DLL image";
-		const IMAGE_DOS_HEADER* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(payload.data);
-		const std::size_t nt_offset = static_cast<std::size_t>(dos->e_lfanew);
-		if (nt_offset > payload.size || payload.size - nt_offset < sizeof(IMAGE_NT_HEADERS64))
-			return L"embedded payload has an invalid NT header";
-		const IMAGE_NT_HEADERS64* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(payload.data + nt_offset);
-		const IMAGE_OPTIONAL_HEADER64& optional = nt->OptionalHeader;
-		if (optional.SizeOfImage == 0 || optional.AddressOfEntryPoint >= optional.SizeOfImage)
-			return L"embedded payload has an invalid image layout for unload";
-		tld_sc_request request{};
-		request.mode = TLD_SC_MODE_UNLOAD;
-		request.target_base = mapped_base;
-		request.target_image_size = optional.SizeOfImage;
-		request.target_entry_rva = optional.AddressOfEntryPoint;
-		const IMAGE_DATA_DIRECTORY exception_dir = optional.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION];
-		if (exception_dir.Size != 0)
-		{
-			if (exception_dir.VirtualAddress > optional.SizeOfImage ||
-				exception_dir.Size > optional.SizeOfImage - exception_dir.VirtualAddress ||
-				exception_dir.Size % sizeof(RUNTIME_FUNCTION) != 0)
-				return L"embedded payload has an invalid exception directory";
-			request.target_exception = mapped_base + exception_dir.VirtualAddress;
-			request.target_exception_count = static_cast<std::uint32_t>(exception_dir.Size / sizeof(RUNTIME_FUNCTION));
-		}
-		return run_shellcode(pid, request, nullptr, shellcode, result);
-	}
-
-	void print_usage()
-	{
-		std::wcout
-			<< L"tld_loader - self-contained The Long Dark overlay loader\n"
-			<< L"\n"
-			<< L"Usage:\n"
-			<< L"  tld_loader.exe [--game-dir <path>] [--game <path-to-tld.exe>] [--attach-only]\n"
-			<< L"                 [--unload | --reload]\n"
-			<< L"\n"
-			<< L"Without arguments it loads the embedded tld.dll into a running tld.exe or launches the game first.\n"
-			<< L"Only a position-independent x64 shellcode and the raw payload are placed in the target process.\n"
-			<< L"The shellcode maps the DLL in memory; no temporary DLL is written to disk.\n"
-			<< L"  --game-dir <path>   game directory containing tld.exe\n"
-			<< L"  --game <path>       full path to tld.exe\n"
-			<< L"  --attach-only       only inject into an already running tld.exe\n"
-			<< L"  --unload            detach the mapped tld.dll, remove its exception table and release its image\n"
-			<< L"  --reload            unload the mapped tld.dll if present, then load it again\n"
-			<< L"  -h, --help          show this help\n"
-			<< L"\n"
-			<< L"The environment variable TLD_GAME_DIR is consulted when no explicit game path is given.\n";
-	}
-
-	bool parse_options(int argc, wchar_t** argv, options& result, std::wstring& error)
-	{
-		for (int index = 1; index < argc; ++index)
-		{
-			const std::wstring argument = argv[index];
-			if (argument == L"-h" || argument == L"--help" || argument == L"/?")
-			{
-				result.help = true;
-				continue;
-			}
-			if (argument == L"--attach-only" || argument == L"--attach")
-			{
-				result.attach_only = true;
-				continue;
-			}
-			if (argument == L"--unload")
-			{
-				result.unload = true;
-				continue;
-			}
-			if (argument == L"--reload")
-			{
-				result.reload = true;
-				continue;
-			}
-			if (argument == L"--game-dir" || argument == L"--game")
-			{
-				if (index + 1 >= argc)
-				{
-					error = argument + L" requires a path";
-					return false;
-				}
-				const std::wstring value = argv[++index];
-				if (value.empty())
-				{
-					error = argument + L" requires a non-empty path";
-					return false;
-				}
-				result.game_exe = argument == L"--game-dir" ? join_path(value, L"tld.exe") : value;
-				continue;
-			}
-			if (argument.rfind(L"--game-dir=", 0) == 0 || argument.rfind(L"--game=", 0) == 0)
-			{
-				const size_t separator = argument.find(L'=');
-				const std::wstring value = argument.substr(separator + 1);
-				if (value.empty())
-				{
-					error = argument.substr(0, separator) + L" requires a non-empty path";
-					return false;
-				}
-				result.game_exe = argument.rfind(L"--game-dir=", 0) == 0 ? join_path(value, L"tld.exe") : value;
-				continue;
-			}
-			if (!argument.empty() && argument[0] != L'-' && result.game_exe.empty())
-			{
-				result.game_exe = join_path(argument, L"tld.exe");
-				continue;
-			}
-			error = L"unknown argument: " + argument;
-			return false;
-		}
-		return true;
-	}
-
 	void report_error(const std::wstring& message)
 	{
 		std::wcerr << L"[-] " << message << std::endl;
@@ -964,32 +832,15 @@ namespace
 		if (count == 1) MessageBoxW(nullptr, message.c_str(), L"tld_loader", MB_OK | MB_ICONERROR);
 	}
 
-	int run(const options& opts)
+	int run()
 	{
-		if (opts.help)
-		{
-			print_usage();
-			return 0;
-		}
-		if (!opts.game_exe.empty() && !file_exists(opts.game_exe))
-		{
-			report_error(L"game executable not found: " + opts.game_exe);
-			return 2;
-		}
-
-		const bool unload_only = opts.unload && !opts.reload;
 		DWORD pid = find_game_process();
 		if (pid == 0)
 		{
-			if (opts.attach_only || unload_only)
-			{
-				report_error(L"tld.exe is not running");
-				return 2;
-			}
 			std::wstring game_exe;
-			if (!locate_game(opts, game_exe))
+			if (!locate_game(game_exe))
 			{
-				report_error(L"Could not locate tld.exe. Pass --game-dir <path> or set TLD_GAME_DIR.");
+				report_error(L"Could not locate tld.exe.");
 				return 2;
 			}
 
@@ -1039,40 +890,6 @@ namespace
 			return 1;
 		}
 
-		if (opts.unload || opts.reload)
-		{
-			std::uintptr_t mapped_base = 0;
-			if (find_manual_image(pid, payload.data, payload.size, mapped_base))
-			{
-				tld_sc_request unload_result{};
-				const std::wstring unload_error = inject_unload(pid, payload, shellcode, mapped_base, unload_result);
-				if (!unload_error.empty())
-				{
-					report_error(unload_error);
-					return 1;
-				}
-				std::wcout << L"[+] tld.dll detached and unmapped from pid " << pid << L" at " <<
-					hex_value(mapped_base) << std::endl;
-				std::uintptr_t remaining_base = 0;
-				if (find_manual_image(pid, payload.data, payload.size, remaining_base))
-				{
-					report_error(L"unload returned success but the image is still mapped at " +
-						hex_value(remaining_base));
-					return 1;
-				}
-			}
-			else if (unload_only)
-			{
-				std::wcout << L"[*] tld.dll is not mapped in pid " << pid << L"; nothing to unload" << std::endl;
-				return 0;
-			}
-			else
-			{
-				std::wcout << L"[*] tld.dll is not currently mapped; nothing to unload" << std::endl;
-			}
-			if (unload_only) return 0;
-		}
-
 		std::wcout << L"[*] waiting for GameAssembly.dll and the game window" << std::endl;
 		const ready_wait ready = wait_for_game_ready(pid, kReadyWaitMilliseconds);
 		if (ready == ready_wait::exited)
@@ -1082,8 +899,7 @@ namespace
 		}
 		if (ready == ready_wait::timed_out)
 		{
-			report_error(L"GameAssembly.dll or the game window was not ready after 60 seconds; "
-				L"wait for the main menu, then run tld_loader --attach-only");
+			report_error(L"GameAssembly.dll or the game window was not ready after 60 seconds");
 			return 2;
 		}
 
@@ -1091,7 +907,7 @@ namespace
 		if (find_module(pid, L"tld.dll", existing))
 		{
 			report_error(L"an older tld.dll build is already loaded in this game process: " + existing.path +
-				L". Fully exit the game, then run this loader again.");
+				L". Unload it from the menu or fully exit the game, then run this loader again.");
 			return 1;
 		}
 		{
@@ -1118,19 +934,10 @@ namespace
 	}
 }
 
-int wmain(int argc, wchar_t** argv)
+int wmain()
 {
 	_setmode(_fileno(stdout), _O_U8TEXT);
 	_setmode(_fileno(stderr), _O_U8TEXT);
 	std::wcout << std::flush;
-
-	options opts;
-	std::wstring parse_error;
-	if (!parse_options(argc, argv, opts, parse_error))
-	{
-		report_error(parse_error);
-		print_usage();
-		return 2;
-	}
-	return run(opts);
+	return run();
 }
