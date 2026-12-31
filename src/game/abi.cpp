@@ -43,6 +43,9 @@ transform_get_local_rotation_fn get_local_rotation = nullptr;
 transform_transform_point_fn transform_point = nullptr;
 gm_player_transform_getter get_player_transform = nullptr;
 gm_player_animation_getter get_player_animation = nullptr;
+player_animation_is_aiming is_aiming = nullptr;
+base_ai_get_line_of_sight_mask get_los_mask = nullptr;
+physics_linecast linecast = nullptr;
 
 // GameManager component getters
 game_component_getter gm_get_vp_fps_player = nullptr;
@@ -222,6 +225,9 @@ bool resolve_game_functions()
 	transform_point = resolve<transform_transform_point_fn>(base, rva::transform_transform_point);
 	get_player_transform = resolve<gm_player_transform_getter>(base, rva::gm_get_player_transform);
 	get_player_animation = resolve<gm_player_animation_getter>(base, rva::gm_get_player_animation);
+	is_aiming = resolve<player_animation_is_aiming>(base, rva::player_animation_is_aiming);
+	get_los_mask = resolve<base_ai_get_line_of_sight_mask>(base, rva::base_ai_get_line_of_sight_mask);
+	linecast = resolve<physics_linecast>(base, rva::physics_linecast);
 
 	// component getters
 	gm_get_uni_storm = resolve<game_component_getter>(base, rva::gm_get_uni_storm);
@@ -397,6 +403,9 @@ void reset_game_functions()
 	transform_point = nullptr;
 	get_player_transform = nullptr;
 	get_player_animation = nullptr;
+	is_aiming = nullptr;
+	get_los_mask = nullptr;
+	linecast = nullptr;
 
 	gm_get_vp_fps_player = nullptr;
 	gm_get_uni_storm = nullptr;

@@ -62,6 +62,9 @@ using transform_get_local_rotation_fn = Quaternion(*)(void*);
 using transform_transform_point_fn = Vector3(*)(void*, const Vector3*);
 using gm_player_transform_getter = void* (*)();
 using gm_player_animation_getter = void* (*)();
+using player_animation_is_aiming = bool (*)(void*, void*);
+using base_ai_get_line_of_sight_mask = int (*)(void*, void*);
+using physics_linecast = bool (*)(Vector3, Vector3, int, int, void*);
 
 using base_ai_manager_add = void (*)(void*, void*);
 using base_ai_manager_remove = void (*)(void*, void*);
@@ -83,6 +86,7 @@ namespace offsets
 	constexpr uintptr_t ai_display_name = 0x2F8;
 	constexpr uintptr_t ai_mode = 0x478;
 	constexpr uintptr_t ai_sub_type = 0x31C;
+	constexpr uintptr_t ai_invulnerable = 0x330;
 	constexpr uintptr_t ai_override_speed = 0xA4;
 	// vp_FPSCamera
 	constexpr uintptr_t camera_in_fps = 0x1F0;
@@ -501,6 +505,7 @@ namespace offsets
 	constexpr uintptr_t camera_current_shooter = 0x250;
 	// vp_FPSWeapon / vp_FPSShooter
 	constexpr uintptr_t weapon_gun_item = 0x210;
+	constexpr uintptr_t weapon_bow_item = 0x218;
 	constexpr uintptr_t shooter_bullet_emission_locator = 0x58;
 	constexpr uintptr_t shooter_projectile_prefab = 0x60;
 	constexpr uintptr_t shooter_projectile_custom_prefab = 0x68;
@@ -546,6 +551,7 @@ namespace rva
 	// vp_FPSCamera
 	constexpr uintptr_t get_camera_component = 0x5644B0;
 	constexpr uintptr_t set_angle = 0x56BE80;
+	constexpr uintptr_t vp_fps_camera_late_update = 0x565A30;
 	// UnityEngine
 	constexpr uintptr_t component_get_transform = 0x3D25AF0;
 	constexpr uintptr_t transform_get_position = 0x3D46A00;
@@ -582,6 +588,9 @@ namespace rva
 	constexpr uintptr_t gear_item_get_display_name = 0x858660;
 	constexpr uintptr_t gear_item_set_current_hp = 0x858B40;
 	constexpr uintptr_t base_ai_get_eye_pos = 0x5B6B90;
+	constexpr uintptr_t player_animation_is_aiming = 0xE01840;
+	constexpr uintptr_t base_ai_get_line_of_sight_mask = 0x5A31D0;
+	constexpr uintptr_t physics_linecast = 0x3E434B0;
 	constexpr uintptr_t vp_fps_player_pull_trigger = 0x5786F0;
 	constexpr uintptr_t skill_rifle_get_effective_range = 0xEB0DD0;
 	constexpr uintptr_t arrow_item_set_placement_helper_enabled = 0x81F170;
@@ -750,6 +759,9 @@ extern transform_get_local_rotation_fn get_local_rotation;
 extern transform_transform_point_fn transform_point;
 extern gm_player_transform_getter get_player_transform;
 extern gm_player_animation_getter get_player_animation;
+extern player_animation_is_aiming is_aiming;
+extern base_ai_get_line_of_sight_mask get_los_mask;
+extern physics_linecast linecast;
 
 // ---- GameManager component getter pointers (signature: X* Get(void* method)) ----
 using game_component_getter = void* (*)(void*);

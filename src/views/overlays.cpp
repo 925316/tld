@@ -79,6 +79,17 @@ namespace views::overlays
 			}
 		}
 
+		for (const overlay_circle& circle : overlay_circles())
+		{
+			const float radius = ImGui::GetIO().DisplaySize.y * 0.5f * circle.m_radius;
+			if (radius < 1.0f) continue;
+
+			const ImVec2 center(ImGui::GetIO().DisplaySize.x * circle.m_center_x,
+				ImGui::GetIO().DisplaySize.y * circle.m_center_y);
+			foreground->AddCircle(center, radius, IM_COL32(0, 0, 0, 115), 96, circle.m_thickness + 2.0f);
+			foreground->AddCircle(center, radius, static_cast<ImU32>(circle.m_color), 96, circle.m_thickness);
+		}
+
 		for (const overlay_window& window : overlay_windows())
 		{
 			ImGui::SetNextWindowPos(ImVec2(window.m_x, window.m_y), ImGuiCond_FirstUseEver);

@@ -22,6 +22,15 @@ struct world_marker
 	std::string m_text;
 };
 
+struct overlay_circle
+{
+	float m_center_x = 0.5f;
+	float m_center_y = 0.5f;
+	float m_radius = 0.0f;
+	float m_thickness = 1.5f;
+	unsigned m_color = 0;
+};
+
 // Windows the backend wants the view to draw on top of the game. They are
 // readouts: the command that publishes one is its only switch, so the view
 // passes no close button to imgui.
@@ -72,8 +81,15 @@ inline std::vector<overlay_window>& overlay_windows()
 	return windows;
 }
 
+inline std::vector<overlay_circle>& overlay_circles()
+{
+	static std::vector<overlay_circle> circles;
+	return circles;
+}
+
 inline void clear_scene()
 {
 	world_markers().clear();
 	overlay_windows().clear();
+	overlay_circles().clear();
 }

@@ -2,6 +2,7 @@
 #include "backend/commands.hpp"
 #include "game/static_list.hpp"
 #include "game/tracking.hpp"
+#include "game/weapon_projectile.hpp"
 #include "hooking/hook.hpp"
 
 namespace
@@ -161,6 +162,14 @@ namespace
 	class rapid_fire;
 	rapid_fire* g_rapid = nullptr;
 
+	enum class projectile_kind
+	{
+		none = 0,
+		bullet = 1,
+		flare = 2,
+		bow = 3,
+	};
+
 	void* get_component_from_slot(void* game_object, uintptr_t slot_rva)
 	{
 		if (!game_object || !g_game_assembly_base || !initialize_metadata || !get_component_vp_bullet) return nullptr;
@@ -177,8 +186,11 @@ namespace
 		void* weapon = nullptr;
 		void* shooter = nullptr;
 		void* gun = nullptr;
+		void* bow = nullptr;
+		void* gear_arrow = nullptr;
 		void* prefab = nullptr;
 		bool custom_prefab = false;
+		projectile_kind kind = projectile_kind::none;
 	};
 
 	bool resolve_fire_target(void* player, fire_target& target)
@@ -190,11 +202,22 @@ namespace
 
 		const uintptr_t camera = reinterpret_cast<uintptr_t>(target.fps_camera);
 		target.weapon = read_ptr(camera, offsets::camera_current_weapon);
-		target.shooter = read_ptr(camera, offsets::camera_current_shooter);
-		if (!target.weapon || !target.shooter) return false;
+		if (!target.weapon) return false;
+
+		target.bow = read_ptr(reinterpret_cast<uintptr_t>(target.weapon), offsets::weapon_bow_item);
+		if (target.bow)
+		{
+			target.gear_arrow = read_ptr(reinterpret_cast<uintptr_t>(target.bow), offsets::bow_gear_arrow);
+			if (!target.gear_arrow) return false;
+			target.kind = projectile_kind::bow;
+			return true;
+		}
 
 		target.gun = read_ptr(reinterpret_cast<uintptr_t>(target.weapon), offsets::weapon_gun_item);
 		if (!target.gun) return false;
+
+		target.shooter = read_ptr(camera, offsets::camera_current_shooter);
+		if (!target.shooter) return false;
 
 		const uintptr_t shooter = reinterpret_cast<uintptr_t>(target.shooter);
 		target.custom_prefab = read_bool(shooter, offsets::shooter_projectile_custom_prefab);
@@ -202,11 +225,17 @@ namespace
 		target.prefab = read_ptr(shooter, offsets::shooter_projectile_prefab);
 		if (!target.prefab) return false;
 
-		if (target.custom_prefab)
+		const int gun_type = read_int(reinterpret_cast<uintptr_t>(target.gun), offsets::gun_type);
+		if (gun_type == 2)
 		{
-			if (read_int(reinterpret_cast<uintptr_t>(target.gun), offsets::gun_type) != 2) return false;
+			if (!target.custom_prefab) return false;
 			if (!get_component_from_slot(target.prefab, rva::metadata_slot_flare_gun_round)) return false;
+			target.kind = projectile_kind::flare;
+			return true;
 		}
+
+		if (target.custom_prefab) return false;
+		target.kind = projectile_kind::bullet;
 		return true;
 	}
 
@@ -224,13 +253,18 @@ namespace
 			flare_gun_round_spawn_and_fire && gun_item_fired;
 	}
 
+	bool can_spawn_arrow_clone()
+	{
+		return g_game_ready && get_game_object && instantiate_object && initialize_metadata && get_component_vp_bullet &&
+			gear_item_set_current_hp && arrow_item_set_placement_helper && arrow_item_fire &&
+			change_layers_for_gear_item;
+	}
+
 	bool can_spawn_native_arrow()
 	{
-		return g_game_ready && get_transform && get_position && get_rotation &&
-			get_game_object && instantiate_object && initialize_metadata && get_component_vp_bullet &&
-			gear_item_set_current_hp && arrow_item_set_placement_helper && arrow_item_fire &&
-			change_layers_for_gear_item && get_local_position && get_local_rotation &&
-			transform_point && get_player_transform && get_player_animation;
+		return can_spawn_arrow_clone() && get_transform && get_position && get_rotation &&
+			get_local_position && get_local_rotation && transform_point &&
+			get_player_transform && get_player_animation;
 	}
 
 	bool is_fire_button_held()
@@ -279,27 +313,18 @@ namespace
 		return min_value + (max_value - min_value) * unit;
 	}
 
-	void spawn_native_bullet(const fire_target& target)
+	bool spawn_native_bullet(const fire_target& target, const Vector3& position, const Quaternion& rotation, bool apply_spread)
 	{
-		const uintptr_t fps_camera = reinterpret_cast<uintptr_t>(target.fps_camera);
 		const uintptr_t gun = reinterpret_cast<uintptr_t>(target.gun);
-
-		void* camera = read_ptr(fps_camera, offsets::camera_in_fps);
-		if (!camera) return;
-		void* camera_transform = get_transform(camera);
-		if (!camera_transform) return;
-
-		alignas(16) Quaternion rotation = get_rotation(camera_transform);
-		alignas(16) Vector3 position = get_position(camera_transform);
 
 		void* slot = reinterpret_cast<void*>(g_game_assembly_base + rva::metadata_slot_vp_bullet);
 		void* method = initialize_metadata(slot);
 		if (!method) method = *reinterpret_cast<void**>(slot);
-		if (!method) return;
+		if (!method) return false;
 
 		const uintptr_t shooter = reinterpret_cast<uintptr_t>(target.shooter);
 		int count = read_int(shooter, offsets::shooter_projectile_count);
-		if (count <= 0) return;
+		if (count <= 0) return false;
 		if (count > 64) count = 64;
 
 		float scale = read_float(shooter, offsets::shooter_projectile_scale);
@@ -322,6 +347,7 @@ namespace
 		const float damage = read_float(gun, offsets::gun_damage_hp);
 		void* impact_audio = read_ptr(gun, offsets::gun_impact_audio);
 
+		int spawned = 0;
 		for (int i = 0; i < count; ++i)
 		{
 			void* instance = instantiate_object(target.prefab, &position, &rotation, nullptr);
@@ -332,7 +358,7 @@ namespace
 			set_transform_local_scale(instance_transform, &local_scale, nullptr);
 			set_object_hide_flags(instance, 1, nullptr);
 			rotate_transform(instance_transform, 0.0f, 0.0f, random_range(0.0f, 360.0f));
-			rotate_transform(instance_transform, 0.0f, random_range(-spread, spread), 0.0f);
+			if (apply_spread) rotate_transform(instance_transform, 0.0f, random_range(-spread, spread), 0.0f);
 
 			void* bullet = get_component_vp_bullet(instance, method);
 			if (!bullet) continue;
@@ -343,21 +369,21 @@ namespace
 			write_float(b, offsets::bullet_damage, damage);
 			write_float(b, offsets::bullet_accuracy, accuracy);
 			*reinterpret_cast<void**>(b + offsets::bullet_impact_audio) = impact_audio;
+			++spawned;
 		}
+		return spawned > 0;
 	}
 
-	void spawn_native_flare(const fire_target& target)
+	bool spawn_native_flare(const fire_target& target, const Vector3& position, const Quaternion& rotation)
 	{
-		if (!target.gun || !target.prefab || !can_spawn_native_flare()) return;
-		void* camera = read_ptr(reinterpret_cast<uintptr_t>(target.fps_camera), offsets::camera_in_fps);
-		if (!camera) return;
-		void* camera_transform = get_transform(camera);
-		if (!camera_transform) return;
+		if (!target.gun || !target.prefab || !can_spawn_native_flare()) return false;
 
-		alignas(16) Vector3 position = get_position(camera_transform);
-		alignas(16) Quaternion rotation = get_rotation(camera_transform);
-		void* projectile = flare_gun_round_spawn_and_fire(target.prefab, &position, &rotation, nullptr);
-		if (projectile) gun_item_fired(target.gun, projectile, nullptr);
+		alignas(16) Vector3 aligned_position = position;
+		alignas(16) Quaternion aligned_rotation = rotation;
+		void* projectile = flare_gun_round_spawn_and_fire(target.prefab, &aligned_position, &aligned_rotation, nullptr);
+		if (!projectile) return false;
+		gun_item_fired(target.gun, projectile, nullptr);
+		return true;
 	}
 
 	Quaternion multiply_quaternions(const Quaternion& lhs, const Quaternion& rhs)
@@ -370,13 +396,42 @@ namespace
 		};
 	}
 
+	void* spawn_native_arrow_at(void* bow, void* gear_arrow, const Vector3& spawn_position, const Quaternion& spawn_rotation)
+	{
+		if (!bow || !gear_arrow || !can_spawn_arrow_clone()) return nullptr;
+		const uintptr_t gear = reinterpret_cast<uintptr_t>(gear_arrow);
+		void* arrow_component = read_ptr(gear, offsets::gear_arrow_item);
+		void* original_go = get_game_object(gear_arrow);
+		if (!arrow_component || !original_go) return nullptr;
+
+		alignas(16) Vector3 aligned_position = spawn_position;
+		alignas(16) Quaternion aligned_rotation = spawn_rotation;
+		void* clone_go = instantiate_object(original_go, &aligned_position, &aligned_rotation, nullptr);
+		if (!clone_go) return nullptr;
+
+		void* clone_gear = get_component_from_slot(clone_go, rva::metadata_slot_gear_item);
+		if (!clone_gear) return nullptr;
+		const uintptr_t clone = reinterpret_cast<uintptr_t>(clone_gear);
+		void* stackable = read_ptr(clone, offsets::gear_stackable_item);
+		if (stackable) write_int(reinterpret_cast<uintptr_t>(stackable), offsets::stackable_count, 1);
+		write_bool(clone, offsets::gear_in_player_inventory, false);
+		gear_item_set_current_hp(clone_gear, read_float(gear, offsets::gear_current_hp), nullptr);
+
+		void* clone_arrow = read_ptr(clone, offsets::gear_arrow_item);
+		if (!clone_arrow) return nullptr;
+		arrow_item_set_placement_helper(clone_arrow, true, nullptr);
+		change_layers_for_gear_item(clone_go, 17, nullptr);
+		const float damage_multiplier = read_float(reinterpret_cast<uintptr_t>(bow), offsets::bow_damage_multiplier);
+		arrow_item_fire(clone_arrow, damage_multiplier, nullptr);
+		return clone_go;
+	}
+
 	void* spawn_native_arrow(void* bow, void* gear_arrow)
 	{
 		if (!bow || !gear_arrow || !can_spawn_native_arrow()) return nullptr;
 		const uintptr_t gear = reinterpret_cast<uintptr_t>(gear_arrow);
 		void* arrow_component = read_ptr(gear, offsets::gear_arrow_item);
-		void* original_go = get_game_object(gear_arrow);
-		if (!arrow_component || !original_go) return nullptr;
+		if (!arrow_component || !get_game_object(gear_arrow)) return nullptr;
 		void* player_animation = get_player_animation();
 		void* fire_prop = player_animation ? read_ptr(reinterpret_cast<uintptr_t>(player_animation), 0x100) : nullptr;
 		void* player_transform = get_player_transform();
@@ -406,24 +461,7 @@ namespace
 			};
 		}
 
-		void* clone_go = instantiate_object(original_go, &spawn_position, &spawn_rotation, nullptr);
-		if (!clone_go) return nullptr;
-
-		void* clone_gear = get_component_from_slot(clone_go, rva::metadata_slot_gear_item);
-		if (!clone_gear) return nullptr;
-		const uintptr_t clone = reinterpret_cast<uintptr_t>(clone_gear);
-		void* stackable = read_ptr(clone, offsets::gear_stackable_item);
-		if (stackable) write_int(reinterpret_cast<uintptr_t>(stackable), offsets::stackable_count, 1);
-		write_bool(clone, offsets::gear_in_player_inventory, false);
-		gear_item_set_current_hp(clone_gear, read_float(gear, offsets::gear_current_hp), nullptr);
-
-		void* clone_arrow = read_ptr(clone, offsets::gear_arrow_item);
-		if (!clone_arrow) return nullptr;
-		arrow_item_set_placement_helper(clone_arrow, true, nullptr);
-		change_layers_for_gear_item(clone_go, 17, nullptr);
-		const float damage_multiplier = read_float(reinterpret_cast<uintptr_t>(bow), offsets::bow_damage_multiplier);
-		arrow_item_fire(clone_arrow, damage_multiplier, nullptr);
-		return clone_go;
+		return spawn_native_arrow_at(bow, gear_arrow, spawn_position, spawn_rotation);
 	}
 
 	class rapid_fire : public command
@@ -509,6 +547,16 @@ namespace
 		bool m_bow_release_pending = false;
 	};
 
+	bool read_camera_pose(const fire_target& target, Vector3& position, Quaternion& rotation)
+	{
+		void* camera = read_ptr(reinterpret_cast<uintptr_t>(target.fps_camera), offsets::camera_in_fps);
+		void* camera_transform = camera ? get_transform(camera) : nullptr;
+		if (!camera_transform) return false;
+		rotation = get_rotation(camera_transform);
+		position = get_position(camera_transform);
+		return true;
+	}
+
 	void __fastcall hk_pull_trigger(void* self, void* method)
 	{
 		hook_scope scope;
@@ -518,22 +566,25 @@ namespace
 			fire_target target;
 			if (resolve_fire_target(self, target))
 			{
-				if (target.custom_prefab)
+				if (target.kind == projectile_kind::flare)
 				{
 					if (can_spawn_native_flare())
 					{
-						if (feature->can_fire_now())
-						{
-							spawn_native_flare(target);
-						}
+						alignas(16) Vector3 position{};
+						alignas(16) Quaternion rotation{};
+						if (read_camera_pose(target, position, rotation) && feature->can_fire_now())
+							spawn_native_flare(target, position, rotation);
 						return;
 					}
 				}
-				else if (can_spawn_native_bullet())
+				else if (target.kind == projectile_kind::bullet && can_spawn_native_bullet())
 				{
 					if (feature->can_fire_now())
 					{
-						spawn_native_bullet(target);
+						alignas(16) Vector3 position{};
+						alignas(16) Quaternion rotation{};
+						if (read_camera_pose(target, position, rotation))
+							spawn_native_bullet(target, position, rotation, true);
 					}
 					return;
 				}
@@ -554,11 +605,18 @@ namespace
 
 		fire_target target;
 		if (!resolve_fire_target(fps_player(), target)) return false;
-		if (target.custom_prefab)
+		if (target.kind == projectile_kind::flare)
 		{
 			if (!can_spawn_native_flare()) return false;
 		}
-		else if (!can_spawn_native_bullet()) return false;
+		else if (target.kind == projectile_kind::bullet)
+		{
+			if (!can_spawn_native_bullet()) return false;
+		}
+		else
+		{
+			return false;
+		}
 		return is_fire_button_held();
 	}
 
@@ -709,4 +767,28 @@ namespace
 	REGISTER_COMMAND(rapid_fire)
 	REGISTER_COMMAND(gun_damage)
 	REGISTER_COMMAND(gun_accuracy)
+}
+
+namespace weapon_projectile
+{
+	int spawn_overhead(const Vector3& target_position, float height)
+	{
+		fire_target target;
+		if (!resolve_fire_target(fps_player(), target)) return 0;
+
+		alignas(16) Vector3 position{ target_position.x, target_position.y + height, target_position.z };
+		constexpr float half_sqrt_two = 0.70710678f;
+		alignas(16) Quaternion rotation{ half_sqrt_two, 0.0f, 0.0f, half_sqrt_two };
+		switch (target.kind)
+		{
+		case projectile_kind::bullet:
+			return can_spawn_native_bullet() && spawn_native_bullet(target, position, rotation, false) ? 1 : 0;
+		case projectile_kind::flare:
+			return spawn_native_flare(target, position, rotation) ? 2 : 0;
+		case projectile_kind::bow:
+			return spawn_native_arrow_at(target.bow, target.gear_arrow, position, rotation) != nullptr ? 3 : 0;
+		default:
+			return 0;
+		}
+	}
 }
