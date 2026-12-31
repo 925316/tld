@@ -78,7 +78,7 @@ namespace
 
 		void on_tick() override
 		{
-			if (!get_main_camera()) return;
+			if (!get_game_camera()) return;
 
 			const Vector3 cam_pos = g_camera.position;
 

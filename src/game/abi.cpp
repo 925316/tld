@@ -14,6 +14,7 @@ component_get_game_object get_game_object = nullptr;
 game_object_get_active_in_hierarchy is_active = nullptr;
 game_object_get_transform get_game_object_transform = nullptr;
 camera_get_main get_main_camera = nullptr;
+camera_get_field_of_view_fn get_camera_field_of_view = nullptr;
 camera_world_to_screen_point world_to_screen = nullptr;
 gear_item_get_display_name GearItem_GetName = nullptr;
 GameManager_GetPlayerManager get_player_manager = nullptr;
@@ -192,6 +193,7 @@ bool resolve_game_functions()
 	is_active = resolve<game_object_get_active_in_hierarchy>(base, rva::game_object_get_active_in_hierarchy);
 	get_game_object_transform = resolve<game_object_get_transform>(base, rva::game_object_get_transform);
 	get_main_camera = resolve<camera_get_main>(base, rva::camera_get_main);
+	get_camera_field_of_view = resolve<camera_get_field_of_view_fn>(base, rva::camera_get_field_of_view);
 	world_to_screen = resolve<camera_world_to_screen_point>(base, rva::camera_world_to_screen_point);
 	GearItem_GetName = resolve<gear_item_get_display_name>(base, rva::gear_item_get_display_name);
 	get_player_manager = resolve<GameManager_GetPlayerManager>(base, rva::get_player_manager_component);
@@ -366,6 +368,7 @@ void reset_game_functions()
 	is_active = nullptr;
 	get_game_object_transform = nullptr;
 	get_main_camera = nullptr;
+	get_camera_field_of_view = nullptr;
 	world_to_screen = nullptr;
 	GearItem_GetName = nullptr;
 	get_player_manager = nullptr;

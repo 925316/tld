@@ -12,4 +12,7 @@ struct camera_state
 	Vector3 forward() const { return quaternion_forward(rotation); }
 };
 
+bool read_camera_state(void* fps_camera, camera_state& out);
+void* get_game_camera();
+
 extern camera_state g_camera;
