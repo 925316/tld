@@ -718,9 +718,6 @@ namespace
 		const std::vector<text_line> lines = wrap_text_lines(label_font, label_size,
 			label != nullptr ? label : "", label_width);
 		fonts::pop();
-		const int label_count = static_cast<int>(lines.size());
-		const float label_height = static_cast<float>(label_count) * fm.label_line_height +
-			static_cast<float>(std::max(0, label_count - 1)) * 2.0f;
 
 		const bool slider = option.kind == option_kind::float_slider ||
 			option.kind == option_kind::int_slider;

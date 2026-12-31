@@ -12,7 +12,6 @@ struct System_String
 
 	std::string to_string() const
 	{
-		if (!this) return {};
 		std::string result(static_cast<size_t>(m_length + 1) * 4, '\0');
 		int len = WideCharToMultiByte(CP_UTF8, 0, m_chars, m_length,
 			result.data(), static_cast<int>(result.size()),

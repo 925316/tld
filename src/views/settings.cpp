@@ -17,7 +17,6 @@ namespace
 {
 	constexpr int k_tab_language = 0;
 	constexpr int k_tab_appearance = 1;
-	constexpr int k_tab_debug = 2;
 	constexpr int k_tab_count = 3;
 	constexpr float k_column_gap = 36.0f;
 
