@@ -103,7 +103,7 @@ namespace
 		const char* title = nullptr;
 		const char* note = nullptr;
 		bool action = false;
-		bool group = false;
+		bool block = false;
 		bool has_field = false;
 		layout_option field;
 		std::vector<layout_option> pills;
@@ -867,33 +867,123 @@ namespace
 		return chips;
 	}
 
-	float group_entry_height(const control_entry& entry, float width, const font_metrics& fm)
+	const char* entry_field_label(const control_entry& entry, const layout_option& option)
 	{
-		const float strip = toggle_strip_height(entry.title, width, fm);
-		float chips_height = 0.0f;
-		layout_bool_chips(entry.pills, width, fm, chips_height);
-		return strip + k_group_chip_gap + chips_height;
+		const bool named = option.text != nullptr && option.text[0] != '\0';
+		return named ? option.text : entry.title;
+	}
+
+	bool has_value_fields(const control_entry& entry);
+	float field_grid_height(const control_entry& entry, float width, const font_metrics& fm);
+
+	float toggle_block_height(const control_entry& entry, float width, const font_metrics& fm)
+	{
+		float height = toggle_strip_height(entry.title, width, fm);
+		if (!entry.pills.empty())
+		{
+			float chips_height = 0.0f;
+			layout_bool_chips(entry.pills, width, fm, chips_height);
+			height += k_group_chip_gap + chips_height;
+		}
+		const float fields_height = field_grid_height(entry, width, fm);
+		if (fields_height > 0.0f) height += k_group_chip_gap + fields_height;
+		return height;
+	}
+
+	bool has_value_fields(const control_entry& entry)
+	{
+		for (const layout_option& option : entry.fields)
+		{
+			if (option.kind != option_kind::boolean) return true;
+		}
+		return false;
+	}
+
+	int field_grid_columns(const control_entry& entry, float width)
+	{
+		int count = 0;
+		for (const layout_option& option : entry.fields)
+		{
+			if (option.kind == option_kind::boolean) continue;
+			++count;
+		}
+		return count > 1 && width >= k_control_two_column_min ? 2 : 1;
+	}
+
+	float field_grid_height(const control_entry& entry, float width, const font_metrics& fm)
+	{
+		if (!has_value_fields(entry)) return 0.0f;
+		const int columns = field_grid_columns(entry, width);
+		const float track = (width - static_cast<float>(columns - 1) * k_control_column_gap) /
+			static_cast<float>(columns);
+		float height = 0.0f;
+		float row_height = 0.0f;
+		int column = 0;
+		for (const layout_option& option : entry.fields)
+		{
+			if (option.kind == option_kind::boolean) continue;
+			row_height = std::max(row_height,
+				field_row_height(option, entry_field_label(entry, option), track, fm, false));
+			if (++column < columns) continue;
+			if (height > 0.0f) height += k_group_chip_gap;
+			height += row_height;
+			row_height = 0.0f;
+			column = 0;
+		}
+		if (column > 0)
+		{
+			if (height > 0.0f) height += k_group_chip_gap;
+			height += row_height;
+		}
+		return height;
+	}
+
+	void draw_field_grid(control_entry& entry, float x, float y, float width, const font_metrics& fm)
+	{
+		if (!has_value_fields(entry)) return;
+		const int columns = field_grid_columns(entry, width);
+		const float track = (width - static_cast<float>(columns - 1) * k_control_column_gap) /
+			static_cast<float>(columns);
+		float row_y = y;
+		float row_height = 0.0f;
+		int column = 0;
+		for (size_t i = 0; i < entry.fields.size(); ++i)
+		{
+			layout_option& option = entry.fields[i];
+			if (option.kind == option_kind::boolean) continue;
+			const char* label = entry_field_label(entry, option);
+			const float field_height = field_row_height(option, label, track, fm, false);
+			row_height = std::max(row_height, field_height);
+			const float field_x = x + static_cast<float>(column) * (track + k_control_column_gap);
+			ImGui::PushID(static_cast<int>(i));
+			draw_field_row(option, label, field_x, row_y, track, fm, nullptr);
+			ImGui::PopID();
+			if (++column < columns) continue;
+			row_y += row_height + k_group_chip_gap;
+			row_height = 0.0f;
+			column = 0;
+		}
 	}
 
 	float action_entry_height(const control_entry& entry, float width, const font_metrics& fm)
 	{
 		float height = action_tile_height(entry.title, width, fm);
-		for (const layout_option& option : entry.fields)
-		{
-			if (option.kind == option_kind::boolean) continue;
-			const bool named = option.text != nullptr && option.text[0] != '\0';
-			const char* label = named ? option.text : entry.title;
-			height += field_row_height(option, label, width, fm, false);
-		}
+		const float fields_height = field_grid_height(entry, width, fm);
+		if (fields_height > 0.0f) height += k_group_chip_gap + fields_height;
 		return height;
 	}
 
 	float control_entry_height(const control_entry& entry, float width, const font_metrics& fm)
 	{
 		if (entry.action) return action_entry_height(entry, width, fm);
-		if (entry.group) return group_entry_height(entry, width, fm);
+		if (entry.block) return toggle_block_height(entry, width, fm);
 		if (entry.has_field) return field_row_height(entry.field, entry.title, width, fm, true);
 		return 0.0f;
+	}
+
+	bool control_entry_full_width(const control_entry& entry)
+	{
+		return entry.block || (entry.action && has_value_fields(entry));
 	}
 
 	void draw_bool_chip(const layout_option& pill, const bool_chip_layout& chip, float x, float y,
@@ -947,34 +1037,37 @@ namespace
 			draw_action_tile(list, entry.target, entry.title, nullptr, x, cursor_y, width,
 				button_height, fm);
 			cursor_y += button_height;
-			for (size_t i = 0; i < entry.fields.size(); ++i)
+			if (has_value_fields(entry))
 			{
-				layout_option& option = entry.fields[i];
-				if (option.kind == option_kind::boolean) continue;
-				const bool named = option.text != nullptr && option.text[0] != '\0';
-				const char* label = named ? option.text : entry.title;
-				const float field_height = field_row_height(option, label, width, fm, false);
-				ImGui::PushID(static_cast<int>(i));
-				draw_field_row(option, label, x, cursor_y, width, fm, nullptr);
-				ImGui::PopID();
-				cursor_y += field_height;
+				cursor_y += k_group_chip_gap;
+				draw_field_grid(entry, x, cursor_y, width, fm);
 			}
 			update_row_tooltip(entry.target, entry.note, hovered);
 			return;
 		}
 
-		if (entry.group)
+		if (entry.block)
 		{
 			float cursor_y = y;
 			const float strip_height = toggle_strip_height(entry.title, width, fm);
 			draw_toggle_tile(list, entry.target, entry.title, nullptr, x, cursor_y, width,
 				strip_height, fm);
-			cursor_y += strip_height + k_group_chip_gap;
-			float chips_height = 0.0f;
-			const std::vector<bool_chip_layout> chips = layout_bool_chips(entry.pills, width, fm,
-				chips_height);
-			for (const bool_chip_layout& chip : chips)
-				draw_bool_chip(entry.pills[chip.index], chip, x, cursor_y, fm);
+			cursor_y += strip_height;
+			if (!entry.pills.empty())
+			{
+				cursor_y += k_group_chip_gap;
+				float chips_height = 0.0f;
+				const std::vector<bool_chip_layout> chips = layout_bool_chips(entry.pills, width, fm,
+					chips_height);
+				for (const bool_chip_layout& chip : chips)
+					draw_bool_chip(entry.pills[chip.index], chip, x, cursor_y, fm);
+				cursor_y += chips_height;
+			}
+			if (has_value_fields(entry))
+			{
+				cursor_y += k_group_chip_gap;
+				draw_field_grid(entry, x, cursor_y, width, fm);
+			}
 			update_row_tooltip(entry.target, entry.note, hovered);
 			return;
 		}
@@ -1063,30 +1156,24 @@ namespace
 				else values.push_back(&option);
 			}
 
-			if (!booleans.empty())
-			{
-				control_entry group;
-				group.target = item.target;
-				group.title = item.title;
-				group.note = item.note;
-				group.group = true;
-				for (const layout_option* option : booleans)
-					group.pills.push_back(*option);
-				entries.push_back(std::move(group));
-			}
-
 			if (booleans.empty() && values.size() == 1)
 			{
 				append_field_row(entries, item, item.title, *values[0]);
 				continue;
 			}
 
+			if (booleans.empty() && values.empty()) continue;
+
+			control_entry block;
+			block.target = item.target;
+			block.title = item.title;
+			block.note = item.note;
+			block.block = true;
+			for (const layout_option* option : booleans)
+				block.pills.push_back(*option);
 			for (const layout_option* option : values)
-			{
-				const bool named = option->text != nullptr && option->text[0] != '\0';
-				const char* title = named ? option->text : item.title;
-				append_field_row(entries, item, title, *option);
-			}
+				block.fields.push_back(*option);
+			entries.push_back(std::move(block));
 		}
 	}
 
@@ -1442,24 +1529,46 @@ namespace widgets
 			const int columns = available >= k_control_two_column_min ? 2 : 1;
 			const float track = (available - static_cast<float>(columns - 1) * k_control_column_gap) /
 				static_cast<float>(columns);
-			for (size_t row = 0; row < entries.size(); row += static_cast<size_t>(columns))
+			size_t index = 0;
+			bool first_section = true;
+			while (index < entries.size())
 			{
-				const size_t count = std::min(static_cast<size_t>(columns), entries.size() - row);
-				float row_height = 0.0f;
-				for (size_t c = 0; c < count; ++c)
+				if (!first_section) y += k_control_row_gap;
+				first_section = false;
+
+				if (control_entry_full_width(entries[index]))
 				{
-					row_height = std::max(row_height,
-						control_entry_height(entries[row + c], track, fm));
-				}
-				for (size_t c = 0; c < count; ++c)
-				{
-					const float x = start.x + static_cast<float>(c) * (track + k_control_column_gap);
-					ImGui::PushID(static_cast<int>(row + c));
-					draw_control_entry(entries[row + c], x, y, track, row_height, fm);
+					const float height = control_entry_height(entries[index], available, fm);
+					ImGui::PushID(static_cast<int>(index));
+					draw_control_entry(entries[index], start.x, y, available, height, fm);
 					ImGui::PopID();
+					y += height;
+					++index;
+					continue;
 				}
-				y += row_height;
-				if (row + count < entries.size()) y += k_control_row_gap;
+
+				size_t run_end = index;
+				while (run_end < entries.size() && !control_entry_full_width(entries[run_end])) ++run_end;
+				for (size_t row = index; row < run_end; row += static_cast<size_t>(columns))
+				{
+					if (row > index) y += k_control_row_gap;
+					const size_t count = std::min(static_cast<size_t>(columns), run_end - row);
+					float row_height = 0.0f;
+					for (size_t c = 0; c < count; ++c)
+					{
+						row_height = std::max(row_height,
+							control_entry_height(entries[row + c], track, fm));
+					}
+					for (size_t c = 0; c < count; ++c)
+					{
+						const float x = start.x + static_cast<float>(c) * (track + k_control_column_gap);
+						ImGui::PushID(static_cast<int>(row + c));
+						draw_control_entry(entries[row + c], x, y, track, row_height, fm);
+						ImGui::PopID();
+					}
+					y += row_height;
+				}
+				index = run_end;
 			}
 		}
 
