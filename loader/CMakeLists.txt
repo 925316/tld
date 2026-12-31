@@ -2,12 +2,13 @@ enable_language(C)
 enable_language(RC)
 
 add_executable(tld_shellcode shellcode.c)
-target_compile_options(tld_shellcode PRIVATE
-    $<$<COMPILE_LANG_AND_ID:C,MSVC>:/GS-;/GR-;/Zl;/Oi-;/W3;/WX;/utf-8>
-)
-target_link_options(tld_shellcode PRIVATE
-    $<$<LINK_LANG_AND_ID:C,MSVC>:/NODEFAULTLIB;/ENTRY:tld_shellcode_entry;/SUBSYSTEM:WINDOWS;/INCREMENTAL:NO;/FIXED:NO;/DYNAMICBASE;/OPT:REF;/OPT:ICF;/MANIFEST:NO>
-)
+if (MSVC)
+    target_compile_options(tld_shellcode PRIVATE /GS- /GR- /Zl /Oi- /W3 /WX /utf-8)
+    target_link_options(tld_shellcode PRIVATE
+        /NODEFAULTLIB /ENTRY:tld_shellcode_entry /SUBSYSTEM:WINDOWS
+        /INCREMENTAL:NO /FIXED:NO /DYNAMICBASE /OPT:REF /OPT:ICF /MANIFEST:NO
+    )
+endif()
 
 set(payload_rc "${CMAKE_CURRENT_BINARY_DIR}/tld_payload_$<CONFIG>.rc")
 
@@ -30,8 +31,11 @@ set_target_properties(tld_loader PROPERTIES
     PDB_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
 )
 
-target_compile_options(tld_loader PRIVATE
-    $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/permissive-;/utf-8;/MP;/W3;/WX>
-)
+if (MSVC)
+    target_compile_options(tld_loader PRIVATE /utf-8 /W3 /WX)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        target_compile_options(tld_loader PRIVATE /permissive- /MP)
+    endif()
+endif()
 
 target_link_libraries(tld_loader PRIVATE user32 advapi32)

@@ -1,0 +1,120 @@
+name: release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  msvc:
+    name: build (msvc x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset windows-msvc
+
+      - name: Build
+        run: cmake --build --preset windows-msvc-release
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: tld-msvc-x64
+          path: |
+            sln/Release/tld.dll
+            sln/Release/tld_loader.exe
+          if-no-files-found: error
+
+  clang:
+    name: build (llvm clang-cl x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset windows-clang
+
+      - name: Build
+        run: cmake --build --preset windows-clang-release
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: tld-clang-x64
+          path: |
+            sln/clang/Release/tld.dll
+            sln/clang/Release/tld_loader.exe
+          if-no-files-found: error
+
+  publish:
+    name: publish latest
+    needs: [msvc, clang]
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download MSVC artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tld-msvc-x64
+          path: artifacts/msvc
+
+      - name: Download Clang artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tld-clang-x64
+          path: artifacts/clang
+
+      - name: Package
+        id: package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory dist -Force | Out-Null
+          Compress-Archive -Path artifacts/msvc/tld.dll, artifacts/msvc/tld_loader.exe -DestinationPath dist/tld-msvc-x64.zip -Force
+          Compress-Archive -Path artifacts/clang/tld.dll, artifacts/clang/tld_loader.exe -DestinationPath dist/tld-clang-x64.zip -Force
+          $msvc = (Get-FileHash dist/tld-msvc-x64.zip -Algorithm SHA256).Hash.ToLower()
+          $clang = (Get-FileHash dist/tld-clang-x64.zip -Algorithm SHA256).Hash.ToLower()
+          "msvc_sha256=$msvc" >> $env:GITHUB_OUTPUT
+          "clang_sha256=$clang" >> $env:GITHUB_OUTPUT
+
+      - name: Publish rolling latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $sha = "${{ github.sha }}"
+          $commit = $sha.Substring(0, 7)
+          $notes = @(
+            "Built from commit $commit"
+            ""
+            "MSVC (cl.exe) x64: tld-msvc-x64.zip"
+            "- SHA256: ${{ steps.package.outputs.msvc_sha256 }}"
+            ""
+            "LLVM (clang-cl.exe) x64: tld-clang-x64.zip"
+            "- SHA256: ${{ steps.package.outputs.clang_sha256 }}"
+          ) -join "`n"
+
+          gh release upload latest dist/tld-msvc-x64.zip dist/tld-clang-x64.zip --clobber
+          if ($LASTEXITCODE -ne 0) {
+            gh release create latest dist/tld-msvc-x64.zip dist/tld-clang-x64.zip --title "tld latest" --target $sha --notes $notes
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            gh release edit latest --target $sha --title "tld latest" --notes $notes
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+          git tag -f latest $sha
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git push -f origin latest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

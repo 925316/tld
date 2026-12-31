@@ -14,7 +14,7 @@ project(tld CXX)
 option(TLD_UNITY_BUILD "Compile the target as a unity build" OFF)
 
 # The target is a 64 bit Windows DLL loaded into an MSVC built game. A MinGW
-# style cross build (the CI job) is allowed, anything else is not.
+# style cross build is allowed, anything else is not.
 if (NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "Windows")
   message(FATAL_ERROR "tld targets The Long Dark (x64 Windows).")
 endif()
@@ -71,12 +71,14 @@ target_include_directories(tld PRIVATE "${PROJECT_SOURCE_DIR}/src")
 
 target_precompile_headers(tld PRIVATE "${PROJECT_SOURCE_DIR}/src/stdafx.hpp")
 
-target_compile_options(tld PRIVATE
-    $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/permissive-;/utf-8;/MP;/bigobj;/W3;/WX>
-    # The cross toolchain gets no -Werror yet: it surfaces warnings that have not
-    # been burned down, and they cannot be enumerated without a CI run.
-    $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang>:-Wall>
-)
+if (MSVC)
+    target_compile_options(tld PRIVATE /utf-8 /bigobj /W3 /WX)
+    if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        target_compile_options(tld PRIVATE /permissive- /MP)
+    endif()
+else()
+    target_compile_options(tld PRIVATE -Wall)
+endif()
 
 target_link_libraries(tld PRIVATE
     imgui

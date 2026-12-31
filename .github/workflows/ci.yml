@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  msvc:
+    name: windows (msvc x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset windows-msvc
+
+      - name: Build
+        run: cmake --build --preset windows-msvc-release
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: tld-msvc-x64
+          path: |
+            sln/Release/tld.dll
+            sln/Release/tld_loader.exe
+          if-no-files-found: error
+
+  clang:
+    name: windows (llvm clang-cl x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake --preset windows-clang
+
+      - name: Build
+        run: cmake --build --preset windows-clang-release
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: tld-clang-x64
+          path: |
+            sln/clang/Release/tld.dll
+            sln/clang/Release/tld_loader.exe
+          if-no-files-found: error
