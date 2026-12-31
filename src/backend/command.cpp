@@ -3,6 +3,7 @@
 
 #include "game/abi.hpp"
 #include "game/scene.hpp"
+#include "game/tracking.hpp"
 #include "hooking/hook.hpp"
 
 namespace
@@ -12,6 +13,7 @@ namespace
 	std::mutex g_action_mutex;
 	std::vector<command*> g_pending_actions;
 	command* g_capture_target = nullptr;
+	bool g_tracking_synced = false;
 
 	std::vector<command*>& command_list()
 	{
@@ -41,6 +43,7 @@ namespace
 	{
 		hook_scope scope;
 		if (g_update_original) g_update_original(self, method);
+		if (!g_tracking_synced) g_tracking_synced = tracking::sync_existing();
 		drain_actions();
 	}
 }
@@ -137,6 +140,7 @@ namespace registry
 {
 	void startup(uintptr_t game_assembly_base)
 	{
+		g_tracking_synced = false;
 		if (!g_update_original)
 		{
 			install_hook(rva::game_manager_update, hk_game_manager_update,
@@ -203,6 +207,7 @@ namespace registry
 		clear_scene();
 		std::vector<command*>().swap(command_list());
 		g_update_original = nullptr;
+		g_tracking_synced = false;
 	}
 
 	const std::vector<command*>& commands()

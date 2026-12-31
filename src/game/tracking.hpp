@@ -9,4 +9,5 @@ namespace tracking
 
 	void install();
 	void shutdown();
+	bool sync_existing();
 }

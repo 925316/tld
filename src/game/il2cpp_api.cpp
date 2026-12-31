@@ -5,6 +5,19 @@
 
 namespace il2cpp
 {
+	namespace
+	{
+		bool image_name_matches(const char* name, const char* assembly_name)
+		{
+			if (!name || !assembly_name) return false;
+			const size_t name_length = std::strlen(name);
+			const size_t assembly_length = std::strlen(assembly_name);
+			if (name_length == assembly_length) return _strnicmp(name, assembly_name, name_length) == 0;
+			return name_length == assembly_length + 4 && _strnicmp(name, assembly_name, assembly_length) == 0 &&
+				_stricmp(name + assembly_length, ".dll") == 0;
+		}
+	}
+
 	using domain_get_fn = void* (*)();
 	using domain_get_assemblies_fn = void** (*)(void*, size_t*);
 	using assembly_get_image_fn = void* (*)(void*);
@@ -80,7 +93,7 @@ namespace il2cpp
 			void* image = assembly_get_image(assemblies[i]);
 			if (!image) continue;
 			const char* name = image_get_name(image);
-			if (name && std::strcmp(name, assembly_name) == 0) return image;
+			if (image_name_matches(name, assembly_name)) return image;
 		}
 		return nullptr;
 	}

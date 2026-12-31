@@ -11,6 +11,7 @@ public:
 	void add(T item)
 	{
 		std::lock_guard lock(mtx);
+		if (std::find(items.begin(), items.end(), item) != items.end()) return;
 		items.push_back(item);
 	}
 
