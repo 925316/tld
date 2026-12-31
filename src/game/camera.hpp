@@ -13,6 +13,7 @@ struct camera_state
 };
 
 bool read_camera_state(void* fps_camera, camera_state& out);
+bool is_unity_object_alive(void* object);
 void* get_game_camera();
 
 extern camera_state g_camera;

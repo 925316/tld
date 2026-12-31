@@ -105,7 +105,7 @@ namespace
 			if (get_camera_field_of_view)
 			{
 				void* camera_object = read_ptr(reinterpret_cast<uintptr_t>(fps_cam), offsets::camera_in_fps);
-				if (camera_object)
+				if (is_unity_object_alive(camera_object))
 				{
 					const float vfov = get_camera_field_of_view(camera_object, nullptr);
 					if (std::isfinite(vfov) && vfov > 1.0f && vfov < 179.0f)
@@ -117,7 +117,7 @@ namespace
 			if (is_aiming && get_player_animation)
 			{
 				void* animation = get_player_animation();
-				aiming = animation && is_aiming(animation, nullptr);
+				aiming = is_unity_object_alive(animation) && is_aiming(animation, nullptr);
 			}
 			m_state_aiming.store(aiming, std::memory_order_relaxed);
 

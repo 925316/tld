@@ -80,6 +80,8 @@ using ice_fishing_hole_on_active_fishing_complete = void (*)(void*, bool, bool, 
 
 namespace offsets
 {
+	// UnityEngine.Object
+	constexpr uintptr_t unity_object_cached_ptr = 0x10;
 	// BaseAi
 	constexpr uintptr_t ai_current_hp = 0x328;
 	constexpr uintptr_t ai_max_hp = 0x32C;

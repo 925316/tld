@@ -13,7 +13,8 @@ namespace
 	Vector3 project_world_to_screen(void* camera, const Vector3& world, const ImVec2& display)
 	{
 		Vector3 screen{};
-		if (!camera || !g_camera.valid || !get_camera_field_of_view || display.x <= 1.0f || display.y <= 1.0f)
+		if (!is_unity_object_alive(camera) || !g_camera.valid || !get_camera_field_of_view ||
+			display.x <= 1.0f || display.y <= 1.0f)
 			return screen;
 
 		const float vfov = get_camera_field_of_view(camera, nullptr);
