@@ -9,7 +9,7 @@ namespace widgets
 {
 	void reset();
 
-	// Small uppercase heading followed by a hairline that fades to the right.
+	// Small uppercase heading with 20px space above and 10px below, no rule.
 	void section(const char* label);
 
 	void hint(const char* text);
@@ -28,5 +28,10 @@ namespace widgets
 
 	bool button(const char* text, bool primary, float width = 0.0f);
 
-	void command_flow(const std::vector<command*>& items, bool tag_category = false);
+	// Grid column count shared by every grid in the given item list. Items that
+	// own options are control rows and do not take part. Returns 0 when the list
+	// has no grid items.
+	int grid_columns(const std::vector<command*>& items, bool tag_category = false);
+	// columns <= 0 derives the grid column count from this flow alone.
+	void command_flow(const std::vector<command*>& items, bool tag_category = false, int columns = 0);
 }

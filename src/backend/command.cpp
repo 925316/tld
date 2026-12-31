@@ -50,12 +50,21 @@ command::command(const char* category, const char* name, int toggle_key, const c
 	, m_name(name)
 	, m_toggle_key(toggle_key)
 	, m_hint(hint)
+	, m_key_was_down(toggle_key != 0 && (GetAsyncKeyState(toggle_key) & 0x8000) != 0)
 {
 }
 
 command_registrar::command_registrar(command* feature)
 {
 	command_list().push_back(feature);
+}
+
+void command::set_toggle_key(int key)
+{
+	// A key that is already held while it gets bound must not register as a
+	// fresh press on the next poll.
+	m_toggle_key = key;
+	m_key_was_down = key != 0 && (GetAsyncKeyState(key) & 0x8000) != 0;
 }
 
 void command::poll_toggle_key()

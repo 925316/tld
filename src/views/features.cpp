@@ -44,10 +44,11 @@ namespace
 		ImGui::SetScrollY(0.0f);
 	}
 
-	void draw_section(const char* heading, const std::vector<command*>& items, bool tag_category)
+	void draw_section(const char* heading, const std::vector<command*>& items, bool tag_category,
+		int columns)
 	{
 		widgets::section(heading);
-		widgets::command_flow(items, tag_category);
+		widgets::command_flow(items, tag_category, columns);
 	}
 
 	void draw_results(const char* group, const char* tab, const char* filter, bool tag_category)
@@ -60,15 +61,20 @@ namespace
 			return;
 		}
 
+		std::vector<command*> page_items;
+		page_items.reserve(g_toggles.size() + g_actions.size());
+		page_items.insert(page_items.end(), g_toggles.begin(), g_toggles.end());
+		page_items.insert(page_items.end(), g_actions.begin(), g_actions.end());
+		const int columns = widgets::grid_columns(page_items, tag_category);
+
 		if (!g_toggles.empty())
 		{
-			draw_section(services::translation::tr("TOGGLES"), g_toggles, tag_category);
+			draw_section(services::translation::tr("TOGGLES"), g_toggles, tag_category, columns);
 		}
 
 		if (!g_actions.empty())
 		{
-			if (!g_toggles.empty()) ImGui::Dummy(ImVec2(0.0f, 12.0f));
-			draw_section(services::translation::tr("ACTIONS"), g_actions, tag_category);
+			draw_section(services::translation::tr("ACTIONS"), g_actions, tag_category, columns);
 		}
 	}
 }

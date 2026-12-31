@@ -93,7 +93,7 @@ public:
 	const char* category() const { return m_category; }
 	const char* name() const { return m_name; }
 	int toggle_key() const { return m_toggle_key; }
-	void set_toggle_key(int key) { m_toggle_key = key; }
+	void set_toggle_key(int key);
 
 	bool& is_enabled() { return m_enabled; }
 	bool was_enabled_last_tick() const { return m_last_tick_enabled; }
